@@ -1,0 +1,112 @@
+@use '../4-helpers/' as *;
+
+.login-form {
+	margin-top: 5.2rem;
+	width: 43.9rem;
+
+	&__title {
+		margin-top: 3.2rem;
+		text-align: center;
+	}
+}
+
+.recovery-modal-form {
+	width: 52.7rem;
+}
+
+.general-form {
+	width: 55%;
+	padding: 2rem;
+}
+
+.user-profile-form {
+	width: 100%;
+	padding: 2rem;
+}
+
+.c-input {
+	width: 100%;
+	padding-top: 1.2rem;
+
+	&--padding-bottom {
+		padding-bottom: 1.6rem;
+	}
+}
+
+.label {
+	display: block;
+	margin-bottom: .4rem;
+	@include themed() {
+		color: t('input-label');
+	}
+}
+
+.input {
+	width: 100%;
+	height: 4rem;
+	border: .1rem solid $color-neutral-light;
+	border-radius: .4rem;
+	padding: .7rem .8rem;
+	@include themed() {
+		background-color: t('input-bg');
+		color: t('primary-text');
+	}
+
+	&--area {
+		height: 16rem;
+	}
+
+	&--password {
+		padding-right: 4.5rem;
+	}
+
+	&:focus {
+		outline: none;
+		@include themed() {
+			border: .1rem solid t('input-focus');
+		}
+	}
+
+	&:disabled {
+		@include themed() {
+			background-color: t('input-disabled-bg');
+		}
+	}
+
+	&--error, &--error:focus {
+		outline: none;
+		border: .1rem solid $color-warning-base;
+	}
+}
+
+.c-error-text {
+	display: flex;
+	align-items: center;
+	height: 1.6rem;
+	margin-top:.6rem;
+	&--hidden {
+		visibility: hidden;
+	}
+}
+
+.error-text {
+	color: $color-warning-base;
+}
+
+.c-error-message {
+	display: flex;
+	align-items: center;
+	padding: .4rem;
+	border-radius: .4rem;
+	background-color: $color-warning-light;
+
+	&--block {
+		display: block;
+		margin-top: 1.6rem;
+	}
+
+	&--line {
+		display: flex;
+		align-items: center;
+	}
+}

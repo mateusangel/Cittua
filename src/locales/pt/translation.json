@@ -1,0 +1,99 @@
+{
+  "login": {
+		"pageTitle": "Login",
+		"formTitle": "Fique por dentro da situação da sua cidade",
+		"fields": {
+			"email": "Email",
+			"password": "Senha"
+		},
+		"placeholder": {
+			"email": "Digite aqui o seu email",
+			"password": "Digite aqui a sua senha"
+		},
+		"btn": {
+			"login": "Entrar",
+			"forgotPassword": "Esqueci minha senha"
+		}
+	},
+  "recovery": {
+		"pageTitle": "Recuperar senha",
+		"insertCodeTitle": "Digite o código enviado para o seu email",
+		"insertCodeText1": "Um código de 6 dígitos foi enviado para: {{email}}.",
+		"insertCodeText2": "Digite o código nos campos abaixo:",
+		"btnSendCode": "Enviar Código",
+		"btnResendCode": "Reenviar Código para o email",
+		"formTitle": "Redefinir Senha",
+		"fields": {
+			"newPassword": "Senha nova",
+			"confirmPassword": "Confirmar senha"
+		},
+		"btnSendNewPassword": "Redefinir senha",
+		"passwordTooltip": {
+			"title": "Sua senha deve ter:",
+			"rule1": "8 a 12 caracteres",
+			"rule2": "1 letra maiúscula",
+			"rule3": "1 letra minúscula",
+			"rule4": "1 número",
+			"rule5": "1 caracter especial"
+		}
+	},
+	"activate": {
+		"pageTitle": "Ativar usuário",
+		"insertCodeTitle": "Digite o código enviado para o seu email",
+		"insertCodeText1": "Um código de 6 dígitos foi enviado para o seu email.",
+		"insertCodeText2": "Digite o código nos campos abaixo:",
+		"btnSendCode": "Enviar Código",
+		"btnResendCode": "Reenviar Código para o email",
+		"formTitle": "Definir senha",
+		"fields": {
+			"newPassword": "Senha",
+			"confirmPassword": "Confirmar senha"
+		},
+		"btnSendNewPassword": "Definir senha"
+	},
+	"modal": {
+		"recovery": {
+			"title": "Recuperar senha",
+			"text": "Por favor, digite o email cadastrado na caixa abaixo e enviaremos as instruções para recuperar sua senha",
+			"field": "Email",
+			"btn": "Recuperar senha",
+			"successTitle": "Email enviado!",
+			"successText": "Por favor, confira a sua caixa de entrada e siga as instruções para recuperar sua senha",
+			"closeBtn": "Próximo",
+			"sendAgainBtn": "Enviar novamente",
+			"placeholder": "Digite aqui seu email"
+		},
+		"recoveryResult": {
+			"title": "Nova senha cadastrada",
+			"text": "Sua nova senha já está cadastrada no nosso sistema. Também enviamos uma confirmação para o seu email.",
+			"btn": "Voltar ao login"
+		}
+	},
+  "common": {
+		"inputErrors": {
+			"fieldRequired": "Este campo é obrigatório",
+			"invalidUsername": "Email inválido",
+			"loginUnauthorized": "Usuário e/ou senha inválidos",
+			"loginError": "Ocorreu um erro e não foi possível realizar o login. Tente novamente.",
+			"invalidEmail": "Email inválido",
+			"verifyCaptcha": "É necessário verificar o captcha",
+			"lengthError": "Deve conter entre 8 a 12 caracteres",
+			"numberError": "Deve conter 1 número",
+			"lowerCaseError": "Deve conter 1 letra minúscula",
+			"upperCaseError": "Deve conter 1 letra maiúscula",
+			"specialCharError": "Deve conter 1 caracter especial !@#$%^&<>?~_+\\-=",
+			"forbiddenCharError": "*.()[]{};:,¨\"'\\/| e espaço não são permitidos",
+			"invalidPassword": "Senha inválida",
+			"confirmPassInvalid": "As senhas digitadas não coincidem"
+		},
+    "form": {
+			"btn": {
+				"saveBtn": "Salvar",
+				"backBtn": "Voltar",
+				"cancelBtn": "Cancelar",
+				"forwardBtn": "Avançar",
+				"loading": "Enviando"
+			}
+    }
+  }
+}

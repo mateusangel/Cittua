@@ -1,0 +1,79 @@
+@use '../4-helpers/' as *;
+
+.modal {
+	display: flex;
+	padding: .6rem;
+
+	@include themed() {
+		background-color: t('primary-bg');
+		color: t('primary-text');
+	}
+
+	&--medium {
+		max-width: 100%;
+		width: 60rem;
+	}
+
+	&--large {
+		max-width: 100%;
+		width: 100%;
+	}
+
+	&__title {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		padding: 0 0 1.6rem 2.6rem;
+	}
+}
+
+.c-modal-content {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 0 2.6rem 2.6rem 2.6rem;
+
+	&--justify-center {
+		justify-content: center;
+	}
+
+	&--margin-right {
+		margin-right: 1.1rem;
+	}
+
+	&::-webkit-scrollbar {
+		width: 1.6rem;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background-color: $color-primary-base;
+		border-radius: 10rem;
+	}
+
+	&::-webkit-scrollbar-track {
+		background-color: $color-neutral-light;
+		border-radius: 10rem;
+	}
+}
+
+.recovery-modal-text {
+	padding-top: 2.4rem;
+	line-height: 2.56rem;
+}
+
+.c-controlBtns {
+	display: flex;
+	flex-direction: row;
+	padding-top: 4rem;
+}
+
+.subtitle {
+	margin: 3rem 0;
+}
+
+.recovery-result {
+	&__text {
+		line-height: 2.6rem;
+		margin: 2.4rem 0 3.2rem 0;
+	}
+}

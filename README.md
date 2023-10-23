@@ -1,29 +1,47 @@
-# README #
+# Gerenciamento de contas
 
-This README would normally document whatever steps are necessary to get your application up and running.
+## Descrição do projeto
 
-### What is this repository for? ###
+Projeto para a plataforma de gerenciamento de contas do Cittua
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+## Como rodar o projeto localmente
 
-### How do I get set up? ###
+### 1. Instalar o NVM (Node Version Manager)
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+Primeiro, você precisa instalar o NVM para gerenciar diferentes versões do Node.js em sua máquina. Siga este link para baixar o instalador do NVM para Windows: (https://github.com/coreybutler/nvm-windows/releases).
 
-### Contribution guidelines ###
+### 2. Instalar Node.js
 
-* Writing tests
-* Code review
-* Other guidelines
+Após instalar o NVM, abra um novo terminal e digite os seguintes comandos:
 
-### Who do I talk to? ###
+```
+nvm install 18.18.2
+```
+Isso instalará a versão específica do Node.js (18.18.2). Em seguida, defina a versão recém-instalada como a versão ativa:
 
-* Repo owner or admin
-* Other community or team contact
+```
+nvm use 18.18.2
+```
+Verifique se a instalação foi bem sucedida e se a versão correta foi selecionada digitando:
+
+```
+node --version
+```
+
+### 3. Instalar os pacotes do projeto
+```
+npm install
+```
+ou
+```
+yarn install
+```
+
+### 4. Inicializar projeto
+```
+npm run dev
+```
+ou
+```
+yarn dev
+```

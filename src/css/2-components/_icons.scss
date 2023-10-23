@@ -1,0 +1,51 @@
+@use '../4-helpers' as *;
+
+.icon {
+	&--password {
+		color: $color-primary-base;
+	}
+
+	&--close {
+		@include themed() {
+			color: t('btn-modal-icon');
+		}	
+	}
+
+	&--checkbox {
+		width: 2.4rem;
+		height: 2.4rem;
+	}
+
+	&--warning {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-right: .8rem;
+		color: $color-warning-base;
+	}
+
+	&--warning-big {
+		width: 6.5rem;
+		height: 6rem;
+		color: $color-primary-base;
+	}
+
+	&--sidebar {
+		min-width: 1.2rem;
+		min-height: 1.2rem;
+		@include themed() {
+			color: t('sidebar-icon');
+		}
+	}
+
+	&--btn-sidebar {
+		height: 4rem;
+		width: 4rem;
+		color: $color-neutral-darker;
+	}
+
+	&--tooltip {
+		width: 1.6rem;
+		height: 1.6rem;
+		color: $color-helper-base;
+	}
+}
