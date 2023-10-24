@@ -15,7 +15,8 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     coverage: {
-      enabled: true,
+      provider: 'v8',
+      enabled: true
     },
   }
 })

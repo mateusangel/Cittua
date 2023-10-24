@@ -20,7 +20,7 @@ definitions:
         caches:
           - node
         script:
-          - yarn test --coverage --reporters=jest-junit 
+          - yarn test
     
 pipelines:
   branches:
@@ -34,7 +34,7 @@ pipelines:
                 - node
               script:
                 - CI=true
-                - DISABLE_ESLINT_PLUGIN=true yarn build:dev
+                - yarn build:dev
               artifacts:
                 - dist/**
       - step:
