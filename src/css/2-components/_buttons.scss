@@ -239,3 +239,23 @@
 		vertical-align: middle;
 	}
 }
+
+.btn-loading {
+	margin-left: 1.6rem;
+	&:after {
+		animation: dots 1.5s infinite;
+		content: '';
+
+		@keyframes dots {
+			25% {
+				content: '.';
+			}
+			65% {
+				content: '..';
+			}
+			85% {
+				content: '...';
+			}
+		}
+	}
+}

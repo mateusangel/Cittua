@@ -1,21 +1,35 @@
 import {
   Routes,
   Route,
+  Navigate,
 } from "react-router-dom";
 
 import Login from "../pages/Login";
 import SetPassword from "../pages/SetPassword";
 import PrivateRoutes from "./PrivateRoutes";
+import Tenants from "../pages/Tenants";
+import Users from "../pages/Users";
+import Profiles from "../pages/Profiles";
+import Access from "../pages/Access";
+import Notifications from "../pages/Notifications";
+import Error from "../pages/Error";
 
 function MainRoutes () {
   return (
     <Routes>
       <Route path="/" element={<PrivateRoutes/>}>
-        
+        <Route index element={<Navigate to='/tenants'/>}/>
+        <Route path='tenants' element={<Tenants/>}/>
+        <Route path='users' element={<Users/>}/>
+        <Route path='profiles' element={<Profiles/>}/>
+        <Route path='access' element={<Access/>}/>
+        <Route path='notifications' element={<Notifications/>}/>
       </Route>
       <Route path="/login" element={<Login/>}/>
       <Route path="/recovery" element={<SetPassword type="recovery" />}/>
       <Route path="/activate/:token" element={<SetPassword type="activate"/>} />
+      <Route path='/404' element={<Error params={{type:'pageNotFound'}}/>}/>
+      <Route path='*' element={<Navigate to='/404' replace/>}/>
     </Routes>
   )
 }

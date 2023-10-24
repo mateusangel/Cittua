@@ -38,9 +38,9 @@ function Login() {
 		captcha: null,
 	}
 
-	const recoveryInitialValues: RecoveryFormValues = {
-	  email: '',
-	}
+  const recoveryInitialValues: RecoveryFormValues = {
+    email: '',
+  }
 
 	const submitLogin = async (values: LoginFormValues, actions: FormikHelpers<LoginFormValues>) => {
 
@@ -68,7 +68,7 @@ function Login() {
 
 			actions.setSubmitting(false);
 			throw new Error("loginError");
-
+			
 		} catch (error) {
 			actions.setFieldError("username", t('common.inputErrors.loginError'));
 			actions.setFieldError("password", t('common.inputErrors.loginError'));
@@ -135,90 +135,90 @@ function Login() {
 		setEmailSent(null)
 	}
 
-	const RecoveryModalContent: React.FC = () => {
-	  return (
-		<div className='c-modal-content'>
-		  <h2>
-			{emailSent ? 
-			  t('modal.recovery.successTitle') : 
-			  t('modal.recovery.title')
-			}
-		  </h2>
-		  <p className='recovery-modal-text'>
-			{emailSent ? 
-			  t('modal.recovery.successText') : 
-			  t('modal.recovery.text')
-			}
-		  </p>
-		  {
-			!emailSent &&
-			<Formik
-			  initialValues={recoveryInitialValues}
-			  validate={values => recoveryValidation(values)}
-			  onSubmit={(values, actions) => onSendEmail(values,actions)}
-			>
-			{
-			  ({
-				errors,
-				touched,
-				isSubmitting,
-				handleChange,
-				handleSubmit,
-				handleBlur,
-			  }) => (
-				<form className='recovery-modal-form' onSubmit={handleSubmit}>
-				  <div className='c-input c-input--padding-bottom'>
-					<label className='label' htmlFor='email'>{t('modal.recovery.field')}</label>
-					<input
-					  id='email'
-					  className={(errors.email && touched.email) ? 'input input--error' : 'input'}
-					  onChange={handleChange}
-					  onBlur={handleBlur}
-					  disabled={isSubmitting}
-					  placeholder={t('modal.recovery.placeholder')}
-					>									
-					</input>
-					<div className={(errors.email && touched.email) ? 'c-error-text' : 'c-error-text c-error-text--hidden'}>
-					  <IconSelector svg={'ErrorWarningLine'} classname={'icon--warning'}/>
-					  <span className='error-text'>{errors.email}</span>
-					</div>
-					{
-					  loginError && (
-						<div className='c-error-message'>
-						  <IconSelector svg={'ErrorWarningLine'} classname={'icon--warning'}/>
-						  <span className='error-message'>{loginErrorMessage}</span>
-						</div>
-					  )
-					}
-				  </div>
-				  <Button type='submit' classes={{root: 'btn-primary btn-primary--large'}} disabled={isSubmitting}>
-					{
-					  isSubmitting ?
-					  <BtnLoadingText/> :
-					  t('modal.recovery.btn')
-					}
-				  </Button>
-				</form>
-			  )
-			}				
-			</Formik>
-		  }
-		  {
-			emailSent &&
-			(
-			  <div className='c-controlBtns'>
-				<Button className='btn-primary btn-primary--large' onClick={goToRecovery}>
-				  {t('modal.recovery.closeBtn')}
-				</Button>
-				<Button className='btn-tertiary btn-tertiary--large btn-tertiary--margin-left' onClick={onResendEmail}>
-				  {t('modal.recovery.sendAgainBtn')}
-				</Button>
-			  </div>
-			)
-		  }
-			  </div>
-	  )
-	}
+  const RecoveryModalContent: React.FC = () => {
+    return (
+      <div className='c-modal-content'>
+        <h2>
+          {emailSent ? 
+            t('modal.recovery.successTitle') : 
+            t('modal.recovery.title')
+          }
+        </h2>
+        <p className='recovery-modal-text'>
+          {emailSent ? 
+            t('modal.recovery.successText') : 
+            t('modal.recovery.text')
+          }
+        </p>
+        {
+          !emailSent &&
+          <Formik
+            initialValues={recoveryInitialValues}
+            validate={values => recoveryValidation(values)}
+            onSubmit={(values, actions) => onSendEmail(values,actions)}
+          >
+          {
+            ({
+              errors,
+              touched,
+              isSubmitting,
+              handleChange,
+              handleSubmit,
+              handleBlur,
+            }) => (
+              <form className='recovery-modal-form' onSubmit={handleSubmit}>
+                <div className='c-input c-input--padding-bottom'>
+                  <label className='label' htmlFor='email'>{t('modal.recovery.field')}</label>
+                  <input
+                    id='email'
+                    className={(errors.email && touched.email) ? 'input input--error' : 'input'}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    disabled={isSubmitting}
+                    placeholder={t('modal.recovery.placeholder')}
+                  >									
+                  </input>
+                  <div className={(errors.email && touched.email) ? 'c-error-text' : 'c-error-text c-error-text--hidden'}>
+                    <IconSelector svg={'ErrorWarningLine'} classname={'icon--warning'}/>
+                    <span className='error-text'>{errors.email}</span>
+                  </div>
+                  {
+                    loginError && (
+                      <div className='c-error-message'>
+                        <IconSelector svg={'ErrorWarningLine'} classname={'icon--warning'}/>
+                        <span className='error-message'>{loginErrorMessage}</span>
+                      </div>
+                    )
+                  }
+                </div>
+                <Button type='submit' classes={{root: 'btn-primary btn-primary--large'}} disabled={isSubmitting}>
+                  {
+                    isSubmitting ?
+                    <BtnLoadingText/> :
+                    t('modal.recovery.btn')
+                  }
+                </Button>
+              </form>
+            )
+          }				
+          </Formik>
+        }
+        {
+          emailSent &&
+          (
+            <div className='c-controlBtns'>
+              <Button className='btn-primary btn-primary--large' onClick={goToRecovery}>
+                {t('modal.recovery.closeBtn')}
+              </Button>
+              <Button className='btn-tertiary btn-tertiary--large btn-tertiary--margin-left' onClick={onResendEmail}>
+                {t('modal.recovery.sendAgainBtn')}
+              </Button>
+            </div>
+          )
+        }
+			</div>
+    )
+  }
 
 
 	useEffect(() => {

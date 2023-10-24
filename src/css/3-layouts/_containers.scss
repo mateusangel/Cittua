@@ -1,0 +1,56 @@
+@use '../4-helpers' as *;
+
+.c-dashboard {
+	display: flex;
+	min-height: 100vh;
+}
+
+.c-dashboard-main-content {
+	display: flex;
+	flex-direction: column;
+	width: calc(100% - 26rem);
+  margin-left: 26rem;
+	@include themed() {
+		background-color: t('secondary-bg')
+	}
+
+	&--open {
+		margin-left: 24rem;
+		transition: margin-left .3s;
+	}
+
+	&--closed {
+		margin-left: 8rem;
+		transition: margin-left .3s;
+	}
+}
+
+.c-header {
+	position: fixed;
+	display: flex;
+	height: 8rem;
+	align-items: center;
+	width: 100%;
+  padding: 2rem 5rem;
+	@include themed() {
+		background-color: t('primary-bg');
+		border-bottom: .1rem solid t('primary-border');
+  }
+}
+
+.c-footer {
+	display: flex;
+	justify-content: flex-end;
+  margin-top: auto;
+	padding: 1.6rem 3rem;
+
+	@include themed() {
+		background-color: t('secondary-bg');
+	}
+}
+
+.c-main-content {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8rem;
+}

@@ -69,6 +69,81 @@
 			"btn": "Voltar ao login"
 		}
 	},
+	"sidebar": {
+		"tenants": "Tenant",
+		"users": "Usuários",
+		"profiles": "Perfis",
+		"access": "Acessos",
+		"notifications": "Notificações"
+	},
+	"tenants": {
+		"pageTitle": "Tenant"
+	},
+	"users": {
+		"pageTitle": "Usuários"
+	},
+	"profiles": {
+		"pageTitle": "Perfis"
+	},
+	"access": {
+		"pageTitle": "Acessos"
+	},
+	"notifications": {
+		"pageTitle": "Notificações"
+	},
+	"errorPage": {
+		"message": {
+			"pageNotFound": {
+				"title": "Não encontramos a página que você está procurando.",
+				"text": "A página que você procurou não existe ou mudou de endereço."
+			},
+			"serverError": {
+				"title": "Tivemos um erro em nosso servidor.",
+				"text": "Por isso, não conseguimos processar a sua solicitação. Estamos trabalhando para resolver o problema. Tente recarregar a página ou contate o nosso suporte."
+			},
+			"jsError": {
+				"title": "Ocorreu um erro inesperado.",
+				"text": "Estamos trabalhando para resolver esse problema! Tente carregar a página dentro de alguns minutos ou entre em contato com nosso suporte."
+			},
+			"token": {
+				"failed": {
+					"title": "Sessão expirada",
+					"text": "A sua sessão expirou. Favor logar novamente."
+				},
+				"expired": {
+					"title": "Sessão expirada",
+					"text": "A sua sessão expirou. Favor logar novamente."
+				},
+				"invalid": {
+					"title": "Token inválido",
+					"text": "Token de autorização inválido. Favor logar novamente."
+				},
+				"notFound": {
+					"title": "Token não encontrado",
+					"text": "Token de autorização não encontrado. Por favor, entre em contato com o suporte."
+				}
+			}
+		},
+		"primaryBtn": {
+			"pageNotFound": "Voltar à página inicial",
+			"serverError": "Recarregar página",
+			"jsError": "Recarregar página",
+			"formError": "Voltar para a lista",
+			"token": {
+				"failed": "Voltar para login",
+				"expired": "Voltar para login",
+				"invalid": "Voltar para login",
+				"notFound": "Voltar para login"
+			}
+		},
+		"secondaryBtn": {
+			"serverError": "Voltar à página inicial",
+			"jsError": "Voltar à página inicial"
+		}
+	},
+	"footer": {
+		"text": "Cittua, um produto Wiiglo. Todos os direitos reservados, 2022"
+	},
   "common": {
 		"inputErrors": {
 			"fieldRequired": "Este campo é obrigatório",

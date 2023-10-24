@@ -4,6 +4,13 @@ import EyeCloseLine from '../../assets/icons/eye-close-line.svg?react';
 import EyeLine from '../../assets/icons/eye-line.svg?react';
 import QuestionLine from '../../assets/icons/question-line.svg?react';
 import CloseLine from '../../assets/icons/close-line.svg?react';
+import ReturnArrow from '../../assets/icons/return-arrow.svg?react';
+import Clipboard from '../../assets/icons/clipboard.svg?react';
+import User from '../../assets/icons/user.svg?react';
+import List from '../../assets/icons/list.svg?react';
+import FaceSmile from '../../assets/icons/face-smile.svg?react';
+import MessageExclamation from '../../assets/icons/message-exclamation.svg?react';
+import Warning from '../../assets/icons/warning.svg?react';
 
 type TSelectorProps = {
   svg: string;
@@ -23,6 +30,13 @@ function IconSelector( { svg, classname }: TSelectorProps  ) {
     EyeLine,
     QuestionLine,
     CloseLine,
+    ReturnArrow,
+    Clipboard,
+    User,
+    List,
+    FaceSmile,
+    MessageExclamation,
+    Warning,
   };
 
   const Icon = Icons[svg];
