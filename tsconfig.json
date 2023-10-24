@@ -19,7 +19,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "types": ["node", "jest", "@testing-library/jest-dom"],
+    "types": ["node", "@testing-library/jest-dom"],
   },
   "include": ["src", "test"],
   "references": [{ "path": "./tsconfig.node.json" }]

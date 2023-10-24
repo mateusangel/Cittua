@@ -8,7 +8,6 @@ definitions:
         caches:
           - node
         script:
-          - CI=true
           - export PACKAGE_JSON_CHECKSUM=$(sha1sum package.json | cut -d' ' -f1)
           - |
             if [ "$(cat .cached-deps-checksum || true)" != "$PACKAGE_JSON_CHECKSUM" ]; 
@@ -33,7 +32,6 @@ pipelines:
               caches:
                 - node
               script:
-                - CI=true
                 - yarn build:dev
               artifacts:
                 - dist/**
@@ -80,7 +78,6 @@ pipelines:
               caches:
                 - node
               script:
-                - CI=true
                 - yarn build:test
               artifacts:
                 - dist/**
@@ -126,7 +123,6 @@ pipelines:
               caches:
                 - node
               script:
-                - CI=true
                 - yarn build:test
               artifacts:
                 - dist/**
@@ -168,7 +164,6 @@ pipelines:
           caches:
             - node
           script:
-            - CI=true
             - yarn build:production
           artifacts:
             - dist/**

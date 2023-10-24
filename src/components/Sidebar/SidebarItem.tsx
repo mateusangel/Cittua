@@ -6,7 +6,18 @@ import Avatar from '@mui/material/Avatar';
 
 import IconSelector from '../IconSelector';
 
-function SidebarItem({props}) {
+type SidebarItemProps = {
+  props: {
+    itemIndex: number,
+    itemIcon: string,
+    itemText: string,
+    itemPath: string,
+    onClickFunction: (index: number) => void,
+    selectedIndex: number,
+  }
+}
+
+function SidebarItem({props}: SidebarItemProps) {
 	return (
 		<ListItem
       classes={{root: 'sidebar-list-item'}}
