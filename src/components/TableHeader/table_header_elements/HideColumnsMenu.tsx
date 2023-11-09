@@ -6,10 +6,14 @@ import MenuItem from "@mui/material/MenuItem";
 import Checkbox from "@mui/material/Checkbox";
 import IconSelector from "../../IconSelector";
 
-function HideColumnsMenu({ params }: any) {
-  const { t } = useTranslation();
+export type HideColumnsMenuProps = {
+  hideColumn: any[],
+  columns: any[]
+  setHideColumn: (state: any) => void
+}
 
-  const { hideColumn, columns } = params;
+function HideColumnsMenu({ hideColumn = [], columns, setHideColumn }: HideColumnsMenuProps) {
+  const { t } = useTranslation();
 
   const [menuRef, setMenuRef] = useState(null);
 
@@ -24,7 +28,7 @@ function HideColumnsMenu({ params }: any) {
   const onHideColumn = (index: any) => {
     const newState = [...hideColumn];
     newState[index] = !hideColumn[index];
-    params.setHideColumn(newState);
+    setHideColumn(newState);
   };
 
   return (
@@ -53,7 +57,7 @@ function HideColumnsMenu({ params }: any) {
             onClick={() => onHideColumn(index)}
           >
             <Checkbox
-              checked={params.hideColumn[index]}
+              checked={hideColumn[index]}
               icon={
                 <IconSelector
                   svg={"Checkbox"}

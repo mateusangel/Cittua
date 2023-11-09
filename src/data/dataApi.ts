@@ -1,49 +1,17 @@
 import { Cookies } from "react-cookie"
 import { redirect } from "react-router-dom"
 
-export interface IGetTableItemsProps {
-  body?: object[]
-  requestUrl: string
-  options: {
-    page: string | number,
-    perPage: string | number,
-    sortBy: string,
-    order: string,
-    search: object ,
-    signal?: AbortSignal | undefined
-  }
- 
-}
-
 type RefreshTokenProps = {
   token: string,
   refresh_token: string
 }
 
-type requestDataProps = {
-  params?: string,
+export type RequestDataProps = {
   url: string,
-  method: string,
-  options: { body: string },
+  method: 'get' | 'post' | 'put' | 'delete' | 'patch',
+  body?: any,
+  headers?: any,
   retries: number,
-}
-
-export const changeTableItemStatus = (params: IGetTableItemsProps) => {
-  const options = {
-    body: JSON.stringify({
-      ...params.body,
-    })
-  }
-
-  const requestParams = {
-    method: 'post',
-    url: `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}`,
-    options: options,
-    retries: 3
-  }
-
-  return requestData(requestParams)
-    .then((response: React.ReactNode) => response)
 }
 
 const getHeaders = (token: string) => {
@@ -72,70 +40,33 @@ export const refreshToken = (token: RefreshTokenProps) => {
   }).then(response => response.json())
 }
 
-export const getTableItems = (params: IGetTableItemsProps) => {
-  const options = {}
-  let stringSearch = ''
+export const requestData = async (params: RequestDataProps): Promise<any> => {
+  const cookies = new Cookies();
 
-  if (params.options.search.length !== 0) {
-    stringSearch = params.options.search.map(item => JSON.stringify(item)).join(',')
+  let userInfo = cookies.get('user');
+
+  if (!userInfo) {
+    return redirect('/login');
+  } 
+  
+  const response = await fetch(params.url, {
+    method: params.method.toUpperCase(),
+    headers: {...params.headers, ...getHeaders(userInfo.access_token)},
+    ...params.body,
+  })
+
+  if (response.status === 401 && params.retries > 0) {
+    params.retries--;
+
+    userInfo = await refreshToken(userInfo.refresh_token);
+    
+    if (userInfo?.success) {
+      cookies.set('user', userInfo, {path: '/', domain: window.location.hostname, maxAge: 604800});
+      return requestData(params);
+    }
+
+    return userInfo
   }
 
-  const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?
-    page=${params.options.page}
-    &perPage=${params.options.perPage}
-    &sortBy=${params.options.sortBy}
-    &order=${params.options.order}
-    &search=[${encodeURIComponent(stringSearch)}]`
-
-  const requestParams = {
-    method: 'get',
-    url: url,
-    options: options,
-    retries: 3
-  }
-
-  return requestData(requestParams)
-    .then((response: React.ReactNode) => response)
-}
-
-export const getTableItem = (params) => {
-  const options = {}
-  const requestParams = {
-    method: params.method,
-    url: `${import.meta.env.VITE_SERVICE_URL}/${params.url}/${params.id}`,
-    options: options,
-    retries: 3
-  }
-
-  return requestData(requestParams)
-    .then(response => response)
-}
-
-const requestData = (params: requestDataProps) => {
-  const cookies = new Cookies()
-  let userInfo = cookies.get('user')
-
-  if (userInfo === undefined) {
-    return redirect('/login')
-  } else {
-    return fetch(params.url, {
-      method: params.method.toUpperCase(),
-      headers: getHeaders(userInfo.access_token),
-      ...params.options
-    }).then(async (response) => {
-      if (response.status === 401 && params.retries > 0) {
-        params.retries--
-        userInfo = await refreshToken(userInfo.refresh_token)
-
-        if (userInfo.success) {
-          cookies.set('user', userInfo, { path: '/', domain: window.location.hostname, maxAge: 604800 })
-          return requestData(params)
-        }
-      } else {
-        return response.json()
-      }
-    }).catch(error => {
-      console.log('There has been a problem with your fetch operation: ' + error)
-    })
-  }
+  return response.json()
 }

@@ -5,26 +5,35 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import Skeleton from '@mui/material/Skeleton';
 import IconSelector from '../IconSelector';
-import TableHeaderElement from './TableHeaderElement';
+import TableHeaderElement, { TableHeaderItem } from './TableHeaderElement';
 
-interface Column {
+export interface Column {
   id?: string;
   linkedOmit?: string | null;
   searchable?: boolean;
   omit?: boolean;
   name: string;
-  action: string;
+  action?: string;
+}
+
+type TableHeaderProps = {
+  loading: boolean;
+  setSearchText: any;
+  columns: Column[];
+  OptionsData: {
+    tableHeader: TableHeaderItem[];
+  };
+  type: string;
+  searchUpdateFlag: any;
+  searchText: any;
+  hasSelectableRows: boolean;
 }
 
 
-export function TableHeader({ params }) {
+export function TableHeader(params: TableHeaderProps) {
   const { t } = useTranslation();
-  const { loading, setSearchText, columns, OptionsData: { tableHeader }, type } = params;
-  const [open, setOpen] = useState(false);
-
-  const onOpen = () => {
-    setOpen(!open);
-  };
+  const { loading, setSearchText, columns, OptionsData: { tableHeader } } = params;
+  const [open] = useState(false);
 
   const handleChange = (value: string, index: number) => {
     params.searchUpdateFlag();
@@ -37,7 +46,7 @@ export function TableHeader({ params }) {
     <Accordion expanded={open} classes={{ root: 'table-header' }}>
       <AccordionSummary classes={{ root: 'header-summary', content: 'header-summary-content' }}>
         <AccordionSummary classes={{ root: 'header-summary', content: 'header-summary-content' }}>
-          {tableHeader.map((element: Column, index: number) => {
+          {tableHeader.map((element: TableHeaderItem, index: number) => {
             if (loading) {
               return (
                 <Skeleton
@@ -54,13 +63,10 @@ export function TableHeader({ params }) {
             } else {
               return (
                 <TableHeaderElement
+                  {...params}
+                  itemProps={{...params}}
                   key={index}
-                  params={{
-                    ...params,
-                    tableHeaderItem: element,
-                    openSearch: onOpen,
-                    type: type,
-                  }}
+                  tableHeaderItem={element}
                 />
               );
             }

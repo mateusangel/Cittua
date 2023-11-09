@@ -7,7 +7,8 @@ type DataItem = {
 type Column = {
   id: string;
   name: string;
-  selector: (data: DataItem) => string | number;
+  omit?: boolean;
+  selector: (data: DataItem) => any;
 };
 
 export const exportCSV = (data: DataItem[], columns: Column[], filename: string) => {
@@ -15,7 +16,7 @@ export const exportCSV = (data: DataItem[], columns: Column[], filename: string)
   const headers = filteredHeaders.map((column) => column.name);
   const keys = filteredHeaders.map((column) => column.id);
   const rows = data.map((item) => {
-    const resultItem = {};
+    const resultItem: any = {};
 
     // Formats the data for the CSV file //
     Object.keys(item).forEach((key) => {
@@ -38,13 +39,15 @@ export const exportCSV = (data: DataItem[], columns: Column[], filename: string)
   result += lineDelimiter;
 
   rows.forEach((item) => {
-    const ctr = 0;
+    let ctr = 0;
+    
     keys.forEach((key) => {
       if (ctr > 0) result += columnDelimiter;
 
       result += item[key];
       ctr++;
     });
+    
     result += lineDelimiter;
   });
   const blob = new Blob([result], { type: 'text/csv;charset=utf-8' });

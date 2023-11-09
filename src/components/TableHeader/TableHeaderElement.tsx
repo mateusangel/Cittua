@@ -1,33 +1,27 @@
-import ExportTableMenu from "./table_header_elements/ExportTableMenu"
-import HideColumnsMenu from "./table_header_elements/HideColumnsMenu"
-import NewTableItemBtn from "./table_header_elements/NewTableItemBtn"
-import SearchTableBtn from "./table_header_elements/SearchTableBtn"
+import ExportTableMenu, { ExportTableMenuProps } from "./table_header_elements/ExportTableMenu"
+import HideColumnsMenu, { HideColumnsMenuProps } from "./table_header_elements/HideColumnsMenu"
+import NewTableItemBtn, { NewTableItemBtnProps } from "./table_header_elements/NewTableItemBtn"
+import SearchTableBtn, { SearchTableBtnProps } from "./table_header_elements/SearchTableBtn"
 
+export type TableHeaderItem = 'exportTable' | 'searchTable' | 'newTableItem' | 'hideColumns'
 
-function TableHeaderElement({params}) {
+type TableHeaderElementProps = {
+	tableHeaderItem: TableHeaderItem,
+	itemProps: ExportTableMenuProps | HideColumnsMenuProps | NewTableItemBtnProps | SearchTableBtnProps
+}
+
+function TableHeaderElement(params: TableHeaderElementProps) {
 	
 	const { tableHeaderItem } = params
-	
-	switch (tableHeaderItem) {
-		case 'exportTable':
-			return (
-				<ExportTableMenu params={params}/>
-			)
-		case 'searchTable':
-			return (
-				<SearchTableBtn params={params}/>
-			)
-		case 'newTableItem':
-			return (
-				<NewTableItemBtn params={params}/>
-			)
-		case'hideColumns':
-			return (
-				<HideColumnsMenu params={params}/>
-			)
-		default:
-			return null
+
+	const componentToRender = {
+		exportTable: <ExportTableMenu {...params.itemProps as ExportTableMenuProps}/>,
+		searchTable: <SearchTableBtn {...params.itemProps as SearchTableBtnProps}/>,
+		newTableItem: <NewTableItemBtn {...params.itemProps as NewTableItemBtnProps}/>,
+		hideColumns: <HideColumnsMenu {...params.itemProps as HideColumnsMenuProps}/> 
 	}
+	
+	return componentToRender[tableHeaderItem]
 }
 
 export default TableHeaderElement

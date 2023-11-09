@@ -3,13 +3,11 @@ import Button from '@mui/material/Button';
 import IconSelector from '../../IconSelector';
 import { t } from 'i18next';
 
-type SearchTableBtnProps = {
-  params: {
-    openSearch: () => void;
-  };
+export type SearchTableBtnProps = {
+  openSearch: () => void;
 }
 
-function SearchTableBtn({ params }: SearchTableBtnProps) {
+function SearchTableBtn(params: SearchTableBtnProps) {
   return (
     <Button
       onClick={params.openSearch}

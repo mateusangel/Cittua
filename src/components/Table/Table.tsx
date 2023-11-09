@@ -1,10 +1,11 @@
 import { Avatar, Button, Skeleton } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import DataTable from "react-data-table-component";
+import DataTable, { SortOrder, TableColumn } from "react-data-table-component";
 import IconSelector from "../IconSelector";
 import { useState, useRef, useEffect, useMemo } from "react";
-import { TableHeader } from "../TableHeader/TableHeader";
-import { IGetTableItemsProps, getTableItems } from "../../data/dataApi";
+import { Column, TableHeader } from "../TableHeader/TableHeader";
+import { IGetTableItemsProps, getTableItems } from "../../data/dataTableApi";
+import { TableHeaderItem } from "../TableHeader/TableHeaderElement";
 
 interface Data {
   page: number;
@@ -33,11 +34,11 @@ interface TableProps {
     initialOrder: string;
     initialSort: string;
     hiddenColumns: string[];
-    tableHeader: string[];
+    tableHeader: TableHeaderItem[];
     hasSelectableRows: boolean;
   };
-
-  columns: object[];
+  columns: Column[];
+  tableType: string ;
 }
 
 interface SearchItem {
@@ -45,12 +46,12 @@ interface SearchItem {
   value: string;
 }
 
-type TableColumn = {
+type CustomTableColumn = {
   name: string;
   linkedOmit: string | null;
   omit?: boolean;
   id: string;
-};
+} & TableColumn<any>;
 
 type PageParams = {
   page?: number;
@@ -89,25 +90,22 @@ export function Table(props: TableProps) {
   });
   const [totalRows, setTotalRows] = useState(0);
   const [searchText, setSearchText] = useState<string[]>([]);
-  const [hideColumn, setHideColumn] = useState(
-    column.map((column) => (hiddenColumns.includes(column.id) ? true : false))
-  );
   const [updatedSearch, setUpdatedSearch] = useState(0);
   const [tableError, setTableError] = useState(false);
-  const [selectedRows, setSelectedRows] = useState([]);
-  const [action, setAction] = useState(null);
-  const previousController = useRef(null);
+  const previousController = useRef<HTMLFormElement>(null);
   const requestAborted = useRef(false);
 
-  // Assigning the state hideColumn to each 'omit' key from each column object//
-  const initialColumns = [...column] as TableColumn[];
 
-  initialColumns.forEach((column: TableColumn, index) => {
+  const hideColumn = column.map((column: any) => hiddenColumns.includes(column.id));
+  // Assigning the state hideColumn to each 'omit' key from each column object//
+  const initialColumns = [...column] as CustomTableColumn[];
+
+  initialColumns.forEach((column: CustomTableColumn, index) => {
     const linkedIndex =
       column.linkedOmit !== null
         ? initialColumns.findIndex(
-            (element) => element.id === column.linkedOmit
-          )
+          (element) => element.id === column.linkedOmit
+        )
         : index;
     column.omit = hideColumn[linkedIndex];
   });
@@ -122,10 +120,10 @@ export function Table(props: TableProps) {
 
     searchText.forEach((text: string, index: number) => {
       if (text) {
-        let field;
+        let field = "";
         switch (columns[index].name) {
           case "Nome":
-            field = column[index].id;
+            field = columns[index].id;
             break;
           case "Status":
             if (ativoRegex.test(text.toLowerCase())) {
@@ -168,18 +166,18 @@ export function Table(props: TableProps) {
   };
 
   // Save the values of the selected rows for use//
-  const handleSelectedRows = (allSelected: { selectedRows: [] }) => {
-    setSelectedRows(allSelected.selectedRows);
+  const handleSelectedRows = (selected: { selectedRows: any[] }) => {
+    console.log(selected.selectedRows);
   };
 
-  const handleSort = async (column: { id: string }, sortDirection: string) => {
+  const handleSort = async (column: TableColumn<any>, sortDirection: SortOrder) => {
     setLoading(true);
 
     const pageParams: PageParams = {
       ...tableParams,
       requestType: "get",
       order: sortDirection,
-      sortBy: typeof column === "object" ? column.id : null,
+      sortBy: typeof column === "object" ? String(column.id) : null,
     };
 
     try {
@@ -191,7 +189,7 @@ export function Table(props: TableProps) {
         setTableParams({
           ...tableParams,
           order: sortDirection,
-          sortBy: column.id,
+          sortBy: String(column.id),
         });
       } else {
         setTableError(true);
@@ -329,7 +327,6 @@ export function Table(props: TableProps) {
         if (response && response.success) {
           setTableData(response.data);
           requestAborted.current = false;
-          previousController.current = null;
         } else {
           if (!requestAborted.current) {
             setTableError(true);
@@ -362,12 +359,12 @@ export function Table(props: TableProps) {
               <IconSelector svg="Warning" classname="icon--warning-big" />
             </Avatar>
             <h1 className="error-page-title">
-              {t("tanent.table.errorTwo.title")}
+              {t(`${props.tableType}.table.errorTwo.title`)}
             </h1>
-            <p className="error-page-text">{t("tanent.table.errorTwo.text")}</p>
+            <p className="error-page-text">{t(`${props.tableType}.table.errorTwo.text`)}</p>
             <div className="c-controlBtns">
               <Button className="btn-primary btn-primary--large">
-                {t("tanent.table.errorTwo.btnText")}
+                {t(`${props.tableType}.table.errorTwo.btnText`)}
               </Button>
             </div>
           </div>
@@ -381,8 +378,8 @@ export function Table(props: TableProps) {
           <Avatar classes={{ root: "error-page__icon-wrapper" }}>
             <IconSelector svg="Warning" classname="icon--warning-big" />
           </Avatar>
-          <h1 className="error-page-title">{t("tanent.table.error.title")}</h1>
-          <p className="error-page-text">{t("tanent.table.error.text")}</p>
+          <h1 className="error-page-title">{t(`${props.tableType}.table.error.title`)}</h1>
+          <p className="error-page-text">{t(`${props.tableType}.table.error.text`)}</p>
         </div>
       </div>
     );
@@ -395,7 +392,7 @@ export function Table(props: TableProps) {
       progressPending={loading}
       progressComponent={
         <div className="c-table-loading">
-          {[...Array(10)].map((element, index) => (
+          {[...Array(10)].map((_element: any, index: number) => (
             <Skeleton
               key={index}
               animation="wave"
@@ -443,25 +440,15 @@ export function Table(props: TableProps) {
       onChangeRowsPerPage={handleRowsPerPageChange}
       onSelectedRowsChange={handleSelectedRows}
       subHeaderComponent={
-        <>
-          <TableHeader
-            params={{
-              type: type,
-              hideColumn: hideColumn,
-              setHideColumn: setHideColumn,
-              searchText: searchText,
-              setSearchText: setSearchText,
-              searchUpdateFlag: searchUpdateFlag,
-              loading: loading,
-              selectedRows: selectedRows,
-              action: action,
-              setAction: setAction,
-              hasSelectableRows: hasSelectableRows,
-              column: column,
-              ...props,
-            }}
-          />
-        </>
+        <TableHeader
+          type={type}
+          searchText={searchText}
+          setSearchText={setSearchText}
+          searchUpdateFlag={searchUpdateFlag}
+          loading={loading}
+          hasSelectableRows={hasSelectableRows}
+          {...props}
+        />
       }
       selectableRowsHighlight
       sortServer

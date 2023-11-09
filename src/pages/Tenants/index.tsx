@@ -4,11 +4,12 @@ import { StatusButton } from "../../components/Table/status/StatusButton";
 import { EditButton } from "../../components/Edit/EditButton";
 import { Table } from "../../components/Table/Table";
 import Header from "../../components/Header";
+import { TableHeaderItem } from "../../components/TableHeader/TableHeaderElement";
 
-type tableOptions = {
+type TableOptions = {
   hiddenColumns: string[];
   type: string;
-  tableHeader: string[];
+  tableHeader: TableHeaderItem[];
   initialSort: string;
   initialOrder: string;
   hasSelectableRows: boolean;
@@ -103,16 +104,16 @@ const tableColumns = [
   {
     id: "Editar",
     name: "Editar",
-    cell: (data: TableData) => <EditButton id={data.Editar} />,
+    cell: () => <EditButton />,
     sortable: false,
     searchable: false,
     linkedOmit: null,
   },
 ];
 
-export const tableConfig: tableOptions = {
+export const tableConfig: TableOptions = {
   hiddenColumns: [],
-  type: "tanent",
+  type: "tenant",
   tableHeader: ["hideColumns", "searchTable", "newTableItem"],
   initialSort: "date_create",
   initialOrder: "desc",
@@ -137,7 +138,7 @@ function Tenants() {
         <h1 className="page-title">{t("tenants.pageTitle")}</h1>
       </Header>
       <div className="c-main-content c-main-content--table">
-        <Table columns={tableColumns} OptionsData={tableConfig} />
+        <Table columns={tableColumns} OptionsData={tableConfig} tableType="tenant"/>
       </div>
     </>
   );

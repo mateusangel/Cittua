@@ -187,7 +187,7 @@
       }
     }
   },
-  "tanent": {
+  "tenant": {
     "table": {
       "error": {
         "title": "Não existem clientes cadastrados",
