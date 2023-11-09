@@ -192,4 +192,66 @@ li:before {
 .page-title {
 	font-family: $font-primary-regular;
 	font-size: 3.2rem;
+
 }
+
+.c-main-content--table {
+	max-height: 1200px;
+	overflow-y: auto;
+	white-space: pre-wrap;
+	word-wrap:break-word;
+
+	.rdt_Table {
+		font-family: $font-primary-regular;
+		font-size: 1.4rem;
+		cursor: pointer;
+	}
+	
+	.rdt_TableRow {
+		font-family: $font-primary-regular;
+		font-size: 1.3rem;
+	
+		
+		&:hover{
+			font-weight: bolder;
+
+		}
+	}
+
+
+	.rdt_TableHeadRow {
+		font-family: $font-primary-bold;
+		font-size: 1.4rem;
+	}
+
+	
+}
+
+.edit-btn-text{
+	font-size: 1.4rem;
+	line-height: 1.4rem;
+	color: $purple-heart !important;
+}
+
+/*====================================================================*/
+/* Menus
+/*====================================================================*/
+
+.menu-item {
+	font-family: $font-primary-regular;
+	font-size: 1.4rem;
+}
+
+
+.rdt_TableCell {
+	font-family: $font-primary-regular;
+	font-size: 1.4rem;
+	white-space: nowrap; 
+  }
+  
+  .rdt_TableHeadRow {
+	font-family: $font-primary-bold;
+	font-size: 1.4rem;
+	white-space: nowrap; 
+  }
+  

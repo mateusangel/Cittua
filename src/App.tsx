@@ -5,9 +5,9 @@ import './css/styles.scss';
 
 function App() {
   return (
-    <StyledEngineProvider injectFirst>
-      <MainRoutes/>
-    </StyledEngineProvider>
+      <StyledEngineProvider injectFirst>
+        <MainRoutes/>
+      </StyledEngineProvider>
   )
 }
 

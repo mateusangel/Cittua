@@ -56,6 +56,12 @@
 		margin-top: 1.2rem;
 	}
 
+	
+	&--btn-big{
+		padding: 0 6.6rem 0 6.6rem;
+
+	}
+
 }
 
 .btn-secondary {
@@ -64,6 +70,7 @@
 		background-color: t('btn-secondary-bg');
 		border: .1rem solid t('btn-secondary-border');
 		color: t('btn-secondary-text');
+		
 	}
 
 	&:hover {

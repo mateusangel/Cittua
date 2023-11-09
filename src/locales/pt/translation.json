@@ -1,174 +1,240 @@
 {
   "login": {
-		"pageTitle": "Login",
-		"formTitle": "Fique por dentro da situação da sua cidade",
-		"fields": {
-			"email": "Email",
-			"password": "Senha"
-		},
-		"placeholder": {
-			"email": "Digite aqui o seu email",
-			"password": "Digite aqui a sua senha"
-		},
-		"btn": {
-			"login": "Entrar",
-			"forgotPassword": "Esqueci minha senha"
-		}
-	},
-  "recovery": {
-		"pageTitle": "Recuperar senha",
-		"insertCodeTitle": "Digite o código enviado para o seu email",
-		"insertCodeText1": "Um código de 6 dígitos foi enviado para: {{email}}.",
-		"insertCodeText2": "Digite o código nos campos abaixo:",
-		"btnSendCode": "Enviar Código",
-		"btnResendCode": "Reenviar Código para o email",
-		"formTitle": "Redefinir Senha",
-		"fields": {
-			"newPassword": "Senha nova",
-			"confirmPassword": "Confirmar senha"
-		},
-		"btnSendNewPassword": "Redefinir senha",
-		"passwordTooltip": {
-			"title": "Sua senha deve ter:",
-			"rule1": "8 a 12 caracteres",
-			"rule2": "1 letra maiúscula",
-			"rule3": "1 letra minúscula",
-			"rule4": "1 número",
-			"rule5": "1 caracter especial"
-		}
-	},
-	"activate": {
-		"pageTitle": "Ativar usuário",
-		"insertCodeTitle": "Digite o código enviado para o seu email",
-		"insertCodeText1": "Um código de 6 dígitos foi enviado para o seu email.",
-		"insertCodeText2": "Digite o código nos campos abaixo:",
-		"btnSendCode": "Enviar Código",
-		"btnResendCode": "Reenviar Código para o email",
-		"formTitle": "Definir senha",
-		"fields": {
-			"newPassword": "Senha",
-			"confirmPassword": "Confirmar senha"
-		},
-		"btnSendNewPassword": "Definir senha"
-	},
-	"modal": {
-		"recovery": {
-			"title": "Recuperar senha",
-			"text": "Por favor, digite o email cadastrado na caixa abaixo e enviaremos as instruções para recuperar sua senha",
-			"field": "Email",
-			"btn": "Recuperar senha",
-			"successTitle": "Email enviado!",
-			"successText": "Por favor, confira a sua caixa de entrada e siga as instruções para recuperar sua senha",
-			"closeBtn": "Próximo",
-			"sendAgainBtn": "Enviar novamente",
-			"placeholder": "Digite aqui seu email"
-		},
-		"recoveryResult": {
-			"title": "Nova senha cadastrada",
-			"text": "Sua nova senha já está cadastrada no nosso sistema. Também enviamos uma confirmação para o seu email.",
-			"btn": "Voltar ao login"
-		}
-	},
-	"sidebar": {
-		"tenants": "Tenant",
-		"users": "Usuários",
-		"profiles": "Perfis",
-		"access": "Acessos",
-		"notifications": "Notificações"
-	},
-	"tenants": {
-		"pageTitle": "Tenant"
-	},
-	"users": {
-		"pageTitle": "Usuários"
-	},
-	"profiles": {
-		"pageTitle": "Perfis"
-	},
-	"access": {
-		"pageTitle": "Acessos"
-	},
-	"notifications": {
-		"pageTitle": "Notificações"
-	},
-	"errorPage": {
-		"message": {
-			"pageNotFound": {
-				"title": "Não encontramos a página que você está procurando.",
-				"text": "A página que você procurou não existe ou mudou de endereço."
-			},
-			"serverError": {
-				"title": "Tivemos um erro em nosso servidor.",
-				"text": "Por isso, não conseguimos processar a sua solicitação. Estamos trabalhando para resolver o problema. Tente recarregar a página ou contate o nosso suporte."
-			},
-			"jsError": {
-				"title": "Ocorreu um erro inesperado.",
-				"text": "Estamos trabalhando para resolver esse problema! Tente carregar a página dentro de alguns minutos ou entre em contato com nosso suporte."
-			},
-			"token": {
-				"failed": {
-					"title": "Sessão expirada",
-					"text": "A sua sessão expirou. Favor logar novamente."
-				},
-				"expired": {
-					"title": "Sessão expirada",
-					"text": "A sua sessão expirou. Favor logar novamente."
-				},
-				"invalid": {
-					"title": "Token inválido",
-					"text": "Token de autorização inválido. Favor logar novamente."
-				},
-				"notFound": {
-					"title": "Token não encontrado",
-					"text": "Token de autorização não encontrado. Por favor, entre em contato com o suporte."
-				}
-			}
-		},
-		"primaryBtn": {
-			"pageNotFound": "Voltar à página inicial",
-			"serverError": "Recarregar página",
-			"jsError": "Recarregar página",
-			"formError": "Voltar para a lista",
-			"token": {
-				"failed": "Voltar para login",
-				"expired": "Voltar para login",
-				"invalid": "Voltar para login",
-				"notFound": "Voltar para login"
-			}
-		},
-		"secondaryBtn": {
-			"serverError": "Voltar à página inicial",
-			"jsError": "Voltar à página inicial"
-		}
-	},
-	"footer": {
-		"text": "Cittua, um produto Wiiglo. Todos os direitos reservados, 2022"
-	},
-  "common": {
-		"inputErrors": {
-			"fieldRequired": "Este campo é obrigatório",
-			"invalidUsername": "Email inválido",
-			"loginUnauthorized": "Usuário e/ou senha inválidos",
-			"loginError": "Ocorreu um erro e não foi possível realizar o login. Tente novamente.",
-			"invalidEmail": "Email inválido",
-			"verifyCaptcha": "É necessário verificar o captcha",
-			"lengthError": "Deve conter entre 8 a 12 caracteres",
-			"numberError": "Deve conter 1 número",
-			"lowerCaseError": "Deve conter 1 letra minúscula",
-			"upperCaseError": "Deve conter 1 letra maiúscula",
-			"specialCharError": "Deve conter 1 caracter especial !@#$%^&<>?~_+\\-=",
-			"forbiddenCharError": "*.()[]{};:,¨\"'\\/| e espaço não são permitidos",
-			"invalidPassword": "Senha inválida",
-			"confirmPassInvalid": "As senhas digitadas não coincidem"
-		},
-    "form": {
-			"btn": {
-				"saveBtn": "Salvar",
-				"backBtn": "Voltar",
-				"cancelBtn": "Cancelar",
-				"forwardBtn": "Avançar",
-				"loading": "Enviando"
-			}
+    "pageTitle": "Login",
+    "formTitle": "Fique por dentro da situação da sua cidade",
+    "fields": {
+      "email": "Email",
+      "password": "Senha"
+    },
+    "placeholder": {
+      "email": "Digite aqui o seu email",
+      "password": "Digite aqui a sua senha"
+    },
+    "btn": {
+      "login": "Entrar",
+      "forgotPassword": "Esqueci minha senha"
     }
+  },
+  "recovery": {
+    "pageTitle": "Recuperar senha",
+    "insertCodeTitle": "Digite o código enviado para o seu email",
+    "insertCodeText1": "Um código de 6 dígitos foi enviado para: {{email}}.",
+    "insertCodeText2": "Digite o código nos campos abaixo:",
+    "btnSendCode": "Enviar Código",
+    "btnResendCode": "Reenviar Código para o email",
+    "formTitle": "Redefinir Senha",
+    "fields": {
+      "newPassword": "Senha nova",
+      "confirmPassword": "Confirmar senha"
+    },
+    "btnSendNewPassword": "Redefinir senha",
+    "passwordTooltip": {
+      "title": "Sua senha deve ter:",
+      "rule1": "8 a 12 caracteres",
+      "rule2": "1 letra maiúscula",
+      "rule3": "1 letra minúscula",
+      "rule4": "1 número",
+      "rule5": "1 caracter especial"
+    }
+  },
+  "activate": {
+    "pageTitle": "Ativar usuário",
+    "insertCodeTitle": "Digite o código enviado para o seu email",
+    "insertCodeText1": "Um código de 6 dígitos foi enviado para o seu email.",
+    "insertCodeText2": "Digite o código nos campos abaixo:",
+    "btnSendCode": "Enviar Código",
+    "btnResendCode": "Reenviar Código para o email",
+    "formTitle": "Definir senha",
+    "fields": {
+      "newPassword": "Senha",
+      "confirmPassword": "Confirmar senha"
+    },
+    "btnSendNewPassword": "Definir senha"
+  },
+  "modal": {
+    "recovery": {
+      "title": "Recuperar senha",
+      "text": "Por favor, digite o email cadastrado na caixa abaixo e enviaremos as instruções para recuperar sua senha",
+      "field": "Email",
+      "btn": "Recuperar senha",
+      "successTitle": "Email enviado!",
+      "successText": "Por favor, confira a sua caixa de entrada e siga as instruções para recuperar sua senha",
+      "closeBtn": "Próximo",
+      "sendAgainBtn": "Enviar novamente",
+      "placeholder": "Digite aqui seu email"
+    },
+    "recoveryResult": {
+      "title": "Nova senha cadastrada",
+      "text": "Sua nova senha já está cadastrada no nosso sistema. Também enviamos uma confirmação para o seu email.",
+      "btn": "Voltar ao login"
+    }
+  },
+  "sidebar": {
+    "tenants": "Tenant",
+    "users": "Usuários",
+    "profiles": "Perfis",
+    "access": "Acessos",
+    "notifications": "Notificações"
+  },
+  "tenants": {
+    "pageTitle": "Tenant"
+  },
+  "users": {
+    "pageTitle": "Usuários"
+  },
+  "profiles": {
+    "pageTitle": "Perfis"
+  },
+  "access": {
+    "pageTitle": "Acessos"
+  },
+  "notifications": {
+    "pageTitle": "Notificações"
+  },
+  "errorPage": {
+    "message": {
+      "pageNotFound": {
+        "title": "Não encontramos a página que você está procurando.",
+        "text": "A página que você procurou não existe ou mudou de endereço."
+      },
+      "serverError": {
+        "title": "Tivemos um erro em nosso servidor.",
+        "text": "Por isso, não conseguimos processar a sua solicitação. Estamos trabalhando para resolver o problema. Tente recarregar a página ou contate o nosso suporte."
+      },
+      "jsError": {
+        "title": "Ocorreu um erro inesperado.",
+        "text": "Estamos trabalhando para resolver esse problema! Tente carregar a página dentro de alguns minutos ou entre em contato com nosso suporte."
+      },
+      "token": {
+        "failed": {
+          "title": "Sessão expirada",
+          "text": "A sua sessão expirou. Favor logar novamente."
+        },
+        "expired": {
+          "title": "Sessão expirada",
+          "text": "A sua sessão expirou. Favor logar novamente."
+        },
+        "invalid": {
+          "title": "Token inválido",
+          "text": "Token de autorização inválido. Favor logar novamente."
+        },
+        "notFound": {
+          "title": "Token não encontrado",
+          "text": "Token de autorização não encontrado. Por favor, entre em contato com o suporte."
+        }
+      }
+    },
+    "primaryBtn": {
+      "pageNotFound": "Voltar à página inicial",
+      "serverError": "Recarregar página",
+      "jsError": "Recarregar página",
+      "formError": "Voltar para a lista",
+      "token": {
+        "failed": "Voltar para login",
+        "expired": "Voltar para login",
+        "invalid": "Voltar para login",
+        "notFound": "Voltar para login"
+      }
+    },
+    "secondaryBtn": {
+      "serverError": "Voltar à página inicial",
+      "jsError": "Voltar à página inicial"
+    }
+  },
+  "footer": {
+    "text": "Cittua, um produto Wiiglo. Todos os direitos reservados, 2022"
+  },
+  "common": {
+    "inputErrors": {
+      "fieldRequired": "Este campo é obrigatório",
+      "invalidUsername": "Email inválido",
+      "loginUnauthorized": "Usuário e/ou senha inválidos",
+      "loginError": "Ocorreu um erro e não foi possível realizar o login. Tente novamente.",
+      "invalidEmail": "Email inválido",
+      "verifyCaptcha": "É necessário verificar o captcha",
+      "lengthError": "Deve conter entre 8 a 12 caracteres",
+      "numberError": "Deve conter 1 número",
+      "lowerCaseError": "Deve conter 1 letra minúscula",
+      "upperCaseError": "Deve conter 1 letra maiúscula",
+      "specialCharError": "Deve conter 1 caracter especial !@#$%^&<>?~_+\\-=",
+      "forbiddenCharError": "*.()[]{};:,¨\"'\\/| e espaço não são permitidos",
+      "invalidPassword": "Senha inválida",
+      "confirmPassInvalid": "As senhas digitadas não coincidem"
+    },
+    "form": {
+      "btn": {
+        "saveBtn": "Salvar",
+        "backBtn": "Voltar",
+        "cancelBtn": "Cancelar",
+        "forwardBtn": "Avançar",
+        "loading": "Enviando"
+      }
+    },
+    "table": {
+      "rangeSeparatorText": "de",
+      "search": {
+        "Nome": "Procurar nome",
+        "E-mail": "Procurar E-mail",
+        "profile_name": "Procurar perfil",
+        "cnpj": "Procurar CNPJ",
+        "creation_date": "Procurar data",
+        "create_date": "Procurar data",
+        "Cadastro": "Procurar Cadastro",
+        "Atualização": "Procurar Atualização",
+        "Vigência": "Vigência",
+        "humidity": "Procurar nível",
+        "Status": "Procurar Status"
+      }
+    }
+  },
+  "tanent": {
+    "table": {
+      "error": {
+        "title": "Não existem clientes cadastrados",
+        "text": "Clique no botão “Novo cliente” para cadastrar"
+      },
+      "errorTwo": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Tente recarregar a página no botão abaixo",
+        "btnText": "Recarregar página"
+      },
+      "action-btn": {
+        "edit": "Editar"
+      }
+    },
+    "tableColumns": {
+      "Nome": "nome",
+      "E-mail": "E-mail",
+      "cnpj": "CNPJ",
+      "Editar": "Editar",
+      "Status": "Status",
+      "Cadastro": "Cadastro",
+      "Atualização": "Atualização",
+      "Vigência": "Vigência"
+    },
+    "newItemBtn": "Novo cliente"
+  },
+  "actionbutton": {
+    "hideColumns": "Ocultar Colunas",
+    "search": "Buscar"
+  },
+  "filter": {
+    "tenant_name": "tenant_name",
+    "status_tenant": "status_tenant"
+  },
+  "tableColumns": {
+    "Nome": "nome",
+    "E-mail": "E-mail",
+    "cnpj": "CNPJ",
+    "Editar": "Editar",
+    "Status": "Status",
+    "Cadastro": "Cadastro",
+    "Atualização": "Atualização",
+    "Vigência": "Vigência",
+    "Tipo": "Tipo",
+    "Tenant": "Tenant",
+    "Perfis": "Perfis",
+    "Recorrência": "Recorrência",
+    "Detalhes": "Detalhes"
   }
 }

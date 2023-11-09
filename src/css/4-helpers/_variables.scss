@@ -48,6 +48,7 @@ $your-pink: #F8BBBA;
 $harley-davidson-orange: #DB1A17;
 $falu-red: #8A100F;
 $manatee: #8A92A6;
+$gray:#595959;
 
 /*====================================================================*/
 /*  App Colors
@@ -62,6 +63,7 @@ $color-secondary-light: $lavender;
 $color-secondary-base: $medium-purple;
 $color-secondary-dark: $persian-indigo;
 $color-secondary-darker: $jaguar;
+$color-secondary-alternative:$gray;
 
 $color-neutral-lightest: $white;
 $color-neutral-lighter: $white-smoke;
@@ -144,9 +146,10 @@ $themes: (
 			tb-bg: $color-neutral-lightest,
 			tb-text: $color-neutral-darkest,
 			tb-item-border: $color-neutral-light,
-			tb-status-active: $color-helper-light,
+			tb-status-active: $purple-heart,
+			tb-status-text: $lavender,
 			tb-status-inactive: $color-neutral-lighter,
-			tb-status-text: $color-neutral-darkest,
+			tb-status-text-two: $color-secondary-alternative,
 			tb-search-input-border: $color-neutral-light,
 			tb-row-hover-bg: $color-primary-light,
 			tb-row-hover-text: $color-primary-base,

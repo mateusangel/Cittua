@@ -110,3 +110,29 @@
 		align-items: center;
 	}
 }
+
+.input-search {
+	font-size: 1.2rem;
+	max-width: 10rem;
+	min-width: 16rem;
+	height: 4rem;
+	border-radius: .4rem;
+	padding-left: 3.6rem;
+	z-index: 1;
+	
+
+	@include themed() {
+		background-color: t('tb-bg');
+		border: .1rem solid t('tb-search-input-border');
+		color: t('tb-text');
+	}
+
+	&--hidden {
+		visibility: hidden;
+	}
+
+	&:focus {
+		outline: none;
+		border: .1rem solid $color-primary-base;
+	}
+}
