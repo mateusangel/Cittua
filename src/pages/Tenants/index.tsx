@@ -138,7 +138,11 @@ function Tenants() {
         <h1 className="page-title">{t("tenants.pageTitle")}</h1>
       </Header>
       <div className="c-main-content c-main-content--table">
-        <Table columns={tableColumns} OptionsData={tableConfig} tableType="tenant"/>
+        <Table
+          columns={tableColumns}
+          OptionsData={tableConfig}
+          tableType="tenant"
+        />
       </div>
     </>
   );

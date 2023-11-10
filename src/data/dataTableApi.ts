@@ -1,37 +1,38 @@
-import { RequestDataProps, requestData } from "./dataApi"
+import { RequestDataProps, requestData } from "./dataApi";
 
 export interface IGetTableItemsProps {
-  body?: any[]
-  requestUrl: string
+  body?: any[];
+  requestUrl: string;
   options: {
-    page: string | number,
-    perPage: string | number,
-    sortBy: string,
-    order: string,
-    search: any[],
-    signal?: AbortSignal
-  }
+    page: string | number;
+    perPage: string | number;
+    sortBy: string;
+    order: string;
+    search: any[];
+    signal?: AbortSignal;
+  };
 }
 
 export const changeTableItemStatus = async (params: IGetTableItemsProps) => {
-
   const requestParams = {
-    method: 'post',
+    method: "post",
     url: `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}`,
     body: JSON.stringify({
       ...params.body,
     }),
-    retries: 3
+    retries: 3,
   } satisfies RequestDataProps;
 
-  return (await requestData(requestParams)).data
-}
+  return (await requestData(requestParams)).data;
+};
 
 export const getTableItems = async (params: IGetTableItemsProps) => {
-  let stringSearch = ''
+  let stringSearch = "";
 
   if (params.options.search.length !== 0) {
-    stringSearch = params.options.search.map(item => JSON.stringify(item)).join(',')
+    stringSearch = params.options.search
+      .map((item) => JSON.stringify(item))
+      .join(",");
   }
 
   const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?
@@ -39,31 +40,13 @@ export const getTableItems = async (params: IGetTableItemsProps) => {
     &perPage=${params.options.perPage}
     &sortBy=${params.options.sortBy}
     &order=${params.options.order}
-    &search=[${encodeURIComponent(stringSearch)}]`
+    &search=[${encodeURIComponent(stringSearch)}]`;
 
   const requestParams = {
-    method: 'get',
+    method: "get",
     url: url,
-    retries: 3
+    retries: 3,
   } satisfies RequestDataProps;
 
-  return (await requestData(requestParams)).data
-}
-
-type IGetTableItemProps = {
-  method: 'get' | 'post' | 'put' | 'delete' | 'patch',
-  url: string,
-  id: string
-}
-
-export const getTableItem = async (params: IGetTableItemProps) => {
-  const options = {}
-  const requestParams = {
-    method: params.method,
-    url: `${import.meta.env.VITE_SERVICE_URL}/${params.url}/${params.id}`,
-    options: options,
-    retries: 3
-  }
-
-  return (await requestData(requestParams)).data
-}
+  return requestData(requestParams).then((response) => response);
+};

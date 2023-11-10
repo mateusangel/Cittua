@@ -4,7 +4,8 @@ import Button from "@mui/material/Button";
 
 export type NewTableItemBtnProps = {
   type: string;
-}
+  openSearch?: (open: boolean) => void;
+};
 
 function NewTableItemBtn(params: NewTableItemBtnProps) {
   const { t } = useTranslation();

@@ -38,7 +38,7 @@ interface TableProps {
     hasSelectableRows: boolean;
   };
   columns: Column[];
-  tableType: string ;
+  tableType: string;
 }
 
 interface SearchItem {
@@ -94,9 +94,10 @@ export function Table(props: TableProps) {
   const [tableError, setTableError] = useState(false);
   const previousController = useRef<HTMLFormElement>(null);
   const requestAborted = useRef(false);
-
-
-  const hideColumn = column.map((column: any) => hiddenColumns.includes(column.id));
+  const isMounted = useRef(true);
+  const [hideColumn, setHideColumn] = useState(
+    column.map((column: any) => hiddenColumns.includes(column.id))
+  );
   // Assigning the state hideColumn to each 'omit' key from each column object//
   const initialColumns = [...column] as CustomTableColumn[];
 
@@ -104,8 +105,8 @@ export function Table(props: TableProps) {
     const linkedIndex =
       column.linkedOmit !== null
         ? initialColumns.findIndex(
-          (element) => element.id === column.linkedOmit
-        )
+            (element) => element.id === column.linkedOmit
+          )
         : index;
     column.omit = hideColumn[linkedIndex];
   });
@@ -170,31 +171,42 @@ export function Table(props: TableProps) {
     console.log(selected.selectedRows);
   };
 
-  const handleSort = async (column: TableColumn<any>, sortDirection: SortOrder) => {
+  const handleSort = async (
+    column: TableColumn<any>,
+    sortDirection: SortOrder
+  ) => {
     setLoading(true);
 
     const pageParams: PageParams = {
       ...tableParams,
       requestType: "get",
       order: sortDirection,
-      sortBy: typeof column === "object" ? String(column.id) : null,
+      sortBy:
+        typeof column === "object" && column.id ? String(column.id) : null,
     };
 
     try {
-      const response = await getTableItems(
-        getRequestParams(pageParams as Data)
-      );
-      if (response && response.success) {
-        setTableData(response.data);
-        setTableParams({
-          ...tableParams,
-          order: sortDirection,
-          sortBy: String(column.id),
-        });
+      if (pageParams.sortBy !== null) {
+        const response = await getTableItems(
+          getRequestParams(pageParams as Data)
+        );
+
+        if (response && response.success) {
+          setTableData(response.data);
+          setTableParams({
+            ...tableParams,
+            order: sortDirection,
+            sortBy: String(column.id),
+          });
+        } else {
+          setTableError(true);
+          setTableData([]);
+        }
       } else {
         setTableError(true);
         setTableData([]);
       }
+
       setLoading(false);
     } catch (error) {
       setTableError(true);
@@ -204,6 +216,8 @@ export function Table(props: TableProps) {
   };
 
   const handlePageChange = async (page: number) => {
+    if (!isMounted.current) return;
+
     setLoading(true);
 
     const pageParams: PageParams = {
@@ -216,26 +230,33 @@ export function Table(props: TableProps) {
       const response = await getTableItems(
         getRequestParams(pageParams as Data)
       );
-      if (response && response.success) {
-        setTableData(response.data);
-        setTableParams({
-          ...tableParams,
-          page: page,
-        });
-      } else {
+
+      if (isMounted.current) {
+        if (response && response.success) {
+          setTableData(response.data);
+          setTableParams({
+            ...tableParams,
+            page: page,
+          });
+        } else {
+          setTableError(true);
+          setTableData([]);
+        }
+      }
+    } catch (error) {
+      if (isMounted.current) {
         setTableError(true);
         setTableData([]);
       }
+    }
 
-      setLoading(false);
-    } catch (error) {
-      setTableError(true);
-      setTableData([]);
+    if (isMounted.current) {
       setLoading(false);
     }
   };
-
   const handleRowsPerPageChange = async (newPerPage: number) => {
+    if (!isMounted.current) return;
+
     setLoading(true);
 
     const pageParams: PageParams = {
@@ -248,55 +269,68 @@ export function Table(props: TableProps) {
       const response = await getTableItems(
         getRequestParams(pageParams as Data)
       );
-      if (response && response.success) {
-        setTableData(response.data);
-        setTableParams({
-          ...tableParams,
-          perPage: newPerPage,
-        });
-      } else {
+
+      if (isMounted.current) {
+        if (response && response.success) {
+          setTableData(response.data);
+          setTableParams({
+            ...tableParams,
+            perPage: newPerPage,
+          });
+        } else {
+          setTableError(true);
+          setTableData([]);
+        }
+      }
+    } catch (error) {
+      if (isMounted.current) {
         setTableError(true);
         setTableData([]);
       }
+    }
 
-      setLoading(false);
-    } catch (error) {
-      setTableError(true);
-      setTableData([]);
+    if (isMounted.current) {
       setLoading(false);
     }
   };
-
   // Get initial table data//
   const fetchData = async () => {
+    if (!isMounted.current) return;
+
+    setLoading(true);
+
     try {
       const pageParams: PageParams = {
         ...tableParams,
         requestType: "get",
+        page: 1,
       };
 
       const response = await getTableItems(
         getRequestParams(pageParams as Data)
       );
-      if (response && response.success) {
-        setTableData(response.data);
-      } else {
+
+      if (isMounted.current) {
+        if (response && response.success) {
+          setTableData(response.data);
+        } else {
+          setTableError(true);
+          setTableData([]);
+        }
+
+        setTableParams({
+          ...tableParams,
+          page: 1,
+        });
+
+        setTotalRows(response.page_info.total);
+      }
+    } catch (error) {
+      if (isMounted.current) {
         setTableError(true);
         setTableData([]);
       }
-
-      setTableParams({
-        ...tableParams,
-        page: 1,
-      });
-
-      setTotalRows(response.page_info.total);
-    } catch (error) {
-      setTableError(true);
-      setTableData([]);
     }
-
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -305,7 +339,7 @@ export function Table(props: TableProps) {
 
   // Update table data on each search input change//
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchDataSearch = async () => {
       if (previousController.current) {
         previousController.current.abort();
         requestAborted.current = true;
@@ -347,8 +381,16 @@ export function Table(props: TableProps) {
       }
     };
 
-    fetchData();
+    fetchDataSearch();
   }, [updatedSearch]);
+
+  useEffect(() => {
+    isMounted.current = true;
+
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
   function getNoData() {
     if (tableError) {
@@ -361,7 +403,9 @@ export function Table(props: TableProps) {
             <h1 className="error-page-title">
               {t(`${props.tableType}.table.errorTwo.title`)}
             </h1>
-            <p className="error-page-text">{t(`${props.tableType}.table.errorTwo.text`)}</p>
+            <p className="error-page-text">
+              {t(`${props.tableType}.table.errorTwo.text`)}
+            </p>
             <div className="c-controlBtns">
               <Button className="btn-primary btn-primary--large">
                 {t(`${props.tableType}.table.errorTwo.btnText`)}
@@ -378,8 +422,12 @@ export function Table(props: TableProps) {
           <Avatar classes={{ root: "error-page__icon-wrapper" }}>
             <IconSelector svg="Warning" classname="icon--warning-big" />
           </Avatar>
-          <h1 className="error-page-title">{t(`${props.tableType}.table.error.title`)}</h1>
-          <p className="error-page-text">{t(`${props.tableType}.table.error.text`)}</p>
+          <h1 className="error-page-title">
+            {t(`${props.tableType}.table.error.title`)}
+          </h1>
+          <p className="error-page-text">
+            {t(`${props.tableType}.table.error.text`)}
+          </p>
         </div>
       </div>
     );
@@ -442,6 +490,8 @@ export function Table(props: TableProps) {
       subHeaderComponent={
         <TableHeader
           type={type}
+          hideColumn={hideColumn}
+          setHideColumn={setHideColumn}
           searchText={searchText}
           setSearchText={setSearchText}
           searchUpdateFlag={searchUpdateFlag}

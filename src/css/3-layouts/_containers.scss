@@ -300,3 +300,14 @@
 		}
 	}
 }
+
+.c-table-loading {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	width: 100%;
+	padding: 0 2rem;
+	@include themed() {
+		background-color: t('tb-bg');
+	}
+}
