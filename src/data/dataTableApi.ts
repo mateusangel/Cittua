@@ -35,12 +35,7 @@ export const getTableItems = async (params: IGetTableItemsProps) => {
       .join(",");
   }
 
-  const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?
-    page=${params.options.page}
-    &perPage=${params.options.perPage}
-    &sortBy=${params.options.sortBy}
-    &order=${params.options.order}
-    &search=[${encodeURIComponent(stringSearch)}]`;
+  const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?page=${params.options.page}&perPage=${params.options.perPage}&sortBy=${params.options.sortBy}&order=${params.options.order}&search=[${encodeURIComponent(stringSearch)}]`;
 
   const requestParams = {
     method: "get",
