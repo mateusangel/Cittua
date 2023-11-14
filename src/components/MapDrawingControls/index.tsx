@@ -8,7 +8,7 @@ import "@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css"
 
 type FeaturesProps = {features: unknown[]}
 
-type Props = { handleMapChange: (features: unknown[]) => void, mapValue?: GeoJsonObject[] }
+type Props = { handleMapChange: (features: unknown[]) => void, mapValue: GeoJsonObject[] }
 
 function MapDrawingControls(params: Props) {
 	const context = useLeafletContext()
@@ -57,7 +57,7 @@ function MapDrawingControls(params: Props) {
 		if (mapValue?.length !== 0) {
 			L.geoJSON(mapValue).addTo(leafletContainer)
 		}
-	}, [leafletContainer, mapValue])
+	}, [])
 
 	return null
 }

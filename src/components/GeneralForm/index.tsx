@@ -126,7 +126,7 @@ function GeneralForm({params, children}: {params: FormParams, children: (formPro
 
 		fetchData()
 		
-	}, [itemId, formType, getItemValue])
+	}, [itemId])
 
 	return (
 		<>
