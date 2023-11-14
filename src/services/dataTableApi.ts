@@ -1,4 +1,4 @@
-import { RequestDataProps, requestData } from "./dataApi";
+import { RequestDataProps, requestData } from "./dataAPI";
 
 export interface IGetTableItemsProps {
   body?: any[];

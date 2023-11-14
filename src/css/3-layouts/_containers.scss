@@ -8,7 +8,7 @@
 .c-dashboard-main-content {
 	display: flex;
 	flex-direction: column;
-	width: calc(100% - 28rem);
+	width: calc(100% - 26rem);
  	margin-left: 26rem;
 	@include themed() {
 		background-color: t('secondary-bg')
@@ -309,5 +309,15 @@
 	padding: 0 2rem;
 	@include themed() {
 		background-color: t('tb-bg');
+	}
+}
+
+.c-page-content {
+	border-radius: .4rem;
+	margin: 1.6rem;
+
+	@include themed() {
+		border: .1rem solid t('primary-border');
+		background-color: t('primary-bg');
 	}
 }

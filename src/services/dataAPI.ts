@@ -1,5 +1,6 @@
 import { Cookies } from "react-cookie";
 import { redirect } from "react-router-dom";
+import { PassErrorProvider } from "../context/ErrorProvider";
 
 type RefreshTokenProps = {
   token: string;
@@ -52,6 +53,7 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
     const response = await fetch(params.url, {
       method: params?.method.toUpperCase(),
       headers: getHeaders(userInfo.access_token),
+      body: params?.body,
     });
 
     if (response.status === 401 && params.retries > 0) {
@@ -68,6 +70,8 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
         return requestData(params);
       }
 
+      PassErrorProvider.setErrorType(userInfo.type)
+      PassErrorProvider.setErrorStatus(true)
       return userInfo;
     }
 

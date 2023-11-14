@@ -15,7 +15,7 @@
 }
 
 .general-form {
-	width: 55%;
+	width: 100%;
 	padding: 2rem;
 }
 
@@ -33,9 +33,24 @@
 	}
 }
 
+.c-range-input {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+
 .label {
 	display: block;
 	margin-bottom: .4rem;
+	@include themed() {
+		color: t('input-label');
+	}
+}
+
+.separator-label {
+	display: block;
+	margin: 1.2rem 2rem 0 2rem;
 	@include themed() {
 		color: t('input-label');
 	}
@@ -109,6 +124,288 @@
 		display: flex;
 		align-items: center;
 	}
+}
+
+.c-form-page {
+	display: flex;
+	flex-direction: column;
+}
+
+.c-form-btn {
+	display: flex;
+	flex-direction: row;
+	margin-top: 2rem;
+}
+
+.c-form-tabs {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	border-bottom: .1rem solid $color-neutral-light;
+	height: 8rem;
+	padding: 0;
+
+}
+
+.c-form-tab-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+
+.form-tab-btn {
+	padding: 0 1rem;
+	margin: 0;
+	height: 8rem;
+	@include themed() {
+		color: t('form-tab-text');
+	}
+
+	.MuiStepLabel-iconContainer {
+		padding-right: .2rem;
+	}
+
+	.MuiStepLabel-root {
+		align-items: flex-end;
+	}
+
+	.MuiStepLabel-label {
+		line-height: normal;
+		@include themed() {
+			color: t('form-tab-text');
+		}
+	}
+
+	&--active {
+		@include themed() {
+			color: t('form-tab-active');
+			border-bottom: .2rem solid t('form-tab-active');
+			.MuiStepLabel-label {
+				color: t('form-tab-active');
+			}
+		}
+	}
+}
+
+.form-content {
+	width: 55%;
+}
+
+.skeleton-form-input {
+	height: 4rem;
+	border-radius: .4rem;
+}
+
+.skeleton-form-label {
+	height: 1.6rem;
+	width: 30%;
+	margin-bottom: .4rem;
+	border-radius: .4rem;
+}
+
+.skeleton-form-btn {
+	height: 4.8rem;
+	width: 16rem;
+	border-radius: .4rem;
+}
+
+.c-map-input {
+	width: 100%;
+	margin-top: 1.6rem;
+	height: 60rem;
+
+	@include themed() {
+		background-color: t('primary-bg');
+	}
+}
+
+.c-map-error {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.c-radio-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: .5rem 1.2rem .5rem 0;
+	padding: .5rem 1rem .5rem 2rem;
+	border-radius: 5rem;
+	border: .1rem solid $color-neutral-light;
+
+	&--checked {
+		background-color: $color-primary-base;
+		color: $color-neutral-lightest;
+	}
+
+	&--very-high-risk {
+		border: .1rem solid $color-warning-dark;
+	}
+
+	&--checked-vh-risk {
+		background-color: $color-warning-dark;
+		color: $color-neutral-lightest;
+	}
+
+	&--high-risk {
+		border: .1rem solid $color-warning-base;
+	}
+
+	&--checked-high-risk {
+		background-color: $color-warning-base;
+		color: $color-neutral-lightest;
+	}
+
+	&--medium-risk {
+		border: .1rem solid $color-highlight-base;
+	}
+
+	&--checked-medium-risk {
+		background-color: $color-highlight-base;
+		color: $color-neutral-lightest;
+	}
+
+	&--low-risk {
+		border: .1rem solid $color-helper-base;
+	}
+
+	&--checked-low-risk {
+		background-color: $color-helper-base;
+		color: $color-neutral-lightest;
+	}
+
+	.MuiRadio-root {
+		padding: 0;
+		padding-right: .9rem;
+	}
+}
+
+.c-range-slider {
+	display: flex;
+	flex-direction: row;
+	width: 70%;
+	padding: 3.2rem 0;
+}
+
+.range-slider-input {
+	height: 4rem;
+	border: .1rem solid $color-neutral-light;
+	border-radius: .4rem;
+	padding: .7rem .8rem;
+	@include themed() {
+		background-color: t('input-bg');
+		color: t('primary-text');
+	}
+
+	&::-webkit-inner-spin-button{
+    opacity:1;
+  }
+
+  &:focus {
+		outline: none;
+		@include themed() {
+			border: .1rem solid t('input-focus');
+		}
+	}
+
+	&:disabled {
+		@include themed() {
+			background-color: t('input-disabled-bg');
+		}
+	}
+
+	&--error, &--error:focus {
+		outline: none;
+		border: .1rem solid $color-warning-base;
+	}
+}
+
+.range-slider {
+	margin: 0 3.2rem;
+	height: 1.2rem;
+
+	.MuiSlider-rail {
+		background-color: $color-primary-base;
+		opacity: .2;
+	}
+
+	.MuiSlider-track {
+		background-color: $color-primary-base;
+	}
+
+	.MuiSlider-thumb {
+		background-color: $color-neutral-lightest;
+	}
+
+	.MuiSlider-valueLabel {
+		background-color: $color-primary-base;
+		color: $color-neutral-lightest;
+	}
+}
+
+.c-text-counter {
+	margin: .3rem 0;
+}
+
+.c-page-title {
+	display: flex;
+	align-items: center;
+	padding: 3.2rem 1.6rem;
+}
+
+.page-title-text {
+	margin-left: .8rem;
+	@include themed() {
+		color: t('primary-text');
+	}
+}
+
+.toggle-group-input {
+	flex-wrap: wrap;
+	margin: 1rem 0;
+
+	.MuiToggleButtonGroup-grouped:not(:last-of-type) {
+		border-radius: 10rem;
+	}
+
+	.MuiToggleButtonGroup-grouped:not(:first-of-type) {
+		border: .1rem solid $color-neutral-light;
+		border-radius: 10rem;
+	}
+
+	.Mui-selected {
+		background-color: $color-primary-base;
+		color: $color-neutral-lightest;
+
+		&:hover {
+			background-color: $color-primary-dark;
+		}
+	}
+}
+
+.toggle-btn {
+	margin: .4rem 1.2rem .4rem 0;
+	padding: .4rem 1.6rem;
+	border-radius: 10rem;
+	border: .1rem solid $color-neutral-light;
+	height: 3.4rem;
+	color: $color-neutral-darkest;
+	text-transform: none;
+
+	&:hover {
+		background-color: $color-primary-base;
+		color: $color-neutral-lightest;
+	}
+}
+
+.form-info-text {
+	margin-bottom: 4rem;
+}
+
+.form-subtitle {
+	margin-bottom: 2.4rem;
 }
 
 .input-search {

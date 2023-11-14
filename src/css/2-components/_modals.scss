@@ -9,6 +9,11 @@
 		color: t('primary-text');
 	}
 
+	&--result-modal {
+		max-width: 100%;
+		width: 48rem;
+	}
+
 	&--medium {
 		max-width: 100%;
 		width: 60rem;
@@ -35,6 +40,10 @@
 
 	&--justify-center {
 		justify-content: center;
+	}
+
+	&--align-center {
+		align-items: center;
 	}
 
 	&--margin-right {
@@ -76,4 +85,26 @@
 		line-height: 2.6rem;
 		margin: 2.4rem 0 3.2rem 0;
 	}
+}
+
+.form-result {
+	&__title {
+		margin-top: 3.2rem;
+		text-align: center;
+	}
+
+	&__text {
+		text-align: center;
+		margin: 3.2rem 0;
+	}
+}
+
+.c-modal-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 9.2rem;
+	height: 9.2rem;
+	border-radius: 50%;
+	background-color: $color-secondary-light;
 }

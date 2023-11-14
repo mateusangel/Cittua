@@ -104,7 +104,7 @@ const tableColumns = [
   {
     id: "Editar",
     name: "Editar",
-    cell: () => <EditButton />,
+    cell: (row: TableData) => <EditButton tableType={'tenants'} id={row.tenant_id}/>,
     sortable: false,
     searchable: false,
     linkedOmit: null,

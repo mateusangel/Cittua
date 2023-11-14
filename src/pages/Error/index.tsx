@@ -5,11 +5,13 @@ import Avatar from '@mui/material/Avatar'
 import Button from '@mui/material/Button'
 
 import { requestLogout } from '../../services/authAPI'
+import { ErrorType } from '../../context/ErrorProvider'
 import IconSelector from '../../components/IconSelector'
 
 type ErrorParams = {
-	type: 'jsError' | 'serverError' | 'pageNotFound' | 'token.failed' | 'token.invalid' | 'token.expired' | 'token.notFound';
+	type: ErrorType
 	reset?: () => void;
+	formType?: string;
 }
 
 function Error({ params }: { params: ErrorParams }) {
@@ -18,7 +20,7 @@ function Error({ params }: { params: ErrorParams }) {
 	const [hasSecondaryBtn, setHasSecondaryBtn] = useState(false)
 
 	const goHome = () => {
-		if (['jsError', 'serverError'].includes(params.type)) {
+		if (['jsError', 'serverError'].includes(params.type as string)) {
 			params.reset?.();
 		}
 		navigate('/');
@@ -32,9 +34,13 @@ function Error({ params }: { params: ErrorParams }) {
 	const primaryBtnClick = () => {
 		if (params.type === 'pageNotFound') {
 			return goHome()
-		} 
+		}
+
+		if (params.type === 'formError') {
+			return navigate(`/${params.formType}`)
+		}
 		
-		if (['token.failed', 'token.invalid', 'token.expired', 'token.notFound'].includes(params.type)) {
+		if (['token.failed', 'token.invalid', 'token.expired', 'token.notFound'].includes(params.type as string)) {
 			params.reset?.()
 			requestLogout()
 			return
@@ -44,14 +50,14 @@ function Error({ params }: { params: ErrorParams }) {
 	}
 
 	useEffect(() => {
-		if (['jsError', 'serverError'].includes(params.type)) {
+		if (['jsError', 'serverError'].includes(params.type as string)) {
 			setHasSecondaryBtn(true)
 		} else {
 			setHasSecondaryBtn(false)
 		}
 	},[params.type])
 
-	function ErrorMessage({ type }: { type: string }) {
+	function ErrorMessage({ type }: { type: ErrorType }) {
 		return (
 			<div className='error-page__text-block'>
 				<h1 className='error-page-title'>{t(`errorPage.message.${type}.title`)}</h1>

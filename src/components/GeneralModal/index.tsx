@@ -7,6 +7,7 @@ import IconSelector from '../IconSelector';
 type TModalparams = {
   openModal: boolean;
   closeModal: (value: SetStateAction<boolean>) => void;
+  style: string;
 }
 
 function GeneralModal({ params, children }: {params: TModalparams, children: React.ReactNode}) {
@@ -16,7 +17,7 @@ function GeneralModal({ params, children }: {params: TModalparams, children: Rea
       onClose={() => params.closeModal(false)}
       classes={{
         root: 'theme--light',
-        paper: 'modal modal--medium'
+        paper: params.style,
       }}
     >
       <>

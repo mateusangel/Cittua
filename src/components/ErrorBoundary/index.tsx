@@ -2,6 +2,7 @@ import React from "react";
 import { Component, ReactNode } from "react";
 
 import Error from "../../pages/Error";
+import { ErrorContext, ErrorProviderData, PassErrorProvider } from "../../context/ErrorProvider";
 
 interface Props {
   children?: ReactNode;
@@ -18,11 +19,17 @@ class ErrorBoundary extends Component<Props, State> {
 		errorCount: 0
 	};
 
+	static contextType = ErrorContext;
+	declare context: React.ContextType<typeof ErrorContext>
+
 	resetError =  () => {
 		this.setState({
 			hasError: false,
 			errorCount: this.state.errorCount + 1,
 		})
+
+		PassErrorProvider.setErrorStatus(false);
+		PassErrorProvider.setErrorType(null);		
 	}
 
   static getDerivedStateFromError(_: Error, errorCount: number): State {
@@ -30,16 +37,21 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   render() {
+		const { errorStatus, errorType } = this.context as ErrorProviderData;
+
 		if (this.state.hasError) {
 			return <Error params={{reset: this.resetError, type: 'jsError'}}/>
-		} else {
-				return (
-					<React.Fragment key={this.state.errorCount}>
-						{this.props.children}
-					</React.Fragment>
-				)
 		}
-
+		
+		if (errorStatus) {
+			return <Error params={{reset: this.resetError, type: errorType}}/>
+		}
+		
+		return (
+			<React.Fragment key={this.state.errorCount}>
+				{this.props.children}
+			</React.Fragment>
+		)
   }
 }
 

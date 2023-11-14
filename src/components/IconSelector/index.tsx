@@ -22,6 +22,8 @@ import ArrowDown from "../../assets/icons/arrow-down.svg?react";
 import Search from "../../assets/icons/search.svg?react";
 import Checkbox from "../../assets/icons/checkbox-blank-line.svg?react";
 import CheckedCheckbox from "../../assets/icons/checkbox-line.svg?react";
+import ArrowLeft from '../../assets/icons/arrow-left.svg?react';
+import Check from '../../assets/icons/check.svg?react';
 
 type TSelectorProps = {
   svg: string;
@@ -61,6 +63,8 @@ function IconSelector({ svg, classname }: TSelectorProps) {
     Search,
     Checkbox,
     CheckedCheckbox,
+    ArrowLeft,
+    Check,
   };
 
   const Icon = Icons[svg];

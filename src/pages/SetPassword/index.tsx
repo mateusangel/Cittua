@@ -443,6 +443,7 @@ function SetPassword({ type }: { type: string }) {
 				params={{
 					openModal: sentPassword,
 					closeModal: onBackToLogin,
+					style: 'modal modal--medium',
 				}}
 			>
 				<>

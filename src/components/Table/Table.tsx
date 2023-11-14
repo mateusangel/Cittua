@@ -4,7 +4,7 @@ import DataTable, { SortOrder, TableColumn } from "react-data-table-component";
 import IconSelector from "../IconSelector";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Column, TableHeader } from "../TableHeader/TableHeader";
-import { IGetTableItemsProps, getTableItems } from "../../data/dataTableApi";
+import { IGetTableItemsProps, getTableItems } from "../../services/dataTableApi";
 import { TableHeaderItem } from "../TableHeader/TableHeaderElement";
 
 interface Data {

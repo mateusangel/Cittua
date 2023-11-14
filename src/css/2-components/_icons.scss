@@ -55,6 +55,20 @@
 		color: $color-helper-base;
 	}
 
+	&--back-arrow {
+		color: $color-primary-base;
+	}
+
+	&--success-modal {
+		color: $color-primary-base;
+	}
+
+	&--failed-modal {
+		color: $color-primary-base;
+		width: 4rem;
+		height: 4rem;
+	}
+
 		&--edit-btn {
 		width: 1.4rem;
 		height: 1.4rem;

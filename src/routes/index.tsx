@@ -13,13 +13,16 @@ import Profiles from "../pages/Profiles";
 import Access from "../pages/Access";
 import Notifications from "../pages/Notifications";
 import Error from "../pages/Error";
+import TenantsForm from "../pages/Tenants/TenantsForm";
 
-function MainRoutes () {
+function MainRoutes() {
   return (
     <Routes>
       <Route path="/" element={<PrivateRoutes/>}>
         <Route index element={<Navigate to='/tenants'/>}/>
         <Route path='tenants' element={<Tenants/>}/>
+        <Route path='tenants/create' element={<TenantsForm/>}/>
+        <Route path='tenants/edit/:itemId' element={<TenantsForm/>}/>
         <Route path='users' element={<Users/>}/>
         <Route path='profiles' element={<Profiles/>}/>
         <Route path='access' element={<Access/>}/>

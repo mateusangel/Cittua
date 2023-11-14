@@ -315,8 +315,9 @@ function Login() {
 			</div>
       <GeneralModal
         params={{
-          openModal: openRecovery,
-          closeModal: setOpenRecovery,
+			openModal: openRecovery,
+			closeModal: setOpenRecovery,
+			style: 'modal modal--medium',
         }}
       >
         <RecoveryModalContent/>

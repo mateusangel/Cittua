@@ -266,3 +266,16 @@
 		}
 	}
 }
+
+.btn-page-title {
+	border: none;
+	width: 3.2rem;
+	height: 3.2rem;
+	padding: 0;
+	min-width: 0;
+	border-radius: 50%;
+
+	@include themed() {
+		background-color: t('btn-page-title-bg');
+	}
+}
