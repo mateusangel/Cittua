@@ -5,7 +5,10 @@ import IconSelector from "../IconSelector";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Column, TableHeader } from "../TableHeader/TableHeader";
 import { TableHeaderItem } from "../TableHeader/TableHeaderElement";
-import { IGetTableItemsProps, getTableItems } from "../../services/dataTableApi";
+import {
+  IGetTableItemsProps,
+  getTableItems,
+} from "../../services/dataTableApi";
 
 interface Data {
   page: number;
@@ -318,7 +321,6 @@ export function Table(props: TableProps) {
   };
 
   useEffect(() => {
-    if (isMounted.current) return;
     fetchData();
   }, []);
 
