@@ -4,8 +4,8 @@ import DataTable, { SortOrder, TableColumn } from "react-data-table-component";
 import IconSelector from "../IconSelector";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Column, TableHeader } from "../TableHeader/TableHeader";
-import { IGetTableItemsProps, getTableItems } from "../../services/dataTableApi";
 import { TableHeaderItem } from "../TableHeader/TableHeaderElement";
+import { IGetTableItemsProps, getTableItems } from "../../services/dataTableApi";
 
 interface Data {
   page: number;
@@ -117,7 +117,7 @@ export function Table(props: TableProps) {
   const getRequestParams = (data: Data) => {
     const search: SearchItem[] = [];
     const ativoRegex = /^(ativo|a(t|ti|tiv|vo)?)$/i;
-    const inativoRegex = /^(inativo|i(in|na|nat|nati|nativo)?)$/i;
+    const inativoRegex = /^(inativo|i|in|ina|na|inat|inati|inativ|inativo(in|na|nat|nati|nativo)?)$/i;
 
     searchText.forEach((text: string, index: number) => {
       if (text) {
@@ -231,26 +231,20 @@ export function Table(props: TableProps) {
         getRequestParams(pageParams as Data)
       );
 
-      if (isMounted.current) {
-        if (response && response.success) {
-          setTableData(response.data);
-          setTableParams({
-            ...tableParams,
-            page: page,
-          });
-        } else {
-          setTableError(true);
-          setTableData([]);
-        }
-      }
-    } catch (error) {
-      if (isMounted.current) {
+      if (response && response.success) {
+        setTableData(response.data);
+        setTableParams({
+          ...tableParams,
+          page: page,
+        });
+      } else {
         setTableError(true);
         setTableData([]);
       }
-    }
-
-    if (isMounted.current) {
+      setLoading(false);
+    } catch (error) {
+      setTableError(true);
+      setTableData([]);
       setLoading(false);
     }
   };
@@ -270,34 +264,27 @@ export function Table(props: TableProps) {
         getRequestParams(pageParams as Data)
       );
 
-      if (isMounted.current) {
-        if (response && response.success) {
-          setTableData(response.data);
-          setTableParams({
-            ...tableParams,
-            perPage: newPerPage,
-          });
-        } else {
-          setTableError(true);
-          setTableData([]);
-        }
-      }
-    } catch (error) {
-      if (isMounted.current) {
+      if (response && response.success) {
+        setTableData(response.data);
+        setTableParams({
+          ...tableParams,
+          perPage: newPerPage,
+        });
+      } else {
         setTableError(true);
         setTableData([]);
       }
-    }
+      setLoading(false);
+    } catch (error) {
+      setTableError(true);
+      setTableData([]);
 
-    if (isMounted.current) {
       setLoading(false);
     }
   };
   // Get initial table data//
   const fetchData = async () => {
     if (!isMounted.current) return;
-
-    setLoading(true);
 
     try {
       const pageParams: PageParams = {
@@ -310,30 +297,28 @@ export function Table(props: TableProps) {
         getRequestParams(pageParams as Data)
       );
 
-      if (isMounted.current) {
-        if (response && response.success) {
-          setTableData(response.data);
-        } else {
-          setTableError(true);
-          setTableData([]);
-        }
-
-        setTableParams({
-          ...tableParams,
-          page: 1,
-        });
-
-        setTotalRows(response.page_info.total);
-      }
-    } catch (error) {
-      if (isMounted.current) {
+      if (response && response.success) {
+        setTableData(response.data);
+      } else {
         setTableError(true);
         setTableData([]);
       }
+
+      setTableParams({
+        ...tableParams,
+        page: 1,
+      });
+
+      setTotalRows(response.page_info.total);
+    } catch (error) {
+      setTableError(true);
+      setTableData([]);
     }
+    setLoading(false);
   };
 
   useEffect(() => {
+    if (isMounted.current) return;
     fetchData();
   }, []);
 
