@@ -1,14 +1,11 @@
-import { Avatar, Button, Skeleton } from "@mui/material";
+import { Avatar, Button, Checkbox, CheckboxProps, Skeleton } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import DataTable, { SortOrder, TableColumn } from "react-data-table-component";
 import IconSelector from "../IconSelector";
-import { useState, useRef, useEffect, useMemo } from "react";
-import { Column, TableHeader } from "../TableHeader/TableHeader";
+import React, { useState, useRef, useEffect, useMemo, Dispatch, SetStateAction, ReactNode } from "react";
+import { TableHeader } from "../TableHeader/TableHeader";
+import { IGetTableItemsProps, getTableItems } from "../../services/dataTableApi";
 import { TableHeaderItem } from "../TableHeader/TableHeaderElement";
-import {
-  IGetTableItemsProps,
-  getTableItems,
-} from "../../services/dataTableApi";
 
 interface Data {
   page: number;
@@ -30,6 +27,8 @@ interface SearchItem {
   value: string;
 }
 
+export type ActionResult = 'ConfirmationMessage' | 'NoSelectionMessage' | 'ActionSuccessMessage' | 'ActionFailedMessage';
+
 interface TableProps {
   OptionsData: {
     requestUrls: { [key: number]: string };
@@ -39,9 +38,17 @@ interface TableProps {
     hiddenColumns: string[];
     tableHeader: TableHeaderItem[];
     hasSelectableRows: boolean;
+    actionOptions?: Array<any>
   };
-  columns: Column[];
+  columns: TableColumn<any>[];
   tableType: string;
+  itemStatusOptions?: {
+    setOpenModal: Dispatch<SetStateAction<boolean>>;
+    openModal: boolean;
+    actionResult: ActionResult;
+    setActionResult: Dispatch<SetStateAction<ActionResult>>;
+    changeItemStatus: (action: string | null, selected: any[], tableParams: any) => Promise<any>;
+  }
 }
 
 interface SearchItem {
@@ -56,7 +63,7 @@ type CustomTableColumn = {
   id: string;
 } & TableColumn<any>;
 
-type PageParams = {
+export type PageParams = {
   page?: number;
   perPage?: string | number;
   sortBy?: string | null;
@@ -71,6 +78,15 @@ type PageParams = {
   signal?: AbortSignal | null;
 };
 
+const CustomCheckbox = React.forwardRef<HTMLButtonElement, CheckboxProps>((props, ref) => (
+  <Checkbox
+  {...props}
+  ref={ref}
+  icon={<IconSelector svg={'Checkbox'} classname='icon--table-checkbox' />}
+  checkedIcon={<IconSelector svg={'CheckedCheckbox'} classname='icon--table-checkbox-checked' />}
+  indeterminateIcon={<IconSelector svg={'CheckboxIndeterminate'} />} />
+))
+
 export function Table(props: TableProps) {
   const {
     OptionsData: {
@@ -81,6 +97,7 @@ export function Table(props: TableProps) {
       hasSelectableRows,
     },
     columns: column,
+    itemStatusOptions,
   } = props;
   const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
@@ -93,8 +110,12 @@ export function Table(props: TableProps) {
   });
   const [totalRows, setTotalRows] = useState(0);
   const [searchText, setSearchText] = useState<string[]>([]);
+  const [action, setAction] = useState<string|null>(null)
   const [updatedSearch, setUpdatedSearch] = useState(0);
+  const [reloadTable, setReloadTable] = useState(0)
   const [tableError, setTableError] = useState(false);
+  const [selectedRows, setSelectedRows] = useState<any[]>([]);
+  const [clearRows, setClearRows] = useState(false);
   const previousController = useRef<HTMLFormElement>(null);
   const requestAborted = useRef(false);
   const isMounted = useRef(true);
@@ -169,9 +190,14 @@ export function Table(props: TableProps) {
     setUpdatedSearch(updatedSearch + 1);
   };
 
+  //Change flag to show there was a request to reload the table//
+	const handleReloadTable = () => {
+		setReloadTable(reloadTable+1)
+	}
+
   // Save the values of the selected rows for use//
-  const handleSelectedRows = (selected: { selectedRows: any[] }) => {
-    console.log(selected.selectedRows);
+  const handleSelectedRows = (selected: { allSelected: boolean; selectedCount: number; selectedRows: any[]; }) => {
+    setSelectedRows(selected.selectedRows)
   };
 
   const handleSort = async (
@@ -251,6 +277,7 @@ export function Table(props: TableProps) {
       setLoading(false);
     }
   };
+
   const handleRowsPerPageChange = async (newPerPage: number) => {
     if (!isMounted.current) return;
 
@@ -281,10 +308,41 @@ export function Table(props: TableProps) {
     } catch (error) {
       setTableError(true);
       setTableData([]);
-
       setLoading(false);
     }
   };
+
+  const handleMultiAction = async () => {
+    setLoading(true)
+
+    if (itemStatusOptions) {
+      const changeStatusResponse = await itemStatusOptions.changeItemStatus(action, selectedRows, tableParams)
+
+      if (changeStatusResponse?.success) {
+        const pageParams: PageParams = {
+          ...tableParams,
+          requestType: 'get'
+        }
+
+        const response = await getTableItems(getRequestParams(pageParams as Data));
+
+        if (response?.success) {
+          setTotalRows(response.page_info.total);
+          setTableData(response.data);
+          setClearRows(!clearRows);
+          setSelectedRows([]);
+          setLoading(false)
+          return
+        }
+
+        setTableError(true)
+        setTableData([])
+      }
+
+      setLoading(false)
+    }
+  }
+
   // Get initial table data//
   const fetchData = async () => {
     if (!isMounted.current) return;
@@ -316,13 +374,14 @@ export function Table(props: TableProps) {
     } catch (error) {
       setTableError(true);
       setTableData([]);
+      setLoading(false);
     }
     setLoading(false);
   };
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [reloadTable]);
 
   // Update table data on each search input change//
   useEffect(() => {
@@ -388,14 +447,14 @@ export function Table(props: TableProps) {
               <IconSelector svg="Warning" classname="icon--warning-big" />
             </Avatar>
             <h1 className="error-page-title">
-              {t(`${props.tableType}.table.errorTwo.title`)}
+              {t(`${props.tableType}.table.error.title`)}
             </h1>
             <p className="error-page-text">
-              {t(`${props.tableType}.table.errorTwo.text`)}
+              {t(`${props.tableType}.table.error.text`)}
             </p>
             <div className="c-controlBtns">
-              <Button className="btn-primary btn-primary--large">
-                {t(`${props.tableType}.table.errorTwo.btnText`)}
+              <Button className="btn-primary btn-primary--large" onClick={handleReloadTable}>
+                {t(`${props.tableType}.table.error.btnText`)}
               </Button>
             </div>
           </div>
@@ -410,11 +469,8 @@ export function Table(props: TableProps) {
             <IconSelector svg="Warning" classname="icon--warning-big" />
           </Avatar>
           <h1 className="error-page-title">
-            {t(`${props.tableType}.table.error.title`)}
+            {t(`${props.tableType}.table.noData.title`)}
           </h1>
-          <p className="error-page-text">
-            {t(`${props.tableType}.table.error.text`)}
-          </p>
         </div>
       </div>
     );
@@ -484,10 +540,20 @@ export function Table(props: TableProps) {
           searchUpdateFlag={searchUpdateFlag}
           loading={loading}
           hasSelectableRows={hasSelectableRows}
+          selectedRows={selectedRows}
+          action={action}
+          setAction={setAction}
+          handleMultiAction={handleMultiAction}
           {...props}
         />
       }
+      selectableRows={hasSelectableRows}
       selectableRowsHighlight
+      selectableRowsComponent={CustomCheckbox as unknown as ReactNode}
+			selectableRowsComponentProps={{
+				indeterminate: (isIndeterminate: any) => isIndeterminate
+			}}
+      clearSelectedRows={clearRows}
       sortServer
       onSort={handleSort}
       noHeader

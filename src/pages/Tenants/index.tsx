@@ -35,7 +35,7 @@ type TableData = {
   date_start_effective: string;
 };
 
-const textStatus = { ativo: "Ativo", inativo: "Inativo" };
+const textStatus = { active: "Ativo", inactive: "Inativo" };
 
 const tableColumns = [
   {
@@ -107,17 +107,16 @@ const tableColumns = [
     cell: (row: TableData) => <EditButton tableType={'tenants'} id={row.tenant_id}/>,
     sortable: false,
     searchable: false,
-    linkedOmit: null,
   },
 ];
 
-export const tableConfig: TableOptions = {
+const tableConfig: TableOptions = {
   hiddenColumns: [],
   type: "tenant",
   tableHeader: ["hideColumns", "searchTable", "newTableItem"],
   initialSort: "date_create",
   initialOrder: "desc",
-  hasSelectableRows: true,
+  hasSelectableRows: false,
   requestUrls: {
     get: "api/adm/tenants",
     delete: "",

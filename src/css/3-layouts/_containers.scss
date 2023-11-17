@@ -32,7 +32,7 @@
 	align-items: center;
 	width: 100%;
   	padding: 2rem 5rem;
-	z-index: 9999;
+	z-index: 100;
 	@include themed() {
 		background-color: t('primary-bg');
 		border-bottom: .1rem solid t('primary-border');
@@ -42,7 +42,7 @@
 .c-footer {
 	display: flex;
 	justify-content: flex-end;
-  	margin-top: auto;
+  margin-top: auto;
 	padding: 1.6rem 3rem;
 
 	@include themed() {
@@ -57,9 +57,7 @@
 	width: 100%;
 	border-radius: .4rem;
 	padding: 1rem !important;
-	max-height: 1200px;
 	overflow-y: auto;
-	z-index: 9;
 	
 
 	@include themed() {
@@ -118,11 +116,7 @@
 		  }
 	  }
   
-	 
-
-  
-	  .rdt_TableHeadRow {
-	
+	  .rdt_TableHeadRow {	
 		  height: 6.5rem;
 		  border: none;
 		  border-radius: 0;
@@ -133,18 +127,16 @@
 	  }
   
 	  .rdt_TableRow {
-
-		height: 6.5rem;
+			min-height: 6.5rem;
+			padding: 1rem 0;
 		
 		  &:hover {
 			  @include themed() {
 				  background-color: t('tb-row-hover-bg');
 				  color: t('tb-row-hover-text');
 			  }
-		  }
-		
-	  }
-  
+		  }		
+	  }  
 	  
 		.rdt_Pagination {
 			display: flex;
@@ -215,28 +207,6 @@
 
 }
 
-.table-header {
-	width: 100%;
-	@include themed() {
-		background-color: t('tb-bg');
-	}
-
-}
-
-.header-summary {
-	padding: 0;
-	flex-direction: row;
-	
-}
-
-.header-summary-content {
-	margin:0;
-	padding: 2rem;
-	justify-content: flex-end;
-	
-	
-}
-
 .skeleton-table-rect-btn {
 	height: 4rem;
 	width: 19.2rem;
@@ -253,13 +223,12 @@
 
 .header-summary {
 	padding: 0;
-	flex-direction: row;
-	
+	flex-direction: row;	
 }
 
 .header-summary-content {
 	margin:0;
-	padding: 1rem;
+	padding: 2rem;
 	justify-content: flex-end;
 }
 

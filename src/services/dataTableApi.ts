@@ -13,7 +13,15 @@ export interface IGetTableItemsProps {
   };
 }
 
-export const changeTableItemStatus = async (params: IGetTableItemsProps) => {
+interface TableItemStatusProps {
+  body: {
+    activate: boolean;
+    users_list: any[];
+  };
+  requestUrl: string;
+}
+
+export const changeTableItemStatus = async (params: TableItemStatusProps) => {
   const requestParams = {
     method: "post",
     url: `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}`,
@@ -23,16 +31,14 @@ export const changeTableItemStatus = async (params: IGetTableItemsProps) => {
     retries: 3,
   } satisfies RequestDataProps;
 
-  return (await requestData(requestParams)).data;
+  return requestData(requestParams)
 };
 
 export const getTableItems = async (params: IGetTableItemsProps) => {
   let stringSearch = "";
 
   if (params.options.search.length !== 0) {
-    stringSearch = params.options.search
-      .map((item) => JSON.stringify(item))
-      .join(",");
+    stringSearch = params.options.search.map((item) => JSON.stringify(item)).join(",");
   }
 
   const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?page=${params.options.page}&perPage=${params.options.perPage}&sortBy=${params.options.sortBy}&order=${params.options.order}&search=[${encodeURIComponent(stringSearch)}]`;

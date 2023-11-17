@@ -1,21 +1,15 @@
-import ExportTableMenu, {
-  ExportTableMenuProps,
-} from "./table_header_elements/ExportTableMenu";
-import HideColumnsMenu, {
-  HideColumnsMenuProps,
-} from "./table_header_elements/HideColumnsMenu";
-import NewTableItemBtn, {
-  NewTableItemBtnProps,
-} from "./table_header_elements/NewTableItemBtn";
-import SearchTableBtn, {
-  SearchTableBtnProps,
-} from "./table_header_elements/SearchTableBtn";
+import ExportTableMenu, { ExportTableMenuProps } from "./table_header_elements/ExportTableMenu";
+import HideColumnsMenu, { HideColumnsMenuProps } from "./table_header_elements/HideColumnsMenu";
+import NewTableItemBtn, { NewTableItemBtnProps } from "./table_header_elements/NewTableItemBtn";
+import SearchTableBtn, { SearchTableBtnProps } from "./table_header_elements/SearchTableBtn";
+import MultiActionMenu, { MultiActionMenuProps } from "./table_header_elements/MultiActionMenu";
 
 export type TableHeaderItem =
   | "exportTable"
   | "searchTable"
   | "newTableItem"
-  | "hideColumns";
+  | "hideColumns" 
+  | "multiAction";
 
 type TableHeaderElementProps = {
   tableHeaderItem: TableHeaderItem;
@@ -23,7 +17,8 @@ type TableHeaderElementProps = {
     | ExportTableMenuProps
     | HideColumnsMenuProps
     | NewTableItemBtnProps
-    | SearchTableBtnProps;
+    | SearchTableBtnProps
+    | MultiActionMenuProps;
   openSearch?: () => void;
 };
 
@@ -46,6 +41,9 @@ function TableHeaderElement(params: TableHeaderElementProps) {
     hideColumns: (
       <HideColumnsMenu {...(params.itemProps as HideColumnsMenuProps)} />
     ),
+    multiAction: (
+      <MultiActionMenu {...(params.itemProps as MultiActionMenuProps)}/>
+    )
   };
 
   return componentToRender[tableHeaderItem];

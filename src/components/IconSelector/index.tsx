@@ -24,6 +24,11 @@ import Checkbox from "../../assets/icons/checkbox-blank-line.svg?react";
 import CheckedCheckbox from "../../assets/icons/checkbox-line.svg?react";
 import ArrowLeft from '../../assets/icons/arrow-left.svg?react';
 import Check from '../../assets/icons/check.svg?react';
+import CheckboxIndeterminate from '../../assets/icons/checkbox-indeterminate.svg?react';
+import CheckCircle from '../../assets/icons/check-circle.svg?react';
+import CloseCircle from '../../assets/icons/close-circle.svg?react';
+import Megaphone from '../../assets/icons/megaphone.svg?react';
+
 
 type TSelectorProps = {
   svg: string;
@@ -65,6 +70,10 @@ function IconSelector({ svg, classname }: TSelectorProps) {
     CheckedCheckbox,
     ArrowLeft,
     Check,
+    CheckboxIndeterminate,
+    CheckCircle,
+    CloseCircle,
+    Megaphone,
   };
 
   const Icon = Icons[svg];

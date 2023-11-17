@@ -129,7 +129,82 @@
 		"formBtn": "Cadastrar tenant"
 	},
 	"users": {
-		"pageTitle": "Usuários"
+		"pageTitle": "Usuários",
+		"tableColumns": {
+			"name": "Nome",
+			"tenants": "Tenant",
+			"email": "E-mail",
+			"date_create": "Data de criação",
+			"status": "Status",
+			"edit": "Editar"
+		},
+		"tableColumnList": {
+			"name": "Nome",
+			"tenants": "Tenant",
+			"email": "E-mail",
+			"date_create": "Data de criação",
+			"status": "Status"
+		},
+		"activate": {
+			"confirm": {
+				"title": "Tem certeza que deseja ativar este usuário?",
+				"text": "Ao confirmar, este usuário terá o status 'Ativo' na plataforma.",
+				"confirmBtn": "Ativar",
+				"cancelBtn": "Voltar"
+			},
+			"noSelection": {
+				"title": "Nenhum usuário selecionado",
+				"text": "Não é possível realizar a ativação pois nenhum usuário foi selecionado.",
+				"cancelBtn": "Voltar"
+			},
+			"actionSuccess": {
+				"title": "Usuário ativado",
+				"text": "O usuário foi ativado com sucesso",
+				"btn": "Ok, entendi"
+			},
+			"actionFailed": {
+				"title": "Usuário não foi ativado",
+				"text": "Ocorreu um erro e não foi possível ativar o usuário",
+				"btn": "Ok, entendi"
+			}
+		},
+		"deactivate": {
+			"confirm": {
+				"title": "Tem certeza que deseja desativar este usuário?",
+				"text": "Ao confirmar, este usuário terá o status 'Inativo' na plataforma.",
+				"confirmBtn": "Desativar",
+				"cancelBtn": "Voltar"
+			},
+			"noSelection": {
+				"title": "Nenhum usuário selecionado",
+				"text": "Não é possível realizar a desativação pois nenhum usuário foi selecionado.",
+				"cancelBtn": "Voltar"
+			},
+			"actionSuccess": {
+				"title": "Usuário desativado",
+				"text": "O usuário foi desativado com sucesso",
+				"btn": "Ok, entendi"
+			},
+			"actionFailed": {
+				"title": "Usuário não foi desativado",
+				"text": "Ocorreu um erro e não foi possível desativar o usuário",
+				"btn": "Ok, entendi"
+			}
+		},
+		"table": {
+      "noData": {
+        "title": "Nenhum usuário encontrado"
+      },
+      "error": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Tente recarregar a página no botão abaixo",
+        "btnText": "Recarregar página"
+      },
+      "action-btn": {
+        "edit": "Editar"
+      }
+    },
+		"newItemBtn": "Novo usuário"
 	},
 	"profiles": {
 		"pageTitle": "Perfis"
@@ -220,6 +295,8 @@
 		"input": {
 			"separator_label": "a"
     },
+		"activeStatus": "Ativo",
+		"inactiveStatus": "Inativo",
     "form": {
 			"btn": {
 				"saveBtn": "Salvar",
@@ -234,7 +311,15 @@
     },
     "table": {
       "rangeSeparatorText": "de",
+			"multiActionBtn": "Ações em massa",
       "search": {
+				"tenant_name": "Procurar nome",
+				"status_tenant": "Procurar status",
+				"name": "Procurar nome",
+				"tenants": "Procurar tenant",
+				"date_create": "Procurar data",
+				"status": "Procurar status",
+				"email": "Procurar e-mail",
         "Nome": "Procurar nome",
         "E-mail": "Procurar E-mail",
         "profile_name": "Procurar perfil",
@@ -251,11 +336,10 @@
   },
   "tenant": {
     "table": {
-      "error": {
-        "title": "Não existem clientes cadastrados",
-        "text": "Clique no botão “Novo cliente” para cadastrar"
+      "noData": {
+        "title": "Nenhum tenant encontrado"
       },
-      "errorTwo": {
+      "error": {
         "title": "Não conseguimos carregar os dados",
         "text": "Tente recarregar a página no botão abaixo",
         "btnText": "Recarregar página"
@@ -264,6 +348,15 @@
         "edit": "Editar"
       }
     },
+		"tableColumnList": {
+			"tenant_name": "Nome",
+			"email": "E-mail",
+			"cnpj": "CNPJ",
+			"status_tenant": "Status",
+			"date_create": "Cadastro",
+			"date_update": "Atualização",
+			"date_start_effective": "Vigência"
+		},
     "tableColumns": {
       "Nome": "nome",
       "E-mail": "E-mail",
@@ -274,7 +367,7 @@
       "Atualização": "Atualização",
       "Vigência": "Vigência"
     },
-    "newItemBtn": "Novo cliente"
+    "newItemBtn": "Novo tenant"
   },
   "actionbutton": {
     "hideColumns": "Ocultar Colunas",

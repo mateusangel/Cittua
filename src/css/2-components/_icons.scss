@@ -96,4 +96,11 @@
 		margin-right: 1rem;
 	}
 
+	&--table-avatar {
+		@include themed() {
+			color: t('icon-table-avatar-stroke');
+			background-color: t('icon-table-avatar-bg');
+		}
+	}
+
 }
