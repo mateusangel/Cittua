@@ -29,6 +29,7 @@ function TenantsForm() {
   const [activeTab, setActiveTab ] = useState(0);
   const [openResultModal, setOpenResultModal] = useState(false);
   const [submitResult, setSubmitResult] = useState(false);
+  const [errorType, setErrorType] = useState();
 
   function getInitialValues(item: TenantApiResponse) {
     const initialValues = {
@@ -141,7 +142,7 @@ function TenantsForm() {
       setOpenResultModal(true)
       return
     } 
-
+    setErrorType(response.type);
     setSubmitResult(false)
     setOpenResultModal(true)
   }
@@ -214,6 +215,7 @@ function TenantsForm() {
           submitSuccess={submitResult} 
           itemId={itemId}
           setModalStatus={setOpenResultModal}
+          errorType={errorType}
         />
       </GeneralModal>
     </div>
