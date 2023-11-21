@@ -28,7 +28,7 @@ import CheckboxIndeterminate from '../../assets/icons/checkbox-indeterminate.svg
 import CheckCircle from '../../assets/icons/check-circle.svg?react';
 import CloseCircle from '../../assets/icons/close-circle.svg?react';
 import Megaphone from '../../assets/icons/megaphone.svg?react';
-
+import  Details from '../../assets/icons/details.svg?react'
 
 type TSelectorProps = {
   svg: string;
@@ -74,6 +74,7 @@ function IconSelector({ svg, classname }: TSelectorProps) {
     CheckCircle,
     CloseCircle,
     Megaphone,
+    Details
   };
 
   const Icon = Icons[svg];

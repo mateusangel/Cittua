@@ -214,7 +214,73 @@
     "pageTitle": "Acessos"
   },
   "notifications": {
-    "pageTitle": "Notificações"
+    "pageTitle": "Notificações",
+    "newItemBtn": "Nova Notificações",
+    "tableColumns": {
+      "Tipo": "Tipo",
+      "tenants": "Tenant",
+      "Perfis": "Perfis",
+      "start_at": "Vigência",
+      "behavior": "Recorrência",
+      "status": "Status",
+      "Detalhes": "Detalhes"
+    },
+	"tableColumnList": {
+		"type": "Tipo",
+		"tenants": "Tenant",
+		"Perfis": "Perfis",
+		"start_at": "Vigência",
+		"behavior": "Recorrência",
+		"status": "Status",
+		"Detalhes": "Detalhes"
+	  },
+    "Seedetails": "Ver detalhes",
+    "activate": {
+      "confirm": {
+        "title": "Tem certeza que deseja ativar este Notificações?",
+        "text": "Ao confirmar, este Notificações terá o status 'Ativo' na plataforma.",
+        "confirmBtn": "Ativar",
+        "cancelBtn": "Voltar"
+      },
+      "noSelection": {
+        "title": "Nenhum Notificações selecionado",
+        "text": "Não é possível realizar a ativação pois nenhum Notificações foi selecionado.",
+        "cancelBtn": "Voltar"
+      },
+      "actionSuccess": {
+        "title": "Notificações ativado",
+        "text": "O Notificações foi ativado com sucesso",
+        "btn": "Ok, entendi"
+      },
+      "actionFailed": {
+        "title": "Notificações não foi ativado",
+        "text": "Ocorreu um erro e não foi possível ativar o Notificações",
+        "btn": "Ok, entendi"
+      }
+    },
+    "deactivate": {
+      "confirm": {
+        "title": "Tem certeza que deseja desativar este Notificações?",
+        "text": "Ao confirmar, este Notificações terá o status 'Inativo' na plataforma.",
+        "confirmBtn": "Desativar",
+        "cancelBtn": "Voltar"
+      },
+      "noSelection": {
+        "title": "Nenhum Notificações selecionado",
+        "text": "Não é possível realizar a desativação pois nenhum Notificações foi selecionado.",
+        "cancelBtn": "Voltar"
+      },
+      "actionSuccess": {
+        "title": "Notificações desativado",
+        "text": "O Notificações foi desativado com sucesso",
+        "btn": "Ok, entendi"
+      },
+      "actionFailed": {
+        "title": "Notificações não foi desativado",
+        "text": "Ocorreu um erro e não foi possível desativar o Notificações",
+        "btn": "Ok, entendi"
+      }
+    }
   },
   "errorPage": {
     "message": {
@@ -329,9 +395,13 @@
         "create_date": "Procurar data",
         "Cadastro": "Procurar Cadastro",
         "Atualização": "Procurar Atualização",
-        "Vigência": "Vigência",
+        "start_at": "Procurar Vigência",
         "humidity": "Procurar nível",
-        "Status": "Procurar Status"
+		"type":"Procurar Tipo",
+		"Perfis":"Procurar Perfis",
+		"behavior":"Procurar Recorrência",
+		"Detalhes":"Procurar Detalhes"
+
       }
     }
   },

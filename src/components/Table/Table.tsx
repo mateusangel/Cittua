@@ -1,10 +1,27 @@
-import { Avatar, Button, Checkbox, CheckboxProps, Skeleton } from "@mui/material";
+import {
+  Avatar,
+  Button,
+  Checkbox,
+  CheckboxProps,
+  Skeleton,
+} from "@mui/material";
 import { useTranslation } from "react-i18next";
 import DataTable, { SortOrder, TableColumn } from "react-data-table-component";
 import IconSelector from "../IconSelector";
-import React, { useState, useRef, useEffect, useMemo, Dispatch, SetStateAction, ReactNode } from "react";
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+  Dispatch,
+  SetStateAction,
+  ReactNode,
+} from "react";
 import { TableHeader } from "../TableHeader/TableHeader";
-import { IGetTableItemsProps, getTableItems } from "../../services/dataTableApi";
+import {
+  IGetTableItemsProps,
+  getTableItems,
+} from "../../services/dataTableApi";
 import { TableHeaderItem } from "../TableHeader/TableHeaderElement";
 
 interface Data {
@@ -27,7 +44,11 @@ interface SearchItem {
   value: string;
 }
 
-export type ActionResult = 'ConfirmationMessage' | 'NoSelectionMessage' | 'ActionSuccessMessage' | 'ActionFailedMessage';
+export type ActionResult =
+  | "ConfirmationMessage"
+  | "NoSelectionMessage"
+  | "ActionSuccessMessage"
+  | "ActionFailedMessage";
 
 interface TableProps {
   OptionsData: {
@@ -38,7 +59,7 @@ interface TableProps {
     hiddenColumns: string[];
     tableHeader: TableHeaderItem[];
     hasSelectableRows: boolean;
-    actionOptions?: Array<any>
+    actionOptions?: Array<any>;
   };
   columns: TableColumn<any>[];
   tableType: string;
@@ -47,8 +68,12 @@ interface TableProps {
     openModal: boolean;
     actionResult: ActionResult;
     setActionResult: Dispatch<SetStateAction<ActionResult>>;
-    changeItemStatus: (action: string | null, selected: any[], tableParams: any) => Promise<any>;
-  }
+    changeItemStatus: (
+      action: string | null,
+      selected: any[],
+      tableParams: any
+    ) => Promise<any>;
+  };
 }
 
 interface SearchItem {
@@ -78,14 +103,22 @@ export type PageParams = {
   signal?: AbortSignal | null;
 };
 
-const CustomCheckbox = React.forwardRef<HTMLButtonElement, CheckboxProps>((props, ref) => (
-  <Checkbox
-  {...props}
-  ref={ref}
-  icon={<IconSelector svg={'Checkbox'} classname='icon--table-checkbox' />}
-  checkedIcon={<IconSelector svg={'CheckedCheckbox'} classname='icon--table-checkbox-checked' />}
-  indeterminateIcon={<IconSelector svg={'CheckboxIndeterminate'} />} />
-))
+const CustomCheckbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
+  (props, ref) => (
+    <Checkbox
+      {...props}
+      ref={ref}
+      icon={<IconSelector svg={"Checkbox"} classname="icon--table-checkbox" />}
+      checkedIcon={
+        <IconSelector
+          svg={"CheckedCheckbox"}
+          classname="icon--table-checkbox-checked"
+        />
+      }
+      indeterminateIcon={<IconSelector svg={"CheckboxIndeterminate"} />}
+    />
+  )
+);
 
 export function Table(props: TableProps) {
   const {
@@ -110,9 +143,9 @@ export function Table(props: TableProps) {
   });
   const [totalRows, setTotalRows] = useState(0);
   const [searchText, setSearchText] = useState<string[]>([]);
-  const [action, setAction] = useState<string|null>(null)
+  const [action, setAction] = useState<string | null>(null);
   const [updatedSearch, setUpdatedSearch] = useState(0);
-  const [reloadTable, setReloadTable] = useState(0)
+  const [reloadTable, setReloadTable] = useState(0);
   const [tableError, setTableError] = useState(false);
   const [selectedRows, setSelectedRows] = useState<any[]>([]);
   const [clearRows, setClearRows] = useState(false);
@@ -141,7 +174,8 @@ export function Table(props: TableProps) {
   const getRequestParams = (data: Data) => {
     const search: SearchItem[] = [];
     const ativoRegex = /^(ativo|a(t|ti|tiv|vo)?)$/i;
-    const inativoRegex = /^(inativo|i|in|ina|na|inat|inati|inativ|inativo(in|na|nat|nati|nativo)?)$/i;
+    const inativoRegex =
+      /^(inativo|i|in|ina|na|inat|inati|inativ|inativo(in|na|nat|nati|nativo)?)$/i;
 
     searchText.forEach((text: string, index: number) => {
       if (text) {
@@ -191,13 +225,17 @@ export function Table(props: TableProps) {
   };
 
   //Change flag to show there was a request to reload the table//
-	const handleReloadTable = () => {
-		setReloadTable(reloadTable+1)
-	}
+  const handleReloadTable = () => {
+    setReloadTable(reloadTable + 1);
+  };
 
   // Save the values of the selected rows for use//
-  const handleSelectedRows = (selected: { allSelected: boolean; selectedCount: number; selectedRows: any[]; }) => {
-    setSelectedRows(selected.selectedRows)
+  const handleSelectedRows = (selected: {
+    allSelected: boolean;
+    selectedCount: number;
+    selectedRows: any[];
+  }) => {
+    setSelectedRows(selected.selectedRows);
   };
 
   const handleSort = async (
@@ -220,7 +258,7 @@ export function Table(props: TableProps) {
           getRequestParams(pageParams as Data)
         );
 
-        if (response && response.success) {
+        if ((response && response.success) || response) {
           setTableData(response.data);
           setTableParams({
             ...tableParams,
@@ -313,35 +351,40 @@ export function Table(props: TableProps) {
   };
 
   const handleMultiAction = async () => {
-    setLoading(true)
+    setLoading(true);
 
     if (itemStatusOptions) {
-      const changeStatusResponse = await itemStatusOptions.changeItemStatus(action, selectedRows, tableParams)
+      const changeStatusResponse = await itemStatusOptions.changeItemStatus(
+        action,
+        selectedRows,
+        tableParams
+      );
 
       if (changeStatusResponse?.success) {
         const pageParams: PageParams = {
           ...tableParams,
-          requestType: 'get'
-        }
+          requestType: "get",
+        };
 
-        const response = await getTableItems(getRequestParams(pageParams as Data));
+        const response = await getTableItems(
+          getRequestParams(pageParams as Data)
+        );
 
         if (response?.success) {
           setTotalRows(response.page_info.total);
           setTableData(response.data);
           setClearRows(!clearRows);
           setSelectedRows([]);
-          setLoading(false)
-          return
+          setLoading(false);
+          return;
         }
-
-        setTableError(true)
-        setTableData([])
+        setTableError(true);
+        setTableData([]);
       }
 
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   // Get initial table data//
   const fetchData = async () => {
@@ -358,7 +401,7 @@ export function Table(props: TableProps) {
         getRequestParams(pageParams as Data)
       );
 
-      if (response && response.success) {
+      if ((response && response.success) || response) {
         setTableData(response.data);
       } else {
         setTableError(true);
@@ -411,7 +454,7 @@ export function Table(props: TableProps) {
           if (!requestAborted.current) {
             setTableError(true);
           }
-          setTableData([]);
+          setTableData((prevTableData) => prevTableData || []);
         }
 
         if (!requestAborted.current) {
@@ -453,7 +496,10 @@ export function Table(props: TableProps) {
               {t(`${props.tableType}.table.error.text`)}
             </p>
             <div className="c-controlBtns">
-              <Button className="btn-primary btn-primary--large" onClick={handleReloadTable}>
+              <Button
+                className="btn-primary btn-primary--large"
+                onClick={handleReloadTable}
+              >
                 {t(`${props.tableType}.table.error.btnText`)}
               </Button>
             </div>
@@ -550,9 +596,9 @@ export function Table(props: TableProps) {
       selectableRows={hasSelectableRows}
       selectableRowsHighlight
       selectableRowsComponent={CustomCheckbox as unknown as ReactNode}
-			selectableRowsComponentProps={{
-				indeterminate: (isIndeterminate: any) => isIndeterminate
-			}}
+      selectableRowsComponentProps={{
+        indeterminate: (isIndeterminate: any) => isIndeterminate,
+      }}
       clearSelectedRows={clearRows}
       sortServer
       onSort={handleSort}

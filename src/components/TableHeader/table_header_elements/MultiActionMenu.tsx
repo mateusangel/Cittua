@@ -38,18 +38,18 @@ function MultiActionMenu(params: MultiActionMenuProps) {
 	const [menuRef, setMenuRef] = useState(null)
 
 	const onOpenMenu = (event: any) => {
-        setMenuRef(event.currentTarget)
+		setMenuRef(event.currentTarget)
 	}
 
 	const onCloseMenu = () => {
-        setMenuRef(null)
+		setMenuRef(null)
 	}
 	
 	const onClickMenuItem = (_event: any, option: string) => {
-        setAction(option);
-        setActionResult('ConfirmationMessage');
-        onCloseMenu();
-        setOpenModal(true);
+		setAction(option);
+    setActionResult('ConfirmationMessage');
+		onCloseMenu();
+		setOpenModal(true);
 	}
 	
 	return (

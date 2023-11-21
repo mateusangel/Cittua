@@ -62,16 +62,18 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
       userInfo = await refreshToken(userInfo.refresh_token);
 
       if (userInfo?.success) {
+        
         cookies.set("user", userInfo, {
           path: "/",
           domain: window.location.hostname,
           maxAge: 604800,
         });
+
         return requestData(params);
       }
 
-      PassErrorProvider.setErrorType(userInfo.type)
-      PassErrorProvider.setErrorStatus(true)
+      PassErrorProvider.setErrorType(userInfo.type);
+      PassErrorProvider.setErrorStatus(true);
       return userInfo;
     }
 

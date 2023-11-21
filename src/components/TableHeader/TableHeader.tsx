@@ -57,7 +57,7 @@ export function TableHeader(params: TableHeaderProps) {
   const handleChange = (value: string, index: number) => {
     params.searchUpdateFlag();
     const newState = [...params.searchText];
-    newState[index] = value ?? ""
+    newState[index] = value ?? "";
     setSearchText(newState);
   };
 

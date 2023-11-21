@@ -31,7 +31,7 @@ export const changeTableItemStatus = async (params: TableItemStatusProps) => {
     retries: 3,
   } satisfies RequestDataProps;
 
-  return requestData(requestParams)
+  return requestData(requestParams);
 };
 
 export const getTableItems = async (params: IGetTableItemsProps) => {
@@ -41,7 +41,11 @@ export const getTableItems = async (params: IGetTableItemsProps) => {
     stringSearch = params.options.search.map((item) => JSON.stringify(item)).join(",");
   }
 
-  const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?page=${params.options.page}&perPage=${params.options.perPage}&sortBy=${params.options.sortBy}&order=${params.options.order}&search=[${encodeURIComponent(stringSearch)}]`;
+  const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?page=${
+    params.options.page
+  }&perPage=${params.options.perPage}&sortBy=${params.options.sortBy}&order=${
+    params.options.order
+  }&search=[${encodeURIComponent(stringSearch)}]`;
 
   const requestParams = {
     method: "get",

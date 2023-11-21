@@ -7,13 +7,18 @@ import Checkbox from "@mui/material/Checkbox";
 import IconSelector from "../../IconSelector";
 
 export type HideColumnsMenuProps = {
-  hideColumn: any[],
-  columns: any[],
-  setHideColumn: (state: any) => void,
-  type: string,
-}
+  hideColumn: any[];
+  columns: any[];
+  setHideColumn: (state: any) => void;
+  type: string;
+};
 
-function HideColumnsMenu({ hideColumn = [], columns, setHideColumn, type }: HideColumnsMenuProps) {
+function HideColumnsMenu({
+  hideColumn = [],
+  columns,
+  setHideColumn,
+  type,
+}: HideColumnsMenuProps) {
   const { t } = useTranslation();
 
   const [menuRef, setMenuRef] = useState(null);
@@ -46,7 +51,7 @@ function HideColumnsMenu({ hideColumn = [], columns, setHideColumn, type }: Hide
         onClose={onCloseMenu}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
-        classes={{paper: 'menu', root: `theme--light`}}
+        classes={{ paper: "menu", root: `theme--light` }}
         disableScrollLock={true}
       >
         {columns.map((column: any, index: any) => (
