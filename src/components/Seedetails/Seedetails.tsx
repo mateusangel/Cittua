@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import { useTranslation } from 'react-i18next';
 import IconSelector from '../IconSelector';
 
-export function Seedetails({ id }){
+export function Seedetails(){
 
   const { t } = useTranslation();
 

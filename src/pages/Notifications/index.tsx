@@ -123,7 +123,7 @@ const tableColumns = [
   {
     id: "Detalhes",
     name: i18n.t("notifications.tableColumns.Detalhes"),
-    cell: (data: TableData) => <Seedetails id={data.Detalhes} />,
+    cell: () => <Seedetails />,
     sortable: false,
     searchable: false,
     linkedOmit: null,

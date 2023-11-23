@@ -22,6 +22,19 @@ definitions:
           - yarn test
     
 pipelines:
+  pull-requests:
+    '**':
+      - step: *step_install
+      - parallel:
+          - step: *step_test
+          - step: 
+              name: Build dev
+              caches:
+                - node
+              script:
+                - yarn build:dev
+              artifacts:
+                - dist/**
   branches:
     develop:
       - step: *step_install
