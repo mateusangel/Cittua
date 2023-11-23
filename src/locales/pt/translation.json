@@ -113,7 +113,8 @@
       },
       "failed": {
         "title": "Tenant não foi cadastrado",
-        "text": "Ocorreu um erro e o tenant não pôde ser cadastrado."
+        "text": "Ocorreu um erro e o tenant não pôde ser cadastrado.",
+        "tenant_name.conflict": "O Nome do tenant já existe."
       }
     },
     "edit": {
@@ -123,7 +124,7 @@
       },
       "failed": {
         "title": "Tenant não foi atualizado",
-        "text": "Ocorreu um erro e o tenant não pôde ser cadastrado.",
+        "text": "Ocorreu um erro e o tenant não pôde ser atualizado.",
         "tenant_name.conflict": "O Nome do tenant já existe."
       }
     },
