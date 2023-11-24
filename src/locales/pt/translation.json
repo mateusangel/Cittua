@@ -215,6 +215,19 @@
     "pageTitle": "Acessos"
   },
   "notifications": {
+    "table": {
+      "noData": {
+        "title": "Nenhuma notificação encontrada"
+      },
+      "error": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Tente recarregar a página no botão abaixo",
+        "btnText": "Recarregar página"
+      },
+      "action-btn": {
+        "edit": "Editar"
+      }
+    },
     "pageTitle": "Notificações",
     "newItemBtn": "Nova Notificações",
     "tableColumns": {
@@ -223,18 +236,18 @@
       "Perfis": "Perfis",
       "start_at": "Vigência",
       "behavior": "Recorrência",
-      "status": "Status",
+      "deleted": "Status",
       "Detalhes": "Detalhes"
     },
-	"tableColumnList": {
-		"type": "Tipo",
-		"tenants": "Tenant",
-		"Perfis": "Perfis",
-		"start_at": "Vigência",
-		"behavior": "Recorrência",
-		"status": "Status",
-		"Detalhes": "Detalhes"
-	  },
+    "tableColumnList": {
+      "type": "Tipo",
+      "tenants": "Tenant",
+      "Perfis": "Perfis",
+      "start_at": "Vigência",
+      "behavior": "Recorrência",
+      "deleted": "Status",
+      "Detalhes": "Detalhes"
+    },
     "Seedetails": "Ver detalhes",
     "activate": {
       "confirm": {
