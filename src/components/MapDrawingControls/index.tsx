@@ -7,15 +7,17 @@ import {
   Feature,
   Polygon,
   MultiPolygon,
-  Position,
+  GeometryCollection,
 } from "geojson";
 
 import "@geoman-io/leaflet-geoman-free";
 import "@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css";
 
+type AllowGeometryTypes = Polygon | MultiPolygon;
+
 type Props = {
-  handleMapChange: (features: Feature<MultiPolygon, any>) => void;
-  mapValue: GeoJsonObject[];
+  handleMapChange: (geometries: GeometryCollection<Polygon>) => void;
+  mapValue: GeoJsonObject;
 };
 
 function MapDrawingControls(params: Props) {
@@ -51,55 +53,55 @@ function MapDrawingControls(params: Props) {
 
   function handleMapValue() {
     const drawLayers = leafletContainer.pm.getGeomanLayers(true);
-    const json = drawLayers.toGeoJSON() as FeatureCollection<Polygon, any>;
-    handleMapChange(convertToMultiPolygon(json.features));
+    const json = drawLayers.toGeoJSON();
+    handleMapChange(normalizeToGeometryCollection(json));
   }
 
-  function convertToPolygons(
-    geoJSON: FeatureCollection<Polygon | MultiPolygon, any>
-  ): Feature<Polygon, any>[] {
-    //conversão necessária para permitir a exclusão de poligonos independentes. Sendo MultiPloygon, não é possível excluir poligonos individualmente
-	const polygons = geoJSON.features.filter((feature) => feature.geometry.type == 'Polygon') as Feature<Polygon, any>[];
-	const multiPolygons = geoJSON.features.filter((feature) => feature.geometry.type == 'MultiPolygon') as Feature<MultiPolygon, any>[];
+  function normalizeToGeometryCollection(geoJSON: GeoJsonObject): GeometryCollection<Polygon> {
+	const allowGeometries: AllowGeometryTypes[] = [];
+  
+	// Extract geometries from the GeoJSON object
+	switch (geoJSON.type) {
+		case 'FeatureCollection':
+			(geoJSON as FeatureCollection<AllowGeometryTypes>).features.forEach(feature => {
+				allowGeometries.push(feature.geometry);
+			  });
+			break;
+		case 'Feature':
+			allowGeometries.push((geoJSON as Feature<AllowGeometryTypes>).geometry);
+			break;
+		case 'Polygon' || 'MultiPolygon':
+			allowGeometries.push(geoJSON as AllowGeometryTypes);
+			break;
+		case 'GeometryCollection':
+			allowGeometries.push(...(geoJSON as GeometryCollection<AllowGeometryTypes>).geometries);
+			break;
+		default:
+			throw new Error('Unsupported GeoJSON type');
+	}
 
-     return polygons.concat(multiPolygons.flatMap((multi) => {
-        return multi.geometry.coordinates.map((coordinates: Position[][]) => {
-          return {
-            type: "Feature",
-            properties: multi.properties,
-            geometry: {
-              type: "Polygon",
-              coordinates: coordinates,
-            },
-          } satisfies Feature<Polygon, any>;
-        });
-      }));
-  }
-
-  function convertToMultiPolygon(
-    features: Feature<Polygon, any>[]
-  ): Feature<MultiPolygon, any> {
-
-    const coordinates = features
-		.map((feature) => feature.geometry.coordinates) as Position[][][];
-
-    return {
-      type: "Feature",
-      properties: {},
-      geometry: {
-        type: "MultiPolygon",
-        coordinates: coordinates,
-      },
-    } satisfies Feature<MultiPolygon, any>;
+	const geometries = allowGeometries.map((geometry): Polygon[] => {
+		if (geometry.type === 'Polygon') {
+			return [geometry as Polygon];
+		}
+		
+		return geometry.coordinates.map((coordinates) => {
+			return {
+				type: "Polygon",
+				coordinates: coordinates,
+			} satisfies Polygon;
+		});		
+	}).flatMap((polygon) => polygon);
+  
+	return {
+	  type: 'GeometryCollection',
+	  geometries,
+	} satisfies GeometryCollection<Polygon>;
   }
 
   useEffect(() => {
-    if (mapValue?.length !== 0) {
-      const geoJSON = L.geoJSON(mapValue).toGeoJSON() as FeatureCollection<Polygon | MultiPolygon, any>;
-      const polygons: Feature<Polygon>[] = convertToPolygons(geoJSON);
-
-      L.geoJSON(polygons, { pmIgnore: false }).addTo(leafletContainer);
-    }
+    const geoJSON = normalizeToGeometryCollection(mapValue);
+    L.geoJSON(geoJSON, { pmIgnore: false }).addTo(leafletContainer);
   }, []);
 
   return null;

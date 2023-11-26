@@ -3,9 +3,9 @@ import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
 import { useTranslation } from "react-i18next";
 import CircularProgress from "@mui/material/CircularProgress";
 import {
-  Feature,
   GeoJsonObject,
-  MultiPolygon,
+  GeometryCollection,
+  Polygon,
 } from "geojson";
 import "leaflet/dist/leaflet.css";
 
@@ -17,8 +17,8 @@ type MapConfig = {
   initialBoundingBox: LatLngBoundsExpression;
   onError: Dispatch<SetStateAction<boolean>>;
   inputParams: {
-    handleMapChange: (features: Feature<MultiPolygon, any>) => void;
-    mapValue: GeoJsonObject[];
+    handleMapChange: (geometries: GeometryCollection<Polygon>) => void;
+    mapValue: GeoJsonObject;
   };
 };
 
