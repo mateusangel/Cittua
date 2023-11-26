@@ -7,6 +7,7 @@ import Avatar from '@mui/material/Avatar'
 import MapComponent from '../Map'
 import IconSelector from '../IconSelector'
 import { BasicInputParams } from './types'
+import { Feature, MultiPolygon } from 'geojson'
 
 export type MapInputParams = {
   formProps: FormikProps<any>;
@@ -18,13 +19,13 @@ function MapPolygonInput(params: MapInputParams) {
 	const [mapError, setMapError] = useState(false)
 	const { id, formType, formProps, isRequired, initialBoundingBox } = params
 
-	const handleMapChange = (value: unknown[]) => {
-		if (value.length === 0) {
+	const handleMapChange = (feature: Feature<MultiPolygon, any>) => {
+		if ('MultiPolygon' !== feature?.geometry?.type) {
 			formProps.setFieldValue(id, '')
 			return 
 		} 
 
-		formProps.setFieldValue(id, value)
+		formProps.setFieldValue(id, feature)
 	}
 
 	return (
