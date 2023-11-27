@@ -46,7 +46,7 @@ export const createEditTableItem = async (params: FormRequestParams) => {
 export const getSelectOptions = (url: string) => {
 	const requestParams: RequestDataProps = {
 		method: 'post',
-		url: `${import.meta.env.REACT_APP_SERVICE_URL}/${url}`,
+		url: `${import.meta.env.VITE_SERVICE_URL}/${url}`,
 		retries: 3
 	}
 

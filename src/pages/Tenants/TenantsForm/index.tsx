@@ -176,7 +176,7 @@ function TenantsForm() {
 	}
 
   useEffect(() => {
-		document.title = itemId ? t('tenants.pageTitle.edit') : t('tenants.pageTitle.create')
+		document.title = itemId ? t('tenants.edit.pageTitle') : t('tenants.create.pageTitle')
 	})
 
   return (

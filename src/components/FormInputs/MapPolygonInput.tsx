@@ -1,8 +1,8 @@
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { FormikProps } from 'formik'
-import { LatLngBoundsExpression } from 'leaflet'
-import Avatar from '@mui/material/Avatar'
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FormikProps } from "formik";
+import { LatLngBoundsExpression } from "leaflet";
+import Avatar from "@mui/material/Avatar";
 
 import MapComponent from '../Map'
 import IconSelector from '../IconSelector'
