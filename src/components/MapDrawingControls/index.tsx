@@ -100,6 +100,7 @@ function MapDrawingControls(params: Props) {
   }
 
   useEffect(() => {
+    if (!mapValue) return;
     const geoJSON = normalizeToGeometryCollection(mapValue);
     L.geoJSON(geoJSON, { pmIgnore: false }).addTo(leafletContainer);
   }, []);
