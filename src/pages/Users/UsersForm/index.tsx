@@ -180,7 +180,7 @@ function UsersForm() {
 
     let evaluatedValues = {}
 
-    if (photo.startsWith('https://')) {
+    if (photo === null || photo.startsWith('https://')) {
       evaluatedValues = remainingValues;
     } else {
       evaluatedValues = {
