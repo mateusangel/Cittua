@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@mui/material";
 
 import { TableDataUsers, UserFormProps } from "./types";
@@ -8,7 +8,7 @@ import IconSelector from "../../../components/IconSelector";
 import { useTranslation } from "react-i18next";
 
 function TenantsData(props: UserFormProps) {
-  const { formProps } = props;
+  const { formProps, itemId } = props;
   const { t } = useTranslation();
   const [userInput, setUserInput] = useState<TableDataUsers[]>([]);
   const [fieldError, setFieldError] = useState<string>('');
@@ -85,6 +85,12 @@ function TenantsData(props: UserFormProps) {
       }
     }
   };
+
+  useEffect(() => {
+    if (itemId) {
+      setUserInput(formProps.values.list as [])
+    }
+  }, [itemId])
 
   return (
     <>

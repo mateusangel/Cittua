@@ -21,7 +21,7 @@ function AccountData({ formProps, itemId }: UserFormProps) {
       <div className="c-input">
         <TextInput
           id={"email"}
-          isEditDisabled={false}
+          isEditDisabled={true}
           formProps={formProps}
           formType={"users"}
           isRequired={true}
