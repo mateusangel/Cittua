@@ -293,11 +293,11 @@
       }
     },
     "pageTitle": "Notificações",
-    "newItemBtn": "Nova Notificações",
+    "newItemBtn": "Nova Notificação",
     "tableColumns": {
       "Tipo": "Tipo",
       "tenants": "Tenant",
-      "Perfis": "Perfis",
+      "profiles": "Perfis",
       "start_at": "Vigência",
       "behavior": "Recorrência",
       "deleted": "Status",
@@ -306,7 +306,7 @@
     "tableColumnList": {
       "type": "Tipo",
       "tenants": "Tenant",
-      "Perfis": "Perfis",
+      "profiles": "Perfis",
       "start_at": "Vigência",
       "behavior": "Recorrência",
       "deleted": "Status",
@@ -315,47 +315,49 @@
     "Seedetails": "Ver detalhes",
     "activate": {
       "confirm": {
-        "title": "Tem certeza que deseja ativar este Notificações?",
-        "text": "Ao confirmar, este Notificações terá o status 'Ativo' na plataforma.",
+        "title": "Tem certeza de que deseja ativar esta notificação?",
+        "text": "Ao confirmar, esta Notificação terá o status 'Ativo' na plataforma.",
         "confirmBtn": "Ativar",
         "cancelBtn": "Voltar"
       },
       "noSelection": {
-        "title": "Nenhum Notificações selecionado",
-        "text": "Não é possível realizar a ativação pois nenhum Notificações foi selecionado.",
-        "cancelBtn": "Voltar"
+        "title": "Nenhuma Notificação selecionada",
+        "text": "Não é possível realizar a ativação pois nenhuma Notificação foi selecionada.",
+        "cancelBtn": "Voltar",
+        "btn": "Ok, entendi"
       },
       "actionSuccess": {
-        "title": "Notificações ativado",
-        "text": "O Notificações foi ativado com sucesso",
+        "title": "Notificação ativada",
+        "text": "A Notificação foi ativada com sucesso",
         "btn": "Ok, entendi"
       },
       "actionFailed": {
-        "title": "Notificações não foi ativado",
-        "text": "Ocorreu um erro e não foi possível ativar o Notificações",
+        "title": "A Notificação não foi ativada",
+        "text": "Ocorreu um erro e não foi possível ativar a Notificação",
         "btn": "Ok, entendi"
       }
     },
     "deactivate": {
       "confirm": {
-        "title": "Tem certeza que deseja desativar este Notificações?",
-        "text": "Ao confirmar, este Notificações terá o status 'Inativo' na plataforma.",
+        "title": "Tem certeza de que deseja desativar esta notificação?",
+        "text": "Ao confirmar, esta Notificação terá o status 'Inativo' na plataforma.",
         "confirmBtn": "Desativar",
         "cancelBtn": "Voltar"
       },
       "noSelection": {
-        "title": "Nenhum Notificações selecionado",
-        "text": "Não é possível realizar a desativação pois nenhum Notificações foi selecionado.",
-        "cancelBtn": "Voltar"
+        "title": "Nenhuma Notificação selecionada",
+        "text": "Não é possível realizar a desativação pois nenhuma Notificação foi selecionada.",
+        "cancelBtn": "Voltar",
+        "btn": "Ok, entendi"
       },
       "actionSuccess": {
-        "title": "Notificações desativado",
-        "text": "O Notificações foi desativado com sucesso",
+        "title": "Notificação desativada",
+        "text": "A Notificação foi desativada com sucesso",
         "btn": "Ok, entendi"
       },
       "actionFailed": {
-        "title": "Notificações não foi desativado",
-        "text": "Ocorreu um erro e não foi possível desativar o Notificações",
+        "title": "A Notificação não foi desativada",
+        "text": "Ocorreu um erro e não foi possível desativar a Notificação",
         "btn": "Ok, entendi"
       }
     }
@@ -476,11 +478,12 @@
         "Atualização": "Procurar Atualização",
         "start_at": "Procurar Vigência",
         "humidity": "Procurar nível",
-		"type":"Procurar Tipo",
-		"Perfis":"Procurar Perfis",
-		"behavior":"Procurar Recorrência",
-		"Detalhes":"Procurar Detalhes"
-
+        "type": "Procurar Tipo",
+        "Perfis": "Procurar Perfis",
+        "behavior": "Procurar Recorrência",
+        "Detalhes": "Procurar Detalhes",
+        "profiles":"Procurar Perfis",
+        "deleted":"Procurar status"
       }
     }
   },

@@ -157,7 +157,6 @@ export function Table(props: TableProps) {
   );
   // Assigning the state hideColumn to each 'omit' key from each column object//
   const initialColumns = [...column] as CustomTableColumn[];
-
   initialColumns.forEach((column: CustomTableColumn, index) => {
     const linkedIndex =
       column.linkedOmit !== null
@@ -353,6 +352,8 @@ export function Table(props: TableProps) {
 
   const handleMultiAction = async () => {
     setLoading(true);
+    setClearRows(!clearRows);
+    setSelectedRows([]);
 
     if (itemStatusOptions) {
       const changeStatusResponse = await itemStatusOptions.changeItemStatus(
@@ -366,7 +367,6 @@ export function Table(props: TableProps) {
           ...tableParams,
           requestType: "get",
         };
-
         const response = await getTableItems(
           getRequestParams(pageParams as Data)
         );
@@ -374,8 +374,6 @@ export function Table(props: TableProps) {
         if (response?.success) {
           setTotalRows(response.page_info.total);
           setTableData(response.data);
-          setClearRows(!clearRows);
-          setSelectedRows([]);
           setLoading(false);
           return;
         }
@@ -388,14 +386,13 @@ export function Table(props: TableProps) {
   };
 
   // Get initial table data//
-  const fetchData = async () => {
+  const fetchData = async (page: number) => {
     if (!isMounted.current) return;
-
     try {
       const pageParams: PageParams = {
         ...tableParams,
         requestType: "get",
-        page: 1,
+        page: page,
       };
       const response = await getTableItems(
         getRequestParams(pageParams as Data)
@@ -410,7 +407,7 @@ export function Table(props: TableProps) {
 
       setTableParams({
         ...tableParams,
-        page: 1,
+        page: page,
       });
 
       setTotalRows(response.page_info.total);
@@ -423,8 +420,8 @@ export function Table(props: TableProps) {
   };
 
   useEffect(() => {
-    fetchData();
-  }, [reloadTable]);
+    fetchData(tableParams.page);
+  }, [reloadTable, itemStatusOptions?.actionResult]);
 
   // Update table data on each search input change//
   useEffect(() => {

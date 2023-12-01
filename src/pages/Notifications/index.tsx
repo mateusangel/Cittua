@@ -5,7 +5,7 @@ import { ActionResult, Table } from "../../components/Table/Table";
 import i18n from "../../utils/i18n";
 import { StatusButton } from "../../components/Table/status/StatusButton";
 import { TableHeaderItem } from "../../components/TableHeader/TableHeaderElement";
-import { changeTableItemStatus } from "../../services/dataTableApi";
+import { NotificationsTableItemStatus } from "../../services/dataTableApi";
 import dayjs from "dayjs";
 import { Seedetails } from "../../components/Seedetails/Seedetails";
 
@@ -30,22 +30,17 @@ type TableOptions = {
   actionOptions: Array<ActionOption>;
 };
 
-type TenantInfo = {
-  id: string;
-  name: string;
-};
-
 type TableData = {
   photo: string;
   name: string;
-  tenants: Array<TenantInfo>;
+  tenants: string;
   email: string;
   date_create: string;
   status: boolean;
-  user_id: string;
   start_at: string;
+  notifications_list: string[];
   end_at: string;
-  Perfis: string;
+  profiles: string;
   deleted: boolean;
   type: {
     id: string;
@@ -74,26 +69,23 @@ const tableColumns = [
     name: i18n.t("notifications.tableColumns.Tipo"),
     selector: (data: TableData) => data.type.value,
     sortable: true,
-    searchable: true,
+    searchable: false,
     linkedOmit: null,
   },
   {
     id: "tenants",
     name: i18n.t("notifications.tableColumns.tenants"),
-    selector: (data: TableData) =>
-      data.tenants
-        ? data.tenants.map((tenants) => tenants.name).join(", ")
-        : data.tenants,
-    sortable: false,
-    searchable: false,
+    selector: (data: TableData) => data.tenants,
+    sortable: true,
+    searchable: true,
     linkedOmit: null,
   },
   {
-    id: "Perfis",
-    name: i18n.t("notifications.tableColumns.Perfis"),
-    selector: (data: TableData) => data.Perfis,
-    sortable: false,
-    searchable: false,
+    id: "profiles",
+    name: i18n.t("notifications.tableColumns.profiles"),
+    selector: (data: TableData) => data.profiles,
+    sortable: true,
+    searchable: true,
     linkedOmit: null,
   },
   {
@@ -113,8 +105,8 @@ const tableColumns = [
     id: "behavior",
     name: i18n.t("notifications.tableColumns.behavior"),
     selector: (data: TableData) => data.behavior.value,
-    sortable: true,
-    searchable: true,
+    sortable: false,
+    searchable: false,
     linkedOmit: null,
   },
   {
@@ -123,7 +115,7 @@ const tableColumns = [
     cell: (data: TableData) => (
       <StatusButton isActive={data.deleted} textStatus={textStatus} />
     ),
-    sortable: true,
+    sortable: false,
     searchable: false,
     linkedOmit: null,
   },
@@ -159,7 +151,7 @@ const tableConfig: TableOptions = {
   requestUrls: {
     get: "api/notifications",
     delete: "",
-    updateStatus: "api/notifications/",
+    updateStatus: "",
   },
 };
 
@@ -184,34 +176,49 @@ function Notifications() {
     }
 
     const selectedIDs: any[] = [];
+    const deactivatedIDs: any[] = [];
+
+    let activatetBody: any;
+    let deactivateBody: any;
 
     selected.forEach((item) => {
-      selectedIDs.push(item.user_id);
+      selectedIDs.push(item.id);
+      activatetBody = {
+        ids: selectedIDs,
+      };
+
+      deactivatedIDs.push(item.id);
+      deactivateBody = {
+        isverb: true,
+      };
     });
 
     switch (action) {
       case "activate":
-        actionResponse = await changeTableItemStatus({
-          requestUrl: "api/cittua/notifications/activate",
-          body: { activate: true, users_list: selectedIDs },
+        actionResponse = await NotificationsTableItemStatus({
+          requestUrl: `api/notifications/active`,
+          body: activatetBody,
         });
+
         break;
 
       case "deactivate":
-        actionResponse = await changeTableItemStatus({
-          requestUrl: "api/notifications/activate",
-          body: { activate: false, users_list: selectedIDs },
+        actionResponse = await NotificationsTableItemStatus({
+          requestUrl: `api/notifications/${deactivatedIDs}`,
+          body: deactivateBody,
         });
+
+        break;
     }
 
-    if (actionResponse?.success) {
+    if (actionResponse) {
       setActionResult("ActionSuccessMessage");
       setOpenConfirmModal(true);
-      return actionResponse;
+    } else {
+      setActionResult("ActionFailedMessage");
+      setOpenConfirmModal(true);
     }
 
-    setActionResult("ActionFailedMessage");
-    setOpenConfirmModal(true);
     return actionResponse;
   };
 

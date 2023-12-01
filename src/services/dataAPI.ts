@@ -9,7 +9,7 @@ type RefreshTokenProps = {
 
 export type RequestDataProps = {
   url: string;
-  method: "get" | "post" | "put" | "delete" | "patch";
+  method: "get" | "post" | "put" | "delete" | "patch" | "DELETE" | "PUT" | "PATCH";
   body?: any;
   headers?: any;
   retries: number;
@@ -62,7 +62,6 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
       userInfo = await refreshToken(userInfo.refresh_token);
 
       if (userInfo?.success) {
-        
         cookies.set("user", userInfo, {
           path: "/",
           domain: window.location.hostname,
@@ -75,6 +74,10 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
       PassErrorProvider.setErrorType(userInfo.type)
       PassErrorProvider.setErrorStatus(true)
       return userInfo;
+    }
+
+    if (response.status === 204) {
+      return true;
     }
 
     return response.json();

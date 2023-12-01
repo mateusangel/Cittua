@@ -38,7 +38,9 @@ export const getTableItems = async (params: IGetTableItemsProps) => {
   let stringSearch = "";
 
   if (params.options.search.length !== 0) {
-    stringSearch = params.options.search.map((item) => JSON.stringify(item)).join(",");
+    stringSearch = params.options.search
+      .map((item) => JSON.stringify(item))
+      .join(",");
   }
 
   const url = `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}?page=${
@@ -54,4 +56,31 @@ export const getTableItems = async (params: IGetTableItemsProps) => {
   } satisfies RequestDataProps;
 
   return requestData(requestParams).then((response) => response);
+};
+
+interface NotificationstStatusProps {
+  body: {
+    activate?: boolean;
+    notifications_list: any[];
+    isverb?: boolean;
+  };
+  headers?: {
+    accept: string;
+  };
+  requestUrl: string;
+}
+
+export const NotificationsTableItemStatus = async (
+  params: NotificationstStatusProps
+) => {
+  const requestParams = {
+    method: params.body.isverb ? "DELETE" : "PATCH",
+    url: `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}`,
+    body: JSON.stringify({
+      ...params.body,
+    }),
+    retries: 3,
+  } satisfies RequestDataProps;
+
+  return requestData(requestParams);
 };
