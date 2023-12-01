@@ -1,0 +1,112 @@
+@use '../4-helpers' as *;
+@use '../2-components/icons' as *;
+
+.c-sidebar {
+	display: flex;
+	flex-direction: row;
+	
+	&__logo {
+		padding: 2rem 0 2rem 3rem;
+	}
+}
+
+.sidebar {
+	display: flex;
+	@include themed() {
+		background-color: t('sidebar-bg');
+	}
+	background-image: url('../assets/icons/cittua-symbol.svg');
+	background-repeat: no-repeat;
+	background-position: -11.8rem 65vh;
+	overflow-x: hidden;
+	border: 0;
+  width: 26rem;
+
+	&__logo {
+		height: 3.7rem;
+	}
+
+	&__divider {
+		border-color: $color-neutral-light;
+	}
+
+	&::-webkit-scrollbar {
+		width: 1.1rem;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background-color: $color-neutral-dark;
+		border-radius: 10rem;
+	}
+
+	&::-webkit-scrollbar-track {
+		background-color: $color-neutral-light;
+		border-radius: 10rem;
+	}
+}
+
+.c-sidebar__main-menu {
+	padding: 1.6rem 1.2rem .8rem 1.2rem;
+}
+
+.c-sidebar__sub-menu {
+	padding: .8rem 1.2rem;
+}
+
+.sidebar__divider-margin {
+	margin: 0 2.6rem;
+}
+
+.sidebar-list-item {
+	padding: 0;
+}
+
+.sidebar-item {
+	height: 4rem;
+	transition: none;
+
+	&.Mui-selected, &:hover, &.Mui-selected:hover {
+		background-color: $color-secondary-lighter;
+		border-top-right-radius: 3.5rem;
+		border-bottom-right-radius: 3.5rem;
+
+		.sidebar-item__text {
+			color: $color-primary-base;
+		}
+
+		.icon--sidebar {
+			color: $color-primary-base;
+		}
+
+	}
+
+	&__text {
+		@include themed() {
+			color: t('sidebar-text');
+		}
+		white-space: nowrap;
+	}
+
+	&__logout-text {
+		color: $color-warning-base;
+		white-space: nowrap;
+	}
+
+	&__icon {
+		width: 4rem;
+		height:4rem;
+
+		background-color: transparent;
+	}
+
+	&__secondary-icon {
+		min-width: 0;
+	}
+
+	&__icon-wrapper {
+		display: flex;
+		min-width: 0;
+		align-items: center;
+		justify-content: center;
+	}
+}

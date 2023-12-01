@@ -1,0 +1,204 @@
+image: node:20
+
+# Workflow Configuration
+definitions:
+  steps:
+    - step: &step_install
+        name: Instal dependencies
+        caches:
+          - node
+        script:
+          - export PACKAGE_JSON_CHECKSUM=$(sha1sum package.json | cut -d' ' -f1)
+          - |
+            if [ "$(cat .cached-deps-checksum || true)" != "$PACKAGE_JSON_CHECKSUM" ]; 
+              then yarn install; 
+              echo $PACKAGE_JSON_CHECKSUM > .cached-deps-checksum; 
+            fi
+    - step: &step_test
+        name: Test
+        caches:
+          - node
+        script:
+          - yarn test
+    
+pipelines:
+  pull-requests:
+    '**':
+      - step: *step_install
+      - parallel:
+          - step: *step_test
+          - step: 
+              name: Build dev
+              caches:
+                - node
+              script:
+                - yarn build:dev
+              artifacts:
+                - dist/**
+  branches:
+    develop:
+      - step: *step_install
+      - parallel:
+          - step: *step_test
+          - step: 
+              name: Build dev
+              caches:
+                - node
+              script:
+                - yarn build:dev
+              artifacts:
+                - dist/**
+      - step:
+          name: Deploy to dev
+          deployment: Development
+          clone:
+            enabled: false
+          script:
+            # sync your files to S3
+            - pipe: atlassian/aws-s3-deploy:1.4.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: "dev-adm.cittua.com"
+                LOCAL_PATH: "dist"
+            # triggering a distribution invalidation to refresh the CDN caches
+            - pipe: atlassian/aws-cloudfront-invalidate:0.9.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: $AWS_CLOUDFRONT_DEV_DISTRIBUTION_ID
+      - step:
+          name: Create release
+          trigger: manual
+          caches:
+            - "node"
+          script:
+            - VERSION=v$(node -p "require('./package.json').version")
+            - 'echo "Parsed version: $VERSION"'
+            # Setup git and git flow
+            - apt-get update
+            - apt-get install -y git-flow
+            - git flow init -d
+            - git flow release start $VERSION
+    release/*:
+      - step: *step_install
+      - parallel:
+          - step: *step_test
+          - step: 
+              name: Build Test
+              caches:
+                - node
+              script:
+                - yarn build:test
+              artifacts:
+                - dist/**
+      - step:
+          name: Deploy to test
+          deployment: Test
+          trigger: automatic
+          clone:
+            enabled: false
+          script:
+            # sync your files to S3
+            - pipe: atlassian/aws-s3-deploy:1.4.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: "test-adm.cittua.com"
+                LOCAL_PATH: "dist"
+            # triggering a distribution invalidation to refresh the CDN caches
+            - pipe: atlassian/aws-cloudfront-invalidate:0.9.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: $AWS_CLOUDFRONT_TEST_DISTRIBUTION_ID
+      - step:
+          name: Finish release
+          trigger: manual
+          script:
+            - VERSION=v$(node -p "require('./package.json').version")
+            - git flow init -d
+            # Finish the release branch
+            - git tag -a $VERSION -m "release version $VERSION"
+            - git flow release finish $VERSION
+            # Push everything to Bitbucket
+            - git push --all && git push --tags
+    hotfix/*:
+      - step: *step_install
+      - parallel:
+          - step: *step_test
+          - step: 
+              name: Build Test
+              caches:
+                - node
+              script:
+                - yarn build:test
+              artifacts:
+                - dist/**
+      - step:
+          name: Deploy to test
+          deployment: Test
+          clone:
+            enabled: false
+          script:
+            # sync your files to S3
+            - pipe: atlassian/aws-s3-deploy:1.4.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: "test-adm.cittua.com"
+                LOCAL_PATH: "build"
+            # triggering a distribution invalidation to refresh the CDN caches
+            - pipe: atlassian/aws-cloudfront-invalidate:0.9.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: $AWS_CLOUDFRONT_TEST_DISTRIBUTION_ID
+      - step:
+          name: Finish hotfix
+          trigger: manual
+          script:
+            - VERSION=v$(node -p "require('./package.json').version")
+            - git flow init -d
+            # Finish the release branch
+            - git tag -a $VERSION -m "release version $VERSION"
+            - git flow hotfix finish $VERSION
+            # Push everything to Bitbucket
+            - git push --all && git push --tags
+    master:
+      - step: 
+          name: Build Prod
+          caches:
+            - node
+          script:
+            - yarn build:production
+          artifacts:
+            - dist/**
+      - step:
+          name: Deploy to Production
+          deployment: Production
+          trigger: manual
+          clone:
+            enabled: false
+          script:
+            # sync your files to S3
+            - pipe: atlassian/aws-s3-deploy:1.4.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: "adm.cittua.com"
+                LOCAL_PATH: "dist"
+            # triggering a distribution invalidation to refresh the CDN caches
+            - pipe: atlassian/aws-cloudfront-invalidate:0.9.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                DISTRIBUTION_ID: $AWS_CLOUDFRONT_PRD_DISTRIBUTION_ID

@@ -1,0 +1,110 @@
+@use '../4-helpers' as *;
+
+.icon {
+	&--password {
+		color: $color-primary-base;
+	}
+
+	&--close {
+		@include themed() {
+			color: t('btn-modal-icon');
+		}	
+	}
+
+	&--checkbox {
+		width: 2.4rem;
+		height: 2.4rem;
+	}
+
+	&--warning {
+		width: 1.6rem;
+		height: 1.6rem;
+		margin-right: .8rem;
+		color: $color-warning-base;
+	}
+
+	&--warning-big {
+		width: 6.5rem;
+		height: 6rem;
+		color: $color-primary-base;
+	}
+
+	&--sidebar {
+		width: 1.6rem;
+		height: 1.6rem;
+		@include themed() {
+			color: t('sidebar-icon');
+		}
+	}
+
+	&--sidebar-logout {
+		width: 1.6rem;
+		height: 1.6rem;
+		color: $color-warning-base;
+	}
+
+	&--btn-sidebar {
+		height: 4rem;
+		width: 4rem;
+		color: $color-neutral-darker;
+	}
+
+	&--tooltip {
+		width: 1.6rem;
+		height: 1.6rem;
+		color: $color-helper-base;
+	}
+
+	&--back-arrow {
+		color: $color-primary-base;
+	}
+
+	&--success-modal {
+		color: $color-primary-base;
+	}
+
+	&--failed-modal {
+		color: $color-primary-base;
+		width: 4rem;
+		height: 4rem;
+	}
+
+		&--edit-btn {
+		width: 1.4rem;
+		height: 1.4rem;
+		color: $color-neutral-darkest;
+		margin-right: .8rem;
+	}
+
+	&--Small{
+		margin-left: 1rem;
+		width: 1.6rem;
+		height: 1.6rem;
+	}
+
+	&--search {
+		z-index: 2;
+		margin-right: -2.8rem;
+		@include themed() {
+			color: t('icon-search');
+		}
+	}
+
+	&--menu-item {
+		width: 2rem;
+		height: 2rem;
+		margin-right: 1rem;
+	}
+
+	&--table-avatar {
+		@include themed() {
+			color: t('icon-table-avatar-stroke');
+			background-color: t('icon-table-avatar-bg');
+		}
+	}
+
+	&--delete {
+		color: $color-primary-base;
+	}
+
+}

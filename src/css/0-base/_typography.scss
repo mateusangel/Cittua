@@ -1,0 +1,281 @@
+@use '../4-helpers/' as *;
+
+/*====================================================================*/
+/*  Fonts
+/*====================================================================*/
+
+/*Inter ==============================================================*/
+
+@font-face {
+	font-family: 'Inter-Regular';
+	src: url('../assets/fonts/inter/Inter-Regular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Inter-Light';
+	src: url('../assets/fonts/inter/Inter-Light.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Inter-ExtraLight';
+	src: url('../assets/fonts/inter/Inter-ExtraLight.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Inter-Thin';
+	src: url('../assets/fonts/inter/Inter-Thin.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Inter-SemiBold';
+	src: url('../assets/fonts/inter/Inter-SemiBold.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Inter-Bold';
+	src: url('../assets/fonts/inter/Inter-Bold.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face {
+	font-family: 'Inter-ExtraBold';
+	src: url('../assets/fonts/inter/Inter-ExtraBold.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+/*====================================================================*/
+/*  General
+/*====================================================================*/
+
+html {
+	font-family: $font-primary-regular;
+	font-size: 62.5%;
+
+	@include respond(general-screen) {
+		font-size: 56.25%;
+	}
+
+	@include respond(medium-screen) {
+		font-size: 50%;
+	}
+
+	@include respond(large-screen) {
+		font-size: 75%;
+	}
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: $font-primary-bold;
+	@include themed() {
+		color: t('primary-text');
+	}
+}
+
+h1 {
+	font-size: 3.2rem;
+}
+
+h2 {
+	font-size: 2.8rem;
+}
+
+h3 {
+	font-size: 2.4rem;
+}
+
+h4 {
+	font-size: 2rem;
+}
+
+h5 {
+	font-size: 1.8rem;
+}
+
+h6 {
+	font-size: 1.6rem;
+}
+
+p {
+	font-family: $font-primary-regular;
+	font-size: 1.6rem;
+	@include themed() {
+		color: t('primary-text')
+	}
+}
+
+ol, li {
+	font-family: $font-primary-regular;
+	font-size: 1.6rem;
+}
+
+li:before {
+	font-family: $font-primary-bold;
+}
+
+/*====================================================================*/
+/*  Forms
+/*====================================================================*/
+
+.label, .separator-label {
+	font-family: $font-primary-regular;
+	font-size: 1.6rem;
+}
+
+.checkbox-label {
+	font-family: $font-primary-regular;
+	font-size: 1.6rem;
+}
+
+.input{
+	font-family: $font-primary-regular;
+	font-size: 1.6rem;
+}
+
+.error-text, .error-message {
+	font-size: 1.2rem;
+}
+
+.form-tab-btn, .MuiStepLabel-label {
+	font-size: 1.6rem;
+	font-family: $font-primary-bold;
+}
+
+.counter-text {
+	font-family: $font-primary-regular;
+	font-size: 1.2rem;
+}
+
+.page-title-text {
+	font-family: $font-primary-bold;
+	font-size: 3.2rem;
+}
+
+.toggle-btn {
+	font-family: $font-primary-regular;
+	font-size: 1.4rem;
+}
+
+.form-info-text {
+	font-size: 1.2rem;
+}
+
+.form-subtitle {
+	font-size: 2.4rem;
+}
+
+/*====================================================================*/
+/*  Buttons
+/*====================================================================*/
+
+.btn-primary, .btn-secondary, .btn-tertiary, .btn-link {
+	font-family: $font-primary-bold;
+}
+
+.btn-primary, .btn-secondary, .btn-tertiary {
+	&--large, &--large-full-width {
+		font-size: 1.6rem;
+	}
+
+	&--medium, &--medium-full-width {
+		font-size: 1.4rem;
+	}
+}
+
+.btn-link {
+	font-size: 1.6rem;
+}
+
+/*====================================================================*/
+/*  Sidebar
+/*====================================================================*/
+
+.sidebar-item {
+	&__text, &__logout-text {
+		font-family: $font-primary-regular;
+		font-size: 1.4rem;
+	}
+}
+
+/*====================================================================*/
+/*  Pages
+/*====================================================================*/
+
+.page-title {
+	font-family: $font-primary-regular;
+	font-size: 3.2rem;
+
+}
+
+.c-main-content--table {
+	max-height: 1200px;
+	overflow-y: auto;
+	white-space: pre-wrap;
+	word-wrap:break-word;
+
+	.rdt_Table {
+		font-family: $font-primary-regular;
+		font-size: 1.4rem;
+		cursor: pointer;
+	}
+	
+	.rdt_TableRow {
+		font-family: $font-primary-regular;
+		font-size: 1.3rem;
+	
+		
+		&:hover{
+			font-weight: bolder;
+
+		}
+	}
+
+
+	.rdt_TableHeadRow {
+		font-family: $font-primary-bold;
+		font-size: 1.4rem;
+	}
+
+	
+}
+
+.edit-btn-text{
+	padding-right: 1rem;
+	font-size: 1.4rem;
+	line-height: 1.4rem;
+	color: $purple-heart !important;
+}
+
+/*====================================================================*/
+/* Menus
+/*====================================================================*/
+
+.menu-item {
+	font-family: $font-primary-regular;
+	font-size: 1.4rem;
+}
+
+
+.rdt_TableCell {
+	font-family: $font-primary-regular;
+	font-size: 1.4rem;
+	white-space: nowrap; 
+  }
+  
+  .rdt_TableHeadRow {
+	font-family: $font-primary-bold;
+	font-size: 1.4rem;
+	white-space: nowrap; 
+  }
+  

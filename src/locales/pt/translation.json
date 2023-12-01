@@ -1,0 +1,545 @@
+{
+  "login": {
+    "pageTitle": "Login",
+    "formTitle": "Fique por dentro da situação da sua cidade",
+    "fields": {
+      "email": "Email",
+      "password": "Senha"
+    },
+    "placeholder": {
+      "email": "Digite aqui o seu email",
+      "password": "Digite aqui a sua senha"
+    },
+    "btn": {
+      "login": "Entrar",
+      "forgotPassword": "Esqueci minha senha"
+    }
+  },
+  "recovery": {
+    "pageTitle": "Recuperar senha",
+    "insertCodeTitle": "Digite o código enviado para o seu email",
+    "insertCodeText1": "Um código de 6 dígitos foi enviado para: {{email}}.",
+    "insertCodeText2": "Digite o código nos campos abaixo:",
+    "btnSendCode": "Enviar Código",
+    "btnResendCode": "Reenviar Código para o email",
+    "formTitle": "Redefinir Senha",
+    "fields": {
+      "newPassword": "Senha nova",
+      "confirmPassword": "Confirmar senha"
+    },
+    "btnSendNewPassword": "Redefinir senha",
+    "passwordTooltip": {
+      "title": "Sua senha deve ter:",
+      "rule1": "8 a 12 caracteres",
+      "rule2": "1 letra maiúscula",
+      "rule3": "1 letra minúscula",
+      "rule4": "1 número",
+      "rule5": "1 caracter especial"
+    }
+  },
+  "activate": {
+    "pageTitle": "Ativar usuário",
+    "insertCodeTitle": "Digite o código enviado para o seu email",
+    "insertCodeText1": "Um código de 6 dígitos foi enviado para o seu email.",
+    "insertCodeText2": "Digite o código nos campos abaixo:",
+    "btnSendCode": "Enviar Código",
+    "btnResendCode": "Reenviar Código para o email",
+    "formTitle": "Definir senha",
+    "fields": {
+      "newPassword": "Senha",
+      "confirmPassword": "Confirmar senha"
+    },
+    "btnSendNewPassword": "Definir senha"
+  },
+  "modal": {
+    "recovery": {
+      "title": "Recuperar senha",
+      "text": "Por favor, digite o email cadastrado na caixa abaixo e enviaremos as instruções para recuperar sua senha",
+      "field": "Email",
+      "btn": "Recuperar senha",
+      "successTitle": "Email enviado!",
+      "successText": "Por favor, confira a sua caixa de entrada e siga as instruções para recuperar sua senha",
+      "closeBtn": "Próximo",
+      "sendAgainBtn": "Enviar novamente",
+      "placeholder": "Digite aqui seu email"
+    },
+    "recoveryResult": {
+      "title": "Nova senha cadastrada",
+      "text": "Sua nova senha já está cadastrada no nosso sistema. Também enviamos uma confirmação para o seu email.",
+      "btn": "Voltar ao login"
+    }
+  },
+  "sidebar": {
+    "tenants": "Tenant",
+    "users": "Usuários",
+    "profiles": "Perfis",
+    "access": "Acessos",
+    "notifications": "Notificações"
+  },
+  "tenants": {
+    "pageTitle": "Tenant",
+    "fields": {
+      "tenant_name": "Nome",
+      "cnpj": "CNPJ",
+      "date_range": "Vigência do contrato",
+      "status_tenant": "Status do Tenant",
+      "status_active": "Ativado",
+      "status_inactive": "Inativo",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "email": "Email",
+      "location": "Marque sua região de cobertura",
+      "tenant_email": "Email"
+    },
+    "fieldPlaceholder": {
+      "tenant_name": "Digite o nome do tenant",
+      "cnpj": "Digite somente os números",
+      "date_range": "DD/MM/AAAA",
+      "first_name": "Digite o nome do administrador",
+      "last_name": "Digite o sobrenome do administrador",
+      "email": "Digite o email do administrador",
+      "tenant_email": "Digite o email"
+    },
+    "formTabs": {
+      "BusinessData": "Dados empresariais",
+      "AdminData": "Dados do administrador",
+      "CoverageData": "Dados de cobertura"
+    },
+    "adminDataTitle": "Usuário Administrador",
+    "create": {
+      "pageTitle": "Criar tenant",
+      "success": {
+        "title": "Tenant cadastrado com sucesso!",
+        "text": "Você poderá ver e editar este tenant na listagem da plataforma."
+      },
+      "failed": {
+        "title": "Tenant não foi cadastrado",
+        "text": "Ocorreu um erro e o tenant não pôde ser cadastrado.",
+        "tenant_name.conflict": "O Nome do tenant já existe."
+      }
+    },
+    "edit": {
+      "pageTitle": "Editar tenant",
+      "success": {
+        "title": "Tenant atualizado com sucesso!",
+        "text": "Alterações salvas com sucesso"
+      },
+      "failed": {
+        "title": "Tenant não foi atualizado",
+        "text": "Ocorreu um erro e o tenant não pôde ser atualizado.",
+        "tenant_name.conflict": "O Nome do tenant já existe."
+      }
+    },
+    "formBtn": "Cadastrar tenant"
+  },
+  "users": {
+    "pageTitle": "Usuários",
+    "fields": {
+      "cpf": "CPF ",
+      "social_name": "Nome social",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "birth_date": "Data de nascimento",
+      "email": "E-mail para login",
+      "profile_ids":"Perfil",
+      "tenants":"Tenant"
+    },
+    "addPhotoBtn": {
+      "Addphoto": "Adicionar foto de perfil"
+    },
+    "tableColumns": {
+      "name": "Nome",
+      "tenants": "Tenant",
+      "email": "E-mail",
+      "date_create": "Data de criação",
+      "status": "Status",
+      "edit": "Editar"
+    },
+    "tableColumnList": {
+      "name": "Nome",
+      "tenants": "Tenant",
+      "email": "E-mail",
+      "date_create": "Data de criação",
+      "status": "Status"
+    },
+    "activate": {
+      "confirm": {
+        "title": "Tem certeza que deseja ativar este usuário?",
+        "text": "Ao confirmar, este usuário terá o status 'Ativo' na plataforma.",
+        "confirmBtn": "Ativar",
+        "cancelBtn": "Voltar"
+      },
+      "noSelection": {
+        "title": "Nenhum usuário selecionado",
+        "text": "Não é possível realizar a ativação pois nenhum usuário foi selecionado.",
+        "cancelBtn": "Voltar"
+      },
+      "actionSuccess": {
+        "title": "Usuário ativado",
+        "text": "O usuário foi ativado com sucesso",
+        "btn": "Ok, entendi"
+      },
+      "actionFailed": {
+        "title": "Usuário não foi ativado",
+        "text": "Ocorreu um erro e não foi possível ativar o usuário",
+        "btn": "Ok, entendi"
+      }
+    },
+    "deactivate": {
+      "confirm": {
+        "title": "Tem certeza que deseja desativar este usuário?",
+        "text": "Ao confirmar, este usuário terá o status 'Inativo' na plataforma.",
+        "confirmBtn": "Desativar",
+        "cancelBtn": "Voltar"
+      },
+      "noSelection": {
+        "title": "Nenhum usuário selecionado",
+        "text": "Não é possível realizar a desativação pois nenhum usuário foi selecionado.",
+        "cancelBtn": "Voltar"
+      },
+      "actionSuccess": {
+        "title": "Usuário desativado",
+        "text": "O usuário foi desativado com sucesso",
+        "btn": "Ok, entendi"
+      },
+      "actionFailed": {
+        "title": "Usuário não foi desativado",
+        "text": "Ocorreu um erro e não foi possível desativar o usuário",
+        "btn": "Ok, entendi"
+      }
+    },
+    "create": {
+      "pageTitle": "Criar usuário",
+      "success": {
+        "title": "Usuário cadastrado com sucesso!",
+        "text": "Você poderá ver e editar este usuário na listagem da plataforma."
+      },
+      "failed": {
+        "title": "Usuário não foi cadastrado",
+        "text": "Ocorreu um erro e o usuário não pôde ser cadastrado."
+      }
+    },
+    "tenantData": {
+      "fieldError": {
+        "tenant": "O campo \"Tenant\" é obrigatório",
+        "profile": "O campo \"Perfil\" é obrigatório",
+        "both": "Os campos \"Tenant\" e \"Perfil\" são obrigatórios"
+      }
+    },
+    "edit": {
+      "pageTitle": "Editar usuário",
+      "success": {
+        "title": "Usuário atualizado com sucesso!",
+        "text": "Alterações salvas com sucesso"
+      },
+      "failed": {
+        "title": "Usuário não foi atualizado",
+        "text": "Ocorreu um erro e o usuário não pôde ser atualizado."
+      }
+    },
+    "formTabs": {
+      "PersonalData": "Dados pessoais",
+      "AccountData": "Dados da conta",
+      "TenantsData": "Tenants"
+    },
+    "formTable": {
+      "noDataText": "Nenhum tenant e perfil correspondente adicionado."
+    },
+    "fieldPlaceholder": {
+      "first_name":"Digite o nome do usuário",
+      "last_name": "Digite o sobrenome do usuário",
+      "cpf": "Digite somente os números",
+      "social_name": "Digite o nome social do usuário",
+      "email": "Digite o e-mail que será usado para entrar na plataforma",
+      "birth_date":"DD/MM/AAAA",
+      "tenants":"Selecione o tenant",
+      "profile_ids":"Selecione o perfil"
+
+    },
+    "table": {
+      "noData": {
+        "title": "Nenhum usuário encontrado"
+      },
+      "error": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Tente recarregar a página no botão abaixo",
+        "btnText": "Recarregar página"
+      },
+      "action-btn": {
+        "edit": "Editar"
+      }
+    },
+    "formBtn": "Cadastrar usuário",
+    "newItemBtn": "Novo usuário"
+  },
+  "profiles": {
+    "pageTitle": "Perfis"
+  },
+  "access": {
+    "pageTitle": "Acessos"
+  },
+  "notifications": {
+    "table": {
+      "noData": {
+        "title": "Nenhuma notificação encontrada"
+      },
+      "error": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Tente recarregar a página no botão abaixo",
+        "btnText": "Recarregar página"
+      },
+      "action-btn": {
+        "edit": "Editar"
+      }
+    },
+    "pageTitle": "Notificações",
+    "newItemBtn": "Nova Notificações",
+    "tableColumns": {
+      "Tipo": "Tipo",
+      "tenants": "Tenant",
+      "Perfis": "Perfis",
+      "start_at": "Vigência",
+      "behavior": "Recorrência",
+      "deleted": "Status",
+      "Detalhes": "Detalhes"
+    },
+    "tableColumnList": {
+      "type": "Tipo",
+      "tenants": "Tenant",
+      "Perfis": "Perfis",
+      "start_at": "Vigência",
+      "behavior": "Recorrência",
+      "deleted": "Status",
+      "Detalhes": "Detalhes"
+    },
+    "Seedetails": "Ver detalhes",
+    "activate": {
+      "confirm": {
+        "title": "Tem certeza que deseja ativar este Notificações?",
+        "text": "Ao confirmar, este Notificações terá o status 'Ativo' na plataforma.",
+        "confirmBtn": "Ativar",
+        "cancelBtn": "Voltar"
+      },
+      "noSelection": {
+        "title": "Nenhum Notificações selecionado",
+        "text": "Não é possível realizar a ativação pois nenhum Notificações foi selecionado.",
+        "cancelBtn": "Voltar"
+      },
+      "actionSuccess": {
+        "title": "Notificações ativado",
+        "text": "O Notificações foi ativado com sucesso",
+        "btn": "Ok, entendi"
+      },
+      "actionFailed": {
+        "title": "Notificações não foi ativado",
+        "text": "Ocorreu um erro e não foi possível ativar o Notificações",
+        "btn": "Ok, entendi"
+      }
+    },
+    "deactivate": {
+      "confirm": {
+        "title": "Tem certeza que deseja desativar este Notificações?",
+        "text": "Ao confirmar, este Notificações terá o status 'Inativo' na plataforma.",
+        "confirmBtn": "Desativar",
+        "cancelBtn": "Voltar"
+      },
+      "noSelection": {
+        "title": "Nenhum Notificações selecionado",
+        "text": "Não é possível realizar a desativação pois nenhum Notificações foi selecionado.",
+        "cancelBtn": "Voltar"
+      },
+      "actionSuccess": {
+        "title": "Notificações desativado",
+        "text": "O Notificações foi desativado com sucesso",
+        "btn": "Ok, entendi"
+      },
+      "actionFailed": {
+        "title": "Notificações não foi desativado",
+        "text": "Ocorreu um erro e não foi possível desativar o Notificações",
+        "btn": "Ok, entendi"
+      }
+    }
+  },
+  "errorPage": {
+    "message": {
+      "pageNotFound": {
+        "title": "Não encontramos a página que você está procurando.",
+        "text": "A página que você procurou não existe ou mudou de endereço."
+      },
+      "serverError": {
+        "title": "Tivemos um erro em nosso servidor.",
+        "text": "Por isso, não conseguimos processar a sua solicitação. Estamos trabalhando para resolver o problema. Tente recarregar a página ou contate o nosso suporte."
+      },
+      "jsError": {
+        "title": "Ocorreu um erro inesperado.",
+        "text": "Estamos trabalhando para resolver esse problema! Tente carregar a página dentro de alguns minutos ou entre em contato com nosso suporte."
+      },
+      "formError": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Os dados do formulário não foram carregados corretamente. Retorne à lista e tente novamente."
+      },
+      "token": {
+        "failed": {
+          "title": "Sessão expirada",
+          "text": "A sua sessão expirou. Favor logar novamente."
+        },
+        "expired": {
+          "title": "Sessão expirada",
+          "text": "A sua sessão expirou. Favor logar novamente."
+        },
+        "invalid": {
+          "title": "Token inválido",
+          "text": "Token de autorização inválido. Favor logar novamente."
+        },
+        "notFound": {
+          "title": "Token não encontrado",
+          "text": "Token de autorização não encontrado. Por favor, entre em contato com o suporte."
+        }
+      }
+    },
+    "primaryBtn": {
+      "pageNotFound": "Voltar à página inicial",
+      "serverError": "Recarregar página",
+      "jsError": "Recarregar página",
+      "formError": "Voltar para a lista",
+      "token": {
+        "failed": "Voltar para login",
+        "expired": "Voltar para login",
+        "invalid": "Voltar para login",
+        "notFound": "Voltar para login"
+      }
+    },
+    "secondaryBtn": {
+      "serverError": "Voltar à página inicial",
+      "jsError": "Voltar à página inicial"
+    }
+  },
+  "footer": {
+    "text": "Cittua, um produto Wiiglo. Todos os direitos reservados, 2022"
+  },
+  "common": {
+    "inputErrors": {
+      "fieldRequired": "Este campo é obrigatório",
+      "invalidUsername": "Email inválido",
+      "loginUnauthorized": "Usuário e/ou senha inválidos",
+      "loginError": "Ocorreu um erro e não foi possível realizar o login. Tente novamente.",
+      "invalidEmail": "Email inválido",
+      "verifyCaptcha": "É necessário verificar o captcha",
+      "lengthError": "Deve conter entre 8 a 12 caracteres",
+      "numberError": "Deve conter 1 número",
+      "lowerCaseError": "Deve conter 1 letra minúscula",
+      "upperCaseError": "Deve conter 1 letra maiúscula",
+      "specialCharError": "Deve conter 1 caracter especial !@#$%^&<>?~_+\\-=",
+      "forbiddenCharError": "*.()[]{};:,¨\"'\\/| e espaço não são permitidos",
+      "invalidPassword": "Senha inválida",
+      "confirmPassInvalid": "As senhas digitadas não coincidem",
+      "invalidDatePeriod": "A data de inicio não pode ser após ou igual a de fim",
+      "invalidDate": "Data inválida",
+      "invalidCNPJ": "CNPJ inválido"
+    },
+    "input": {
+      "separator_label": "a"
+    },
+    "activeStatus": "Ativo",
+    "inactiveStatus": "Inativo",
+    "form": {
+      "btn": {
+        "saveBtn": "Salvar",
+        "backBtn": "Voltar",
+        "cancelBtn": "Cancelar",
+        "forwardBtn": "Avançar",
+        "loading": "Enviando",
+        "addBtn": "Adicionar"
+      },
+      "counterText": "Caracteres restantes: {{value}}",
+      "requiredFieldsText": "Informações contendo * são campos obrigatórios",
+      "resultModalBtn": "Ok, entendi"
+    },
+    "table": {
+      "rangeSeparatorText": "de",
+      "multiActionBtn": "Ações em massa",
+      "search": {
+        "tenant_name": "Procurar nome",
+        "status_tenant": "Procurar status",
+        "name": "Procurar nome",
+        "tenants": "Procurar tenant",
+        "date_create": "Procurar data",
+        "status": "Procurar status",
+        "email": "Procurar e-mail",
+        "Nome": "Procurar nome",
+        "E-mail": "Procurar E-mail",
+        "profile_name": "Procurar perfil",
+        "cnpj": "Procurar CNPJ",
+        "creation_date": "Procurar data",
+        "create_date": "Procurar data",
+        "Cadastro": "Procurar Cadastro",
+        "Atualização": "Procurar Atualização",
+        "start_at": "Procurar Vigência",
+        "humidity": "Procurar nível",
+		"type":"Procurar Tipo",
+		"Perfis":"Procurar Perfis",
+		"behavior":"Procurar Recorrência",
+		"Detalhes":"Procurar Detalhes"
+
+      }
+    }
+  },
+  "tenant": {
+    "table": {
+      "noData": {
+        "title": "Nenhum tenant encontrado"
+      },
+      "error": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Tente recarregar a página no botão abaixo",
+        "btnText": "Recarregar página"
+      },
+      "action-btn": {
+        "edit": "Editar"
+      }
+    },
+    "tableColumnList": {
+      "tenant_name": "Nome",
+      "email": "E-mail",
+      "cnpj": "CNPJ",
+      "status_tenant": "Status",
+      "date_create": "Cadastro",
+      "date_update": "Atualização",
+      "date_start_effective": "Vigência"
+    },
+    "tableColumns": {
+      "Nome": "nome",
+      "E-mail": "E-mail",
+      "cnpj": "CNPJ",
+      "Editar": "Editar",
+      "Status": "Status",
+      "Cadastro": "Cadastro",
+      "Atualização": "Atualização",
+      "Vigência": "Vigência"
+    },
+    "newItemBtn": "Novo tenant"
+  },
+  "actionbutton": {
+    "hideColumns": "Ocultar Colunas",
+    "search": "Buscar"
+  },
+  "filter": {
+    "tenant_name": "tenant_name",
+    "status_tenant": "status_tenant"
+  },
+  "tableColumns": {
+    "Nome": "nome",
+    "E-mail": "E-mail",
+    "cnpj": "CNPJ",
+    "Editar": "Editar",
+    "Status": "Status",
+    "Cadastro": "Cadastro",
+    "Atualização": "Atualização",
+    "Vigência": "Vigência",
+    "Tipo": "Tipo",
+    "Tenant": "Tenant",
+    "Perfis": "Perfis",
+    "Recorrência": "Recorrência",
+    "Detalhes": "Detalhes"
+  }
+}
