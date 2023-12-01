@@ -6,6 +6,7 @@ import { TenantFormProps } from "./types";
 
 function AdminData({ formProps, itemId }: TenantFormProps) {
   const { t } = useTranslation();
+  const isEditing = Boolean(itemId);
 
   return (
     <div className="form-content">
@@ -14,21 +15,21 @@ function AdminData({ formProps, itemId }: TenantFormProps) {
       <div className="c-input">
         <TextInput 
           id={'first_name'}
-          isEditDisabled={false}
+          isEditDisabled={true}
           formProps={formProps}
           formType={'tenants'}
-          isRequired={true}
-          isEditing={Boolean(itemId)}
+          isRequired={!isEditing}
+          isEditing={isEditing}
         />
       </div>
       <div className="c-input">
         <TextInput
           id={'last_name'}
-          isEditDisabled={false}
+          isEditDisabled={true}
           formProps={formProps}
           formType={'tenants'}
-          isRequired={true}
-          isEditing={Boolean(itemId)}
+          isRequired={!isEditing}
+          isEditing={isEditing}
         />
       </div>
       <div className="c-input">
@@ -38,7 +39,7 @@ function AdminData({ formProps, itemId }: TenantFormProps) {
           formProps={formProps}
           formType={'tenants'}
           isRequired={true}
-          isEditing={Boolean(itemId)}
+          isEditing={isEditing}
         />
       </div>
     </div>

@@ -42,4 +42,3 @@ export type TenantFormProps = {
   formProps: FormikProps<{[field: string]: unknown}>;
   itemId?: string
 }
-

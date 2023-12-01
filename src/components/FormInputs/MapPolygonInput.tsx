@@ -1,12 +1,13 @@
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { FormikProps } from 'formik'
-import { LatLngBoundsExpression } from 'leaflet'
-import Avatar from '@mui/material/Avatar'
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FormikProps } from "formik";
+import { LatLngBoundsExpression } from "leaflet";
+import Avatar from "@mui/material/Avatar";
 
 import MapComponent from '../Map'
 import IconSelector from '../IconSelector'
 import { BasicInputParams } from './types'
+import { GeometryCollection, Polygon } from 'geojson'
 
 export type MapInputParams = {
   formProps: FormikProps<any>;
@@ -18,13 +19,8 @@ function MapPolygonInput(params: MapInputParams) {
 	const [mapError, setMapError] = useState(false)
 	const { id, formType, formProps, isRequired, initialBoundingBox } = params
 
-	const handleMapChange = (value: unknown[]) => {
-		if (value.length === 0) {
-			formProps.setFieldValue(id, '')
-			return 
-		} 
-
-		formProps.setFieldValue(id, value)
+	const handleMapChange = (geometries: GeometryCollection<Polygon>) => {
+		formProps.setFieldValue(id, geometries)
 	}
 
 	return (

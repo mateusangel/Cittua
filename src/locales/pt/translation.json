@@ -94,7 +94,7 @@
     "fieldPlaceholder": {
       "tenant_name": "Digite o nome do tenant",
       "cnpj": "Digite somente os números",
-      "date_range": "dd/mm/aa",
+      "date_range": "DD/MM/AAAA",
       "first_name": "Digite o nome do administrador",
       "last_name": "Digite o sobrenome do administrador",
       "email": "Digite o email do administrador",
@@ -107,23 +107,26 @@
     },
     "adminDataTitle": "Usuário Administrador",
     "create": {
+      "pageTitle": "Criar tenant",
       "success": {
         "title": "Tenant cadastrado com sucesso!",
         "text": "Você poderá ver e editar este tenant na listagem da plataforma."
       },
       "failed": {
         "title": "Tenant não foi cadastrado",
-        "text": "Ocorreu um erro e o tenant não pôde ser cadastrado."
+        "text": "Ocorreu um erro e o tenant não pôde ser cadastrado.",
+        "tenant_name.conflict": "O Nome do tenant já existe."
       }
     },
     "edit": {
+      "pageTitle": "Editar tenant",
       "success": {
         "title": "Tenant atualizado com sucesso!",
         "text": "Alterações salvas com sucesso"
       },
       "failed": {
         "title": "Tenant não foi atualizado",
-        "text": "Ocorreu um erro e o tenant não pôde ser cadastrado.",
+        "text": "Ocorreu um erro e o tenant não pôde ser atualizado.",
         "tenant_name.conflict": "O Nome do tenant já existe."
       }
     },
@@ -131,6 +134,19 @@
   },
   "users": {
     "pageTitle": "Usuários",
+    "fields": {
+      "cpf": "CPF ",
+      "social_name": "Nome social",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "birth_date": "Data de nascimento",
+      "email": "E-mail para login",
+      "profile_ids":"Perfil",
+      "tenants":"Tenant"
+    },
+    "addPhotoBtn": {
+      "Addphoto": "Adicionar foto de perfil"
+    },
     "tableColumns": {
       "name": "Nome",
       "tenants": "Tenant",
@@ -192,6 +208,54 @@
         "btn": "Ok, entendi"
       }
     },
+    "create": {
+      "pageTitle": "Criar usuário",
+      "success": {
+        "title": "Usuário cadastrado com sucesso!",
+        "text": "Você poderá ver e editar este usuário na listagem da plataforma."
+      },
+      "failed": {
+        "title": "Usuário não foi cadastrado",
+        "text": "Ocorreu um erro e o usuário não pôde ser cadastrado."
+      }
+    },
+    "tenantData": {
+      "fieldError": {
+        "tenant": "O campo \"Tenant\" é obrigatório",
+        "profile": "O campo \"Perfil\" é obrigatório",
+        "both": "Os campos \"Tenant\" e \"Perfil\" são obrigatórios"
+      }
+    },
+    "edit": {
+      "pageTitle": "Editar usuário",
+      "success": {
+        "title": "Usuário atualizado com sucesso!",
+        "text": "Alterações salvas com sucesso"
+      },
+      "failed": {
+        "title": "Usuário não foi atualizado",
+        "text": "Ocorreu um erro e o usuário não pôde ser atualizado."
+      }
+    },
+    "formTabs": {
+      "PersonalData": "Dados pessoais",
+      "AccountData": "Dados da conta",
+      "TenantsData": "Tenants"
+    },
+    "formTable": {
+      "noDataText": "Nenhum tenant e perfil correspondente adicionado."
+    },
+    "fieldPlaceholder": {
+      "first_name":"Digite o nome do usuário",
+      "last_name": "Digite o sobrenome do usuário",
+      "cpf": "Digite somente os números",
+      "social_name": "Digite o nome social do usuário",
+      "email": "Digite o e-mail que será usado para entrar na plataforma",
+      "birth_date":"DD/MM/AAAA",
+      "tenants":"Selecione o tenant",
+      "profile_ids":"Selecione o perfil"
+
+    },
     "table": {
       "noData": {
         "title": "Nenhum usuário encontrado"
@@ -205,6 +269,7 @@
         "edit": "Editar"
       }
     },
+    "formBtn": "Cadastrar usuário",
     "newItemBtn": "Novo usuário"
   },
   "profiles": {
@@ -214,6 +279,19 @@
     "pageTitle": "Acessos"
   },
   "notifications": {
+    "table": {
+      "noData": {
+        "title": "Nenhuma notificação encontrada"
+      },
+      "error": {
+        "title": "Não conseguimos carregar os dados",
+        "text": "Tente recarregar a página no botão abaixo",
+        "btnText": "Recarregar página"
+      },
+      "action-btn": {
+        "edit": "Editar"
+      }
+    },
     "pageTitle": "Notificações",
     "newItemBtn": "Nova Notificações",
     "tableColumns": {
@@ -222,18 +300,18 @@
       "Perfis": "Perfis",
       "start_at": "Vigência",
       "behavior": "Recorrência",
-      "status": "Status",
+      "deleted": "Status",
       "Detalhes": "Detalhes"
     },
-	"tableColumnList": {
-		"type": "Tipo",
-		"tenants": "Tenant",
-		"Perfis": "Perfis",
-		"start_at": "Vigência",
-		"behavior": "Recorrência",
-		"status": "Status",
-		"Detalhes": "Detalhes"
-	  },
+    "tableColumnList": {
+      "type": "Tipo",
+      "tenants": "Tenant",
+      "Perfis": "Perfis",
+      "start_at": "Vigência",
+      "behavior": "Recorrência",
+      "deleted": "Status",
+      "Detalhes": "Detalhes"
+    },
     "Seedetails": "Ver detalhes",
     "activate": {
       "confirm": {
@@ -370,7 +448,8 @@
         "backBtn": "Voltar",
         "cancelBtn": "Cancelar",
         "forwardBtn": "Avançar",
-        "loading": "Enviando"
+        "loading": "Enviando",
+        "addBtn": "Adicionar"
       },
       "counterText": "Caracteres restantes: {{value}}",
       "requiredFieldsText": "Informações contendo * são campos obrigatórios",

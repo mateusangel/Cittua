@@ -434,44 +434,66 @@
 	}
 }
 
-.menu {
-	width: 19.2rem;
-	margin-top: 2.3rem;
-	border-radius: .4rem;
-	border: .1rem solid $color-neutral-light;
-	@include themed() {
-		background-color: t('primary-bg');
-		color: t('primary-text');
-		border: .1rem solid t('primary-border');
-		box-shadow: .4rem .4rem .8rem rgba(t('box-shadow'), 0.1);
-	}
-
-	&--form {
-		margin-top: .4rem;
-	}
-
-	.MuiList-padding {
-		padding: 0;
+.profile-avatar {
+	&__wrapper {
+		height: 18rem;
+		width: 18rem;
+		@include themed() {
+			background-color: t('icon-table-bg');
+		}
 	}
 }
 
-.menu-item {
-	height: 4.6rem;
-	padding: 1.2rem 1.6rem;
 
-	&:hover {
+.c-profile-img-controls {
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	
+}
+
+.visually-hidden {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+}
+
+.Select {
+	width: 100%;
+	height: 4rem;
+	border: .1rem solid $color-neutral-light;
+	border-radius: .4rem;
+	font-size: 1.6rem;
+	@include themed() {
+		background-color: t('input-bg');
+		color: t('primary-text');
+	}
+
+	&--area {
+		height: 16rem;
+	}
+
+	&--password {
+		padding-right: 4.5rem;
+	}
+
+	&:focus {
+		outline: none;
 		@include themed() {
-			background-color: t('menu-hover');
+			border: .1rem solid t('input-focus');
 		}
 	}
 
-	&--hidden {
-		display: none;
+	&:disabled {
+		@include themed() {
+			background-color: t('input-disabled-bg');
+		}
 	}
 
-	&.Mui-selected, &.Mui-selected:hover {
-		@include themed() {
-			background-color: t('menu-selected');
-		}
+	&--error, &--error:focus {
+		outline: none;
+		border: .1rem solid $color-warning-base;
 	}
 }

@@ -39,10 +39,11 @@
     padding: 1.2rem 2.4rem;
   }
 
-  &--large-full-width {
-    padding: 1.6rem 0;
-    width: 100%;
-  }
+	&--large-full-width {
+		padding: 1.6rem 0;
+		width: 100%;
+		margin-top: 1rem;
+	}
 
   &--margin-left {
     margin-left: 1.2rem;
@@ -62,12 +63,12 @@
 }
 
 .btn-secondary {
-  @extend %btn;
-  @include themed() {
-    background-color: t("btn-secondary-bg");
-    border: 0.1rem solid t("btn-secondary-border");
-    color: t("btn-secondary-text");
-  }
+	@extend %btn;
+	@include themed() {
+		background-color: t('btn-secondary-bg');
+		border: .1rem solid t('btn-secondary-border');
+		color: t('btn-secondary-text');
+	}
 
   &:hover {
     @include themed() {
@@ -125,10 +126,19 @@
     margin-top: 3.2rem;
   }
 
-  &--select {
-    padding-right: 4.8rem;
-  }
+	&--select {
+		padding-right: 4.8rem;
+	}
+
+	&--select-low {
+		height: 6rem;
+		margin: auto;
+		margin-left: 5rem;
+		font-size: 1.4rem;
+		padding: 1rem
+	}
 }
+
 
 .btn-tertiary {
   @extend %btn;
@@ -273,4 +283,17 @@
   @include themed() {
     background-color: t("btn-page-title-bg");
   }
+}
+
+.btn-page-title {
+	border: none;
+	width: 3.2rem;
+	height: 3.2rem;
+	padding: 0;
+	min-width: 0;
+	border-radius: 50%;
+
+	@include themed() {
+		background-color: t('btn-page-title-bg');
+	}
 }

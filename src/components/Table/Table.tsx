@@ -212,6 +212,7 @@ export function Table(props: TableProps) {
         order: data.order,
         search: searchText.every((value: string) => value === "") ? [] : search,
       },
+
       requestUrl: props.OptionsData.requestUrls[data.requestType],
       ...(data.signal && { signal: data.signal }),
     };
@@ -396,7 +397,6 @@ export function Table(props: TableProps) {
         requestType: "get",
         page: 1,
       };
-
       const response = await getTableItems(
         getRequestParams(pageParams as Data)
       );

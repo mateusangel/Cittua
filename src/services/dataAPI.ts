@@ -55,7 +55,7 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
       headers: getHeaders(userInfo.access_token),
       body: params?.body,
     });
-
+    
     if (response.status === 401 && params.retries > 0) {
       params.retries--;
 
@@ -72,8 +72,8 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
         return requestData(params);
       }
 
-      PassErrorProvider.setErrorType(userInfo.type);
-      PassErrorProvider.setErrorStatus(true);
+      PassErrorProvider.setErrorType(userInfo.type)
+      PassErrorProvider.setErrorStatus(true)
       return userInfo;
     }
 
@@ -82,3 +82,5 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
     console.error("Error fetching data:", error);
   }
 };
+
+

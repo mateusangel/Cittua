@@ -2,7 +2,6 @@ import { SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { Button } from "@mui/material";
-
 import IconSelector from "../../../components/IconSelector";
 
 export type Props = {
@@ -23,26 +22,22 @@ function ResultModalContent({
 
   function getModalTitle() {
     if (submitSuccess) {
-      return itemId
-        ? t("tenants.edit.success.title")
-        : t("tenants.create.success.title");
+      return t(`tenants.${itemId ? "edit" : "create"}.success.title`);
     }
 
-    return errorType
-      ? t(`tenants.edit.failed.${errorType}`)
-      : t("tenants.create.failed.title");
+    return t(
+      `tenants.${itemId ? "edit" : "create"}.failed.${
+        errorType === "tenant_name.conflict" ? errorType : "title"
+      }`
+    );
   }
 
   function getModalText() {
     if (submitSuccess) {
-      return itemId
-        ? t("tenants.edit.success.text")
-        : t("tenants.create.success.text");
+      return t(`tenants.${itemId ? "edit" : "create"}.success.text`);
     }
 
-    return errorType
-      ? t("tenants.edit.failed.text")
-      : t("tenants.create.failed.text");
+    return t(`tenants.${itemId ? "edit" : "create"}.failed.text`);
   }
 
   function handleModalBtn() {

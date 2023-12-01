@@ -30,11 +30,15 @@ type TableOptions = {
   actionOptions: Array<ActionOption>;
 };
 
+type TenantInfo = {
+  id: string;
+  name: string;
+};
 
 type TableData = {
   photo: string;
   name: string;
-  tenants: string;
+  tenants: Array<TenantInfo>;
   email: string;
   date_create: string;
   status: boolean;
@@ -76,7 +80,10 @@ const tableColumns = [
   {
     id: "tenants",
     name: i18n.t("notifications.tableColumns.tenants"),
-    selector: (data: TableData) => data.tenants,
+    selector: (data: TableData) =>
+      data.tenants
+        ? data.tenants.map((tenants) => tenants.name).join(", ")
+        : data.tenants,
     sortable: false,
     searchable: false,
     linkedOmit: null,
@@ -99,7 +106,7 @@ const tableColumns = [
           ).format("DD/MM/YYYY")}`
         : `${dayjs(data.start_at).format("DD/MM/YYYY")}`,
     sortable: false,
-    searchable: true,
+    searchable: false,
     linkedOmit: null,
   },
   {
@@ -112,7 +119,7 @@ const tableColumns = [
   },
   {
     id: "deleted",
-    name: i18n.t("notifications.tableColumns.status"),
+    name: i18n.t("notifications.tableColumns.deleted"),
     cell: (data: TableData) => (
       <StatusButton isActive={data.deleted} textStatus={textStatus} />
     ),
@@ -217,7 +224,7 @@ function Notifications() {
         <Table
           columns={tableColumns}
           OptionsData={tableConfig}
-          tableType="Notifications"
+          tableType="notifications"
           itemStatusOptions={{
             changeItemStatus,
             setOpenModal: setOpenConfirmModal,

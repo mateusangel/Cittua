@@ -23,4 +23,5 @@ export type NumericOrTextInput = {
   maskOptions?: TInputMask;
   maxLengthValue?: number;
   isCounterVisible?: boolean;
+  option?:string
 } & BasicInputParams

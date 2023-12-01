@@ -14,6 +14,7 @@ import Access from "../pages/Access";
 import Notifications from "../pages/Notifications";
 import Error from "../pages/Error";
 import TenantsForm from "../pages/Tenants/TenantsForm";
+import UsersForm from "../pages/Users/UsersForm";
 
 function MainRoutes() {
   return (
@@ -24,6 +25,8 @@ function MainRoutes() {
         <Route path='tenants/create' element={<TenantsForm/>}/>
         <Route path='tenants/edit/:itemId' element={<TenantsForm/>}/>
         <Route path='users' element={<Users/>}/>
+        <Route path='users/create' element={<UsersForm/>}/>
+        <Route path='users/edit/:itemId' element={<UsersForm/>}/>
         <Route path='profiles' element={<Profiles/>}/>
         <Route path='access' element={<Access/>}/>
         <Route path='notifications' element={<Notifications/>}/>
