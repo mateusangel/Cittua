@@ -7,7 +7,7 @@ import { StatusButton } from "../../components/Table/status/StatusButton";
 import { TableHeaderItem } from "../../components/TableHeader/TableHeaderElement";
 import { NotificationsTableItemStatus } from "../../services/dataTableApi";
 import dayjs from "dayjs";
-import { Seedetails } from "../../components/Seedetails/Seedetails";
+import { EditButton } from "../../components/Edit/EditButton";
 
 type ActionOption = {
   id: string;
@@ -42,6 +42,7 @@ type TableData = {
   end_at: string;
   profiles: string;
   deleted: boolean;
+  id:number;
   type: {
     id: string;
     value: string;
@@ -120,13 +121,21 @@ const tableColumns = [
     linkedOmit: null,
   },
   {
-    id: "Detalhes",
-    name: i18n.t("notifications.tableColumns.Detalhes"),
-    cell: () => <Seedetails />,
+    id: "Editar",
+    name: "Editar",
+    cell: (row: TableData) => <EditButton tableType={'notifications'} id={row} />,
     sortable: false,
     searchable: false,
-    linkedOmit: null,
   },
+  // Temporariamente ocultado. Aguardando o serviço.
+  // {
+  //   id: "Detalhes",
+  //   name: i18n.t("notifications.tableColumns.Detalhes"),
+  //   cell: () => <Seedetails />,
+  //   sortable: false,
+  //   searchable: false,
+  //   linkedOmit: null,
+  // },
 ];
 
 const tableConfig: TableOptions = {
