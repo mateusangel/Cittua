@@ -462,7 +462,7 @@
 
 .Select {
 	width: 100%;
-	height: 4rem;
+	min-height: 4rem;
 	border: .1rem solid $color-neutral-light;
 	border-radius: .4rem;
 	font-size: 1.6rem;
@@ -496,4 +496,48 @@
 		outline: none;
 		border: .1rem solid $color-warning-base;
 	}
+}
+
+.select {
+	width: 100%;
+	height: 4rem;
+	border-radius: .4rem;
+	@include themed() {
+		color: t('input-label');
+
+		&:hover .MuiOutlinedInput-notchedOutline {
+			border: .1rem solid t('input-focus');
+		}
+	}
+
+	&--error {
+		width: 100%;
+		height: 4rem;
+		border-radius: .4rem;
+
+		.MuiOutlinedInput-notchedOutline {
+			border: .1rem solid $color-warning-base;
+		}
+
+		&:hover .MuiOutlinedInput-notchedOutline {
+			border: .1rem solid $color-warning-base;
+		}
+
+		&.Mui-focused .MuiOutlinedInput-notchedOutline {
+			border: .1rem solid $color-warning-base;
+		}
+	}
+
+	.MuiOutlinedInput-notchedOutline {
+		border: .1rem solid $color-neutral-light;
+	}
+
+	&.Mui-focused .MuiOutlinedInput-notchedOutline {
+		border: .1rem solid $color-primary-base;
+	}
+}
+
+//remove padding from dropdown menu from material-ui
+.MuiMenu-list {
+	padding: 0;
 }

@@ -177,7 +177,7 @@ pipelines:
           caches:
             - node
           script:
-            - yarn build:production
+            - yarn build
           artifacts:
             - dist/**
       - step:

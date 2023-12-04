@@ -266,6 +266,10 @@ li:before {
 	font-size: 1.4rem;
 }
 
+.select, .select--error {
+	font-family: $font-primary-regular;
+	font-size: 1.6rem;
+}
 
 .rdt_TableCell {
 	font-family: $font-primary-regular;

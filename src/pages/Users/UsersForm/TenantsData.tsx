@@ -104,6 +104,7 @@ function TenantsData(props: UserFormProps) {
             formType={"users"}
             isRequired={true}
             optionsUrl={"api/adm/tenants"}
+            optionsMethod={"get"}
             multiple={false}
             lazyLoading={true}
             lazyLoadingRef={{
@@ -120,6 +121,7 @@ function TenantsData(props: UserFormProps) {
             formType={"users"}
             isRequired={true}
             optionsUrl={"api/cittua/users/list-profiles"}
+            optionsMethod={"post"}
             multiple={true}
             lazyLoading={false}
           />

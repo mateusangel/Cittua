@@ -107,4 +107,31 @@
 		color: $color-primary-base;
 	}
 
+	&--arrow-select {
+		position: absolute;
+		right: 1.7rem; 
+		top: calc(50% - .5rem); 
+		pointer-events: none;
+		width: 1.1rem;
+		height: 1.1rem;
+		color: $color-primary-base;
+	}
+
+	&--arrow-select-form {
+		@include themed() {
+			color: t('icon-select');
+		}
+	}
+
+	&--arrow-left-btn {
+		margin-right: 1.4rem;
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	&--arrow-right-btn {
+		margin-left: 1.4rem;
+		width: 1.2rem;
+		height: 1.2rem;
+	}
 }

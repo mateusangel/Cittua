@@ -26,25 +26,26 @@ const sidebarItems = [
 		itemIcon: 'User',
 		itemText: i18n.t('users.pageTitle'),
 		itemPath: '/users',
-	},
-	{
-		id: 'profiles',
-		itemIcon: 'List',
-		itemText: i18n.t('profiles.pageTitle'),
-		itemPath: '/profiles',
-	},
-	{
-		id: 'access',
-		itemIcon: 'FaceSmile',
-		itemText: i18n.t('access.pageTitle'),
-		itemPath: '/access',
-	},
-	{
-		id: 'notifications',
-		itemIcon: 'MessageExclamation',
-		itemText: i18n.t('notifications.pageTitle'),
-		itemPath: '/notifications',
 	}
+	// TODO: Apresentar rotas abaixo quando estiverem prontas
+	// {
+	// 	id: 'profiles',
+	// 	itemIcon: 'List',
+	// 	itemText: i18n.t('profiles.pageTitle'),
+	// 	itemPath: '/profiles',
+	// },
+	// {
+	// 	id: 'access',
+	// 	itemIcon: 'FaceSmile',
+	// 	itemText: i18n.t('access.pageTitle'),
+	// 	itemPath: '/access',
+	// },
+	// {
+	// 	id: 'notifications',
+	// 	itemIcon: 'MessageExclamation',
+	// 	itemText: i18n.t('notifications.pageTitle'),
+	// 	itemPath: '/notifications',
+	// }
 ]
 
 function Sidebar() {

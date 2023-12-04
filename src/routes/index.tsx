@@ -15,6 +15,7 @@ import Notifications from "../pages/Notifications";
 import Error from "../pages/Error";
 import TenantsForm from "../pages/Tenants/TenantsForm";
 import UsersForm from "../pages/Users/UsersForm";
+import NotificationsForm from "../pages/Notifications/NotificationsForm";
 
 function MainRoutes() {
   return (
@@ -30,6 +31,8 @@ function MainRoutes() {
         <Route path='profiles' element={<Profiles/>}/>
         <Route path='access' element={<Access/>}/>
         <Route path='notifications' element={<Notifications/>}/>
+        <Route path='notifications/create' element={<NotificationsForm/>}/>
+        <Route path='notifications/edit/:itemId' element={<NotificationsForm/>}/>
       </Route>
       <Route path="/login" element={<Login/>}/>
       <Route path="/recovery" element={<SetPassword type="recovery" />}/>
