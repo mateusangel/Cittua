@@ -56,13 +56,13 @@ function NotificationsForm() {
       if (!values.title) {
         errors.title = t('common.inputErrors.fieldRequired')
       } else if (values.title.length < 5) {
-        errors.title = t('common.inputErrors.minLength', {value: 5})
+        errors.title = t('common.inputErrors.titlemInlength', {value: 5})
       }
   
       if (!values.message) {
         errors.message = t('common.inputErrors.fieldRequired')
       } else if (values.message.length < 10) {
-        errors.message = t('common.inputErrors.minLength', {value: 10})
+        errors.message = t('common.inputErrors.messagemInlength', {value: 10})
       }
   
       if (values.type === 'none') {

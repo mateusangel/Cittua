@@ -123,7 +123,7 @@ const tableColumns = [
   {
     id: "Editar",
     name: "Editar",
-    cell: (row: TableData) => <EditButton tableType={'notifications'} id={row} />,
+    cell: (row: TableData) => <EditButton tableType={'notifications'} id={row.id} />,
     sortable: false,
     searchable: false,
   },

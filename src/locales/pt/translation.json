@@ -404,6 +404,10 @@
         "text": "Ocorreu um erro e não foi possível desativar a Notificação",
         "btn": "Ok, entendi"
       }
+    },
+    "formTabs": {
+      "NotificationData": "Dados da notificação",
+      "DispatchData": "Dados do envio"
     }
   },
   "errorPage": {
@@ -481,7 +485,9 @@
       "confirmPassInvalid": "As senhas digitadas não coincidem",
       "invalidDatePeriod": "A data de inicio não pode ser após ou igual a de fim",
       "invalidDate": "Data inválida",
-      "invalidCNPJ": "CNPJ inválido"
+      "invalidCNPJ": "CNPJ inválido",
+      "titlemInlength":"O campo deve ter no mínimo 5 caracteres",
+      "messagemInlength":"O campo deve ter no mínimo 10 caracteres"
     },
     "input": {
       "separator_label": "a"
