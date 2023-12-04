@@ -336,7 +336,6 @@
         "edit": "Editar"
       }
     },
-    "pageTitle": "Notificações",
     "newItemBtn": "Nova Notificação",
     "tableColumns": {
       "Tipo": "Tipo",
@@ -357,6 +356,7 @@
       "Detalhes": "Detalhes"
     },
     "Seedetails": "Ver detalhes",
+    "modalSeedetails":"Detalhes",
     "activate": {
       "confirm": {
         "title": "Tem certeza de que deseja ativar esta notificação?",
@@ -404,10 +404,6 @@
         "text": "Ocorreu um erro e não foi possível desativar a Notificação",
         "btn": "Ok, entendi"
       }
-    },
-    "formTabs": {
-      "NotificationData": "Dados da notificação",
-      "DispatchData": "Dados de envio"
     }
   },
   "errorPage": {
@@ -485,8 +481,7 @@
       "confirmPassInvalid": "As senhas digitadas não coincidem",
       "invalidDatePeriod": "A data de inicio não pode ser após ou igual a de fim",
       "invalidDate": "Data inválida",
-      "invalidCNPJ": "CNPJ inválido",
-      "minLength": "O campo deve ter no mínimo {{value}} caracteres"
+      "invalidCNPJ": "CNPJ inválido"
     },
     "input": {
       "separator_label": "a"
