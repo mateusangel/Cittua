@@ -74,7 +74,7 @@ export const NotificationsTableItemStatus = async (
   params: NotificationstStatusProps
 ) => {
   const requestParams = {
-    method: params.body.isverb ? "DELETE" : "PATCH",
+    method: params.body.isverb ? "delete" : "patch",
     url: `${import.meta.env.VITE_SERVICE_URL}/${params.requestUrl}`,
     body: JSON.stringify({
       ...params.body,

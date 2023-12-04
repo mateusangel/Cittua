@@ -9,7 +9,7 @@ type RefreshTokenProps = {
 
 export type RequestDataProps = {
   url: string;
-  method: "get" | "post" | "put" | "delete" | "patch" | "DELETE" | "PUT" | "PATCH";
+  method: "get" | "post" | "put" | "delete" | "patch";
   body?: any;
   headers?: any;
   retries: number;
@@ -77,7 +77,7 @@ export const requestData = async (params: RequestDataProps): Promise<any> => {
     }
 
     if (response.status === 204) {
-      return true;
+      return { success: true };
     }
 
     return response.json();
