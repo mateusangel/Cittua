@@ -1,9 +1,11 @@
 import { requestData, RequestDataProps } from './dataAPI';
 
+export type MethodOptions = "get" | "post" | "put" | "delete" | "patch";
+
 export type ItemByIDParams = {
 	url: string; 
 	id?: string; 
-	method: "get" | "post" | "put" | "delete" | "patch";
+	method: MethodOptions;
 }
 
 type Form = {
@@ -13,7 +15,7 @@ type Form = {
 export type FormRequestParams = {
 	form: Form; 
 	requestUrl: string; 
-	method: "get" | "post" | "put" | "delete" | "patch";
+	method: MethodOptions;
 }
 
 export const getTableItem = async (params: ItemByIDParams) => {
@@ -43,9 +45,9 @@ export const createEditTableItem = async (params: FormRequestParams) => {
   return response
 }
 
-export const getSelectOptions = (url: string) => {
+export const getSelectOptions = (url: string, method: MethodOptions) => {
 	const requestParams: RequestDataProps = {
-		method: 'post',
+		method: method,
 		url: `${import.meta.env.VITE_SERVICE_URL}/${url}`,
 		retries: 3
 	}

@@ -7,9 +7,11 @@ import { BasicInputParams } from "./types";
 import IconSelector from "../IconSelector";
 import { getTableItems } from "../../services/dataTableApi";
 import { IGetTableItemsProps } from "../../services/dataTableApi";
+import { MethodOptions } from "../../services/dataFormAPI";
 
 type VirtualizedSelectProps = {
   optionsUrl: string;
+  optionsMethod: MethodOptions;
   lazyLoadingRef?: {
     value: string | number;
     label: string;
@@ -20,7 +22,7 @@ type VirtualizedSelectProps = {
 
 function VirtualizedSelectInput(params: VirtualizedSelectProps) {
   const { t } = useTranslation();
-  const { id, formProps, formType, isRequired, multiple, optionsUrl, lazyLoadingRef, lazyLoading} = params;
+  const { id, formProps, formType, isRequired, multiple, optionsUrl, optionsMethod, lazyLoadingRef, lazyLoading} = params;
   const [selectOptions, setSelectOptions] = useState<Array<any>>([]);
   const [page, setPage] = useState(0);
 
@@ -30,7 +32,7 @@ function VirtualizedSelectInput(params: VirtualizedSelectProps) {
       return
     }
     
-    getSelectOptions(optionsUrl).then((response) => {
+    getSelectOptions(optionsUrl, optionsMethod).then((response) => {
       if (response?.success) {
         const options = response.data.map((item: any) => ({label: item.name, value: item.id}))
         setSelectOptions(options);

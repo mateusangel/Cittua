@@ -279,6 +279,50 @@
     "pageTitle": "Acessos"
   },
   "notifications": {
+    "pageTitle": "Notificações",
+		"title": {
+			"create": "Nova notificação",
+			"edit": "Editar notificação"
+		},
+		"fields": {
+			"type": "Tipo",
+			"date_range": "Vigência",
+			"behavior": "Comportamento",
+			"title": "Título",
+			"message": "Mensagem",
+      "clients": "Cliente(s)",
+      "profiles": "Perfil"
+		},
+		"fieldPlaceholder": {
+			"type": "Selecione o tipo de notificação",
+			"date_range": "DD/MM/AAAA",
+			"behavior": "Selecione o comportamento da notificação",
+			"title": "Digite o título que será exibido",
+			"message": "Digite a mensagem que será exibida",
+      "clients": "Selecione os clientes que receberão a notificação",
+      "profiles": "Selecione os tipos de perfil que receberão a notificação"
+		},
+		"create": {
+			"success": {
+				"title": "Notificação cadastrada com sucesso!",
+				"text": "Você poderá ver e editar esta notificação na listagem da plataforma."
+			},
+			"failed": {
+				"title": "Notificação não foi cadastrada",
+				"text": "Ocorreu um erro e a notificação não pôde ser cadastrada."
+			}
+		},
+		"edit": {
+			"success": {
+				"title": "Notificação atualizada com sucesso!",
+				"text": "Alterações salvas com sucesso"
+			},
+			"failed": {
+				"title": "Notificação não foi atualizada",
+				"text": "Ocorreu um erro e a notificação não pôde ser atualizada."
+			}
+		},
+		"formBtn": "Cadastrar notificação",
     "table": {
       "noData": {
         "title": "Nenhuma notificação encontrada"
@@ -292,8 +336,7 @@
         "edit": "Editar"
       }
     },
-    "pageTitle": "Notificações",
-    "newItemBtn": "Nova Notificações",
+    "newItemBtn": "Nova Notificação",
     "tableColumns": {
       "Tipo": "Tipo",
       "tenants": "Tenant",
@@ -358,6 +401,10 @@
         "text": "Ocorreu um erro e não foi possível desativar o Notificações",
         "btn": "Ok, entendi"
       }
+    },
+    "formTabs": {
+      "NotificationData": "Dados da notificação",
+      "DispatchData": "Dados de envio"
     }
   },
   "errorPage": {
@@ -435,7 +482,8 @@
       "confirmPassInvalid": "As senhas digitadas não coincidem",
       "invalidDatePeriod": "A data de inicio não pode ser após ou igual a de fim",
       "invalidDate": "Data inválida",
-      "invalidCNPJ": "CNPJ inválido"
+      "invalidCNPJ": "CNPJ inválido",
+      "minLength": "O campo deve ter no mínimo {{value}} caracteres"
     },
     "input": {
       "separator_label": "a"

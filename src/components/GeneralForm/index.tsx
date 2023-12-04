@@ -15,7 +15,7 @@ import BtnLoadingText from '../BtnLoadingText'
 type FormParams = {
 	formType: string;
 	categories: Array<string>;
-	setActiveTab: Dispatch<SetStateAction<number>>;
+	setActiveTab?: Dispatch<SetStateAction<number>>;
 	getInitialValues: (initValues: any) => FormikValues;
 	formValidation: (formObject: any) => FormikErrors<any>;
 	submitValues: (formObject: any) => Promise<void>;
@@ -41,14 +41,15 @@ function GeneralForm({params, children}: {params: FormParams, children: (formPro
 
 	const handleStep = (step: number) => {
 		setActiveStep(step)
-		setActiveTab(step)
+		
+		setActiveTab?.(step)
 	}
 
 	const handlePreviousStep = () => {
 		setActiveStep(currentStep => {
 			return currentStep-1
 		})
-		setActiveTab((currentStep: number) => {
+		setActiveTab?.((currentStep: number) => {
 			return currentStep-1
 		})
 	}
@@ -93,7 +94,7 @@ function GeneralForm({params, children}: {params: FormParams, children: (formPro
 			setActiveStep(currentStep => {
 				return currentStep + 1
 			})
-			setActiveTab((currentStep: number) => {
+			setActiveTab?.((currentStep: number) => {
 				return currentStep + 1
 			})
 
